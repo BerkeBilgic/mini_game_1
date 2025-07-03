@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://hde60jchv37a"]
+
+[ext_resource type="Script" uid="uid://dob0x83wmge" path="res://scenes/control.gd" id="1_r67kn"]
+
+[sub_resource type="SystemFont" id="SystemFont_cr3o2"]
+
+[node name="GameOver_UI" type="CanvasLayer"]
+script = ExtResource("1_r67kn")
+
+[node name="Game_over_label" type="Label" parent="."]
+offset_right = 230.0
+offset_bottom = 55.0
+theme_override_fonts/font = SubResource("SystemFont_cr3o2")
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="retry_button" type="Button" parent="."]
+offset_left = 64.0
+offset_top = 58.0
+offset_right = 110.0
+offset_bottom = 89.0
+text = "retry"
