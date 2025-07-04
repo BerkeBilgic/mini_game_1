@@ -18,5 +18,6 @@ func _process(delta: float) -> void:
 func _on_retry_pressed():
 	retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
 	
-func show_ui():
+func show_ui(winner_text:String):
+	game_over_label.text = "Game Over\n" + winner_text
 	visible =true	

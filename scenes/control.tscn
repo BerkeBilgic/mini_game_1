@@ -9,16 +9,18 @@ subpixel_positioning = 0
 script = ExtResource("1_r67kn")
 
 [node name="Game_over_label" type="Label" parent="."]
-offset_right = 230.0
-offset_bottom = 55.0
+offset_left = 187.0
+offset_top = -12.0
+offset_right = 417.0
+offset_bottom = 43.0
 theme_override_fonts/font = SubResource("SystemFont_cr3o2")
 theme_override_font_sizes/font_size = 40
 text = "GAME OVER"
 horizontal_alignment = 1
 
 [node name="retry_button" type="Button" parent="."]
-offset_left = 64.0
-offset_top = 58.0
-offset_right = 110.0
-offset_bottom = 89.0
+offset_left = 277.0
+offset_top = 45.0
+offset_right = 323.0
+offset_bottom = 76.0
 text = "retry"
