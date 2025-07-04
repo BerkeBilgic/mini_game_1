@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://1ucglq2jjg8b"]
+
+[ext_resource type="Script" uid="uid://coushgditdqkb" path="res://scripts/paddle_2.gd" id="1_e0b55"]
+[ext_resource type="Texture2D" uid="uid://fds5horuxpys" path="res://assets/paddle.png" id="1_xdhv6"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_e0b55"]
+points = PackedVector2Array(47, 60, -51, 59, -65, 44, -51, 29, 48, 29, 61, 45)
+
+[node name="paddle2" type="CharacterBody2D"]
+position = Vector2(42, 42)
+script = ExtResource("1_e0b55")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(71, 2)
+texture = ExtResource("1_xdhv6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(74, 6)
+shape = SubResource("ConvexPolygonShape2D_e0b55")

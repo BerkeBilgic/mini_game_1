@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	if game_over:
 		return
 		
-	if ball.position.y>200:
+	if ball.position.y>200 or ball.position.y<-250:
 		print("ball is fallen")
 		game_over=true
 		game_over_ui.show_ui()
