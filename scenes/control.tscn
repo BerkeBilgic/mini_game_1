@@ -1,8 +1,9 @@
 [gd_scene load_steps=3 format=3 uid="uid://hde60jchv37a"]
 
-[ext_resource type="Script" uid="uid://dob0x83wmge" path="res://scenes/control.gd" id="1_r67kn"]
+[ext_resource type="Script" uid="uid://dob0x83wmge" path="res://scripts/control.gd" id="1_r67kn"]
 
 [sub_resource type="SystemFont" id="SystemFont_cr3o2"]
+subpixel_positioning = 0
 
 [node name="GameOver_UI" type="CanvasLayer"]
 script = ExtResource("1_r67kn")

@@ -42,7 +42,7 @@ tile_set = SubResource("TileSet_qi2gs")
 position = Vector2(1, 1)
 
 [node name="Paddle" parent="." instance=ExtResource("3_5odei")]
-position = Vector2(-7, 2)
+position = Vector2(-5, 1)
 
 [node name="GameOver_UI" parent="." instance=ExtResource("5_5odei")]
 offset = Vector2(300, 20)
