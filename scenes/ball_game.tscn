@@ -1,6 +1,5 @@
-[gd_scene load_steps=13 format=4 uid="uid://cc46e51e0vxbx"]
+[gd_scene load_steps=12 format=4 uid="uid://cc46e51e0vxbx"]
 
-[ext_resource type="Script" uid="uid://5fr4bomq3sil" path="res://scripts/paddle.gd" id="1_5odei"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_c7fdt"]
 [ext_resource type="Script" uid="uid://iy1cs46dbych" path="res://scripts/ball_game.gd" id="1_rgwdx"]
 [ext_resource type="PackedScene" uid="uid://c4uqfglg2lahj" path="res://scenes/ball.tscn" id="2_a0a7j"]
@@ -64,7 +63,6 @@ position = Vector2(0, 1)
 
 [node name="Paddle" parent="." instance=ExtResource("3_5odei")]
 position = Vector2(-5, 1)
-script = ExtResource("1_5odei")
 
 [node name="GameOver_UI" parent="." instance=ExtResource("5_5odei")]
 offset = Vector2(300, 20)
@@ -80,12 +78,21 @@ position = Vector2(353, 49)
 stream = ExtResource("8_8oncg")
 
 [node name="player1_score" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -34.0
+offset_top = -91.0
+offset_right = 34.0
+offset_bottom = -68.0
 text = "p1_score"
 
 [node name="player2_score" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 747.0
+offset_top = -76.0
+offset_right = 820.0
+offset_bottom = -53.0
 text = "p2_score:"
 horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
