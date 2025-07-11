@@ -1,7 +1,8 @@
 extends Node2D
 
 @onready var ball: CharacterBody2D = $Ball
-@onready var paddle: Node2D = $Paddle
+@onready var paddle: CharacterBody2D = $Paddle
+@onready var paddle_2:CharacterBody2D=$paddle2
 @onready var game_over_ui: CanvasLayer = $GameOver_UI
 @onready var player_1_score: Label = $player1_score
 @onready var player_2_score: Label = $player2_score
@@ -33,11 +34,11 @@ func add_point(to_player:int):
 		
 		
 		
-	if player1_score==7:
+	if player1_score==3:
 		ball.set_physics_process(false)
 		game_over_func("Player 1 wins")
 		audio_play()
-	elif player2_score==7:
+	elif player2_score==3:
 		ball.set_physics_process(false)
 		game_over_func("Player 2 wins")	
 		audio_play()
@@ -45,8 +46,10 @@ func add_point(to_player:int):
 		
 
 func game_over_func(winner_text:String):
+	game_over=true
 	ball.set_physics_process(false)
 	paddle.set_physics_process(false)
+	paddle_2.set_physics_process(false)
 	game_over_ui.show_ui(winner_text) 
 
 
@@ -77,7 +80,8 @@ func reset_ball(to_player:int):
 		
 	var direction=Vector2(angle_x,direction_y).normalized()	
 	ball.velocity=direction*SPEED
-
+	if game_over:
+		ball.set_physics_process(false)
 
 func reset_ball_delay(player:int,wait_time:float):
 	ball.position=initial_pos_ball
