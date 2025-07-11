@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3 uid="uid://3pyrwvowo6bj"]
 
-[ext_resource type="Script" uid="uid://3odomhdr1ymf" path="res://scripts/paddle.gd" id="1_y7wee"]
+[ext_resource type="Script" uid="uid://5fr4bomq3sil" path="res://scripts/paddle.gd" id="1_y7wee"]
 [ext_resource type="Texture2D" uid="uid://fds5horuxpys" path="res://assets/paddle.png" id="2_mo4dg"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_pacq5"]
-points = PackedVector2Array(88.5, 23, 75.5, 38, -24, 37, -38, 22, -25, 6, 75, 6)
+points = PackedVector2Array(90, 22, 75.5, 38, -24, 37, -38, 22, -25, 6, 75, 6)
 
 [node name="Paddle" type="CharacterBody2D"]
 script = ExtResource("1_y7wee")

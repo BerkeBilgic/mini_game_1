@@ -12,11 +12,9 @@ func _ready() -> void:
 	velocity.y=150  
 
 func _physics_process(delta: float) -> void:
-	
-	
-	#if position.y>300:
-	#	set_physics_process(false)
-		
+	if velocity.length() < 10:
+		velocity = velocity.normalized() * 300  # top sıkışınca hız sıfırlanmasın diye
+
 		
 	# Add the gravity.
 	#if not is_on_floor():
@@ -26,6 +24,7 @@ func _physics_process(delta: float) -> void:
 	var collision_counter=0
 	
 	if collision:
+		collision_counter+=1
 		var collider = collision.get_collider()
 		
 		if collider.name== "TileMapLayer":

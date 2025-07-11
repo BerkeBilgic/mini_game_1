@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://cc46e51e0vxbx"]
+[gd_scene load_steps=13 format=4 uid="uid://cc46e51e0vxbx"]
 
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_c7fdt"]
 [ext_resource type="Script" uid="uid://iy1cs46dbych" path="res://scripts/ball_game.gd" id="1_rgwdx"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://hde60jchv37a" path="res://scenes/control.tscn" id="5_5odei"]
 [ext_resource type="PackedScene" uid="uid://1ucglq2jjg8b" path="res://scenes/paddle_2.tscn" id="6_tpiuk"]
 [ext_resource type="AudioStream" uid="uid://c40wmxsmtyjho" path="res://assets/624878__sonically_sound__old-video-game-4.wav" id="8_8oncg"]
+[ext_resource type="AudioStream" uid="uid://d2lun0qyla6sc" path="res://assets/score_sound.mp3" id="9_rgwdx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wn3il"]
 texture = ExtResource("1_c7fdt")
@@ -59,22 +60,25 @@ tile_map_data = PackedByteArray("AAAHAAoAAAAAAAUAAAAHAAsAAAAAAAYAAAAIAAoAAAABAAU
 tile_set = SubResource("TileSet_qi2gs")
 
 [node name="Ball" parent="." instance=ExtResource("2_a0a7j")]
+visibility_layer = 2
 position = Vector2(0, 1)
 
 [node name="Paddle" parent="." instance=ExtResource("3_5odei")]
-position = Vector2(-5, 1)
+light_mask = 2
+position = Vector2(13, 1)
 
 [node name="GameOver_UI" parent="." instance=ExtResource("5_5odei")]
-offset = Vector2(300, 20)
-transform = Transform2D(1, 0, 0, 1, 300, 20)
+offset = Vector2(250, 20)
+transform = Transform2D(1, 0, 0, 1, 250, 20)
 
 [node name="paddle2" parent="." instance=ExtResource("6_tpiuk")]
+light_mask = 2
 position = Vector2(289, -130)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(353, 49)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="win_sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("8_8oncg")
 
 [node name="player1_score" type="Label" parent="."]
@@ -94,5 +98,8 @@ horizontal_alignment = 2
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
+
+[node name="score_sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_rgwdx")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

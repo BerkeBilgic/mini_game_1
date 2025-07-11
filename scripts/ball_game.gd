@@ -6,8 +6,11 @@ extends Node2D
 @onready var game_over_ui: CanvasLayer = $GameOver_UI
 @onready var player_1_score: Label = $player1_score
 @onready var player_2_score: Label = $player2_score
-@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var win_sound: AudioStreamPlayer2D = $win_sound
+
 @onready var timer: Timer = $Timer
+@onready var score_sound: AudioStreamPlayer2D = $score_sound
+
 
 var game_over=false
 var initial_pos_ball=Vector2(-1,-1)
@@ -17,9 +20,13 @@ var pending_player=0
 const SPEED=300
 
 func add_point(to_player:int):
+	var score_for_win=3
 	
 	if to_player==1:
 		player1_score+=1
+		if player1_score!=score_for_win:
+			score_sound.play()
+			
 		player_1_score.text="player1: "+str(player1_score)
 		ball.position=initial_pos_ball
 		reset_ball_delay(to_player,1)
@@ -28,17 +35,20 @@ func add_point(to_player:int):
 		
 	elif to_player==2:
 		player2_score+=1
+		if player2_score!=score_for_win:
+			score_sound.play()
+			
 		player_2_score.text="player2: "+str(player2_score)
 		ball.position=initial_pos_ball
 		reset_ball_delay(to_player,1)
 		
 		
 		
-	if player1_score==3:
+	if player1_score==score_for_win:
 		ball.set_physics_process(false)
 		game_over_func("Player 1 wins")
 		audio_play()
-	elif player2_score==3:
+	elif player2_score==score_for_win:
 		ball.set_physics_process(false)
 		game_over_func("Player 2 wins")	
 		audio_play()
@@ -54,8 +64,8 @@ func game_over_func(winner_text:String):
 
 
 func audio_play():
-	if not audio_stream_player_2d.playing:
-		audio_stream_player_2d.play()
+	if not win_sound.playing:
+		win_sound.play()
 
 func restart_game():
 	#var current_scene_path = get_tree().current_scene.filename

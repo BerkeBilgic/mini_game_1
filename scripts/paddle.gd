@@ -2,8 +2,9 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-
-
+var fixed_y;
+func _ready() -> void:
+	fixed_y=position.y
 
 func _physics_process(delta: float) -> void:
 	
@@ -15,3 +16,4 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+	position.y=fixed_y
