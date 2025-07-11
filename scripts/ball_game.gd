@@ -3,17 +3,21 @@ extends Node2D
 @onready var ball: CharacterBody2D = $Ball
 @onready var paddle: CharacterBody2D = $Paddle
 @onready var paddle_2:CharacterBody2D=$paddle2
+
 @onready var game_over_ui: CanvasLayer = $GameOver_UI
 @onready var player_1_score: Label = $player1_score
 @onready var player_2_score: Label = $player2_score
+
 @onready var win_sound: AudioStreamPlayer2D = $win_sound
+@onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
+@onready var score_sound: AudioStreamPlayer2D = $score_sound
 
 @onready var timer: Timer = $Timer
-@onready var score_sound: AudioStreamPlayer2D = $score_sound
+
 
 
 var game_over=false
-var initial_pos_ball=Vector2(-1,-1)
+var initial_pos_ball=Vector2(-1,-30)
 var player1_score=0
 var player2_score=0
 var pending_player=0
@@ -48,6 +52,7 @@ func add_point(to_player:int):
 		ball.set_physics_process(false)
 		game_over_func("Player 1 wins")
 		audio_play()
+		
 	elif player2_score==score_for_win:
 		ball.set_physics_process(false)
 		game_over_func("Player 2 wins")	
@@ -80,7 +85,7 @@ func reset_ball(to_player:int):
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
 
-	var angle_x=randf_range(-0.8,0.8)
+	var angle_x=randf_range(-0.7,0.7)
 	var direction_y
 	
 	if to_player==1:
@@ -119,7 +124,7 @@ func _process(delta: float) -> void:
 		add_point(2)
 		
 		
-	elif ball.position.y<-200:
+	elif ball.position.y<-350:
 		add_point(1)
 		
 		
