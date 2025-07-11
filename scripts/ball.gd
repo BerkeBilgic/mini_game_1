@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
+@onready var edges: TileMapLayer = $"../edges"
 
 
 const SPEED = 300.0
@@ -26,6 +27,20 @@ func _physics_process(delta: float) -> void:
 	if collision:
 		collision_counter+=1
 		var collider = collision.get_collider()
+		
+		if collider.name=="edges":
+			print("engele çarptı")
+			collision_counter+=1
+			velocity = velocity.bounce(collision.get_normal())
+			move_and_slide()
+			"""
+			var world_pos = collision.get_position()
+			var tile_pos = tile_map.local_to_map(world_pos)
+			var id = tile_map.get_cell_source_id(tile_pos)
+			print(world_pos,tile_pos,id)
+			"""
+			
+				
 		
 		if collider.name== "TileMapLayer":
 			
