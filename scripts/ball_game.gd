@@ -9,7 +9,6 @@ extends Node2D
 @onready var player_2_score: Label = $player2_score
 
 @onready var win_sound: AudioStreamPlayer2D = $win_sound
-@onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
 @onready var score_sound: AudioStreamPlayer2D = $score_sound
 
 @onready var timer: Timer = $Timer

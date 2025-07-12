@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
-@onready var edges: TileMapLayer = $"../edges"
-@onready var bouncing_sound: AudioStreamPlayer2D = $"../bouncing_sound"
+@onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
+
 
 
 const SPEED = 300.0
@@ -34,36 +34,17 @@ func _physics_process(delta: float) -> void:
 	var collision_counter=0
 	
 	if collision:
+		bouncing_sound.play()
 		collision_counter+=1
 		
 		var collider = collision.get_collider()
-		
-		if collider.name=="edges":
-			print("engele çarptı")
-			collision_counter+=1
-			var bounce_velocity=velocity.bounce(collision.get_normal())
 			
-			if abs(bounce_velocity.x) < 40:
-				bounce_velocity.x = sign(bounce_velocity.x) * 40
-			if abs(bounce_velocity.y) < 40:
-				bounce_velocity.y = sign(bounce_velocity.y) * 40
-				
-			velocity = bounce_velocity.normalized() * SPEED	
-			move_and_slide()
-			"""
-			var world_pos = collision.get_position()
-			var tile_pos = tile_map.local_to_map(world_pos)
-			var id = tile_map.get_cell_source_id(tile_pos)
-			print(world_pos,tile_pos,id)
-			"""
-			
-				
 		
 		if collider.name== "TileMapLayer":
 			
 			print("duvara çarptı")
 			collision_counter+=1
-			bouncing_sound.play()
+			
 			
 			var world_pos = collision.get_position()
 			var tile_pos = tile_map.local_to_map(world_pos)
