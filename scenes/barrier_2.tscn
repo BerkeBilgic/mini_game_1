@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=4 uid="uid://k6hx4ppwh68s"]
+
+[ext_resource type="Texture2D" uid="uid://2baeo660a26c" path="res://assets/dümdüz_duvar.png" id="1_7cp3b"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_82pw4"]
+texture = ExtResource("1_7cp3b")
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_7lpv7"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_82pw4")
+
+[node name="barrier_2" type="TileMapLayer"]
+tile_map_data = PackedByteArray("AAAIAP//AAACAAIAAAAIAAAAAAACAAIAAAAJAP7/AAACAAIAAAAJAP//AAACAAIAAAAJAAAAAAACAAIAAAAJAAEAAAACAAIAAAAKAP7/AAACAAIAAAAKAP//AAACAAIAAAAKAAAAAAACAAIAAAAKAAEAAAACAAIAAAALAP7/AAACAAIAAAALAP//AAACAAIAAAALAAAAAAACAAIAAAALAAEAAAACAAIAAAAMAP//AAACAAIAAAAMAAAAAAACAAIAAAAVAP//AAACAAIAAAAVAAAAAAACAAIAAAAWAP7/AAACAAIAAAAWAP//AAACAAIAAAAWAAAAAAACAAIAAAAWAAEAAAACAAIAAAAXAP7/AAACAAIAAAAXAP//AAACAAIAAAAXAAAAAAACAAIAAAAXAAEAAAACAAIAAAAYAP7/AAACAAIAAAAYAP//AAACAAIAAAAYAAAAAAACAAIAAAAYAAEAAAACAAIAAAAZAP//AAACAAIAAAAZAAAAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_7lpv7")
