@@ -19,7 +19,8 @@ extends Node2D
 
 var loc_of_barriers=Vector2(0,0)
 
-var game_over=false
+#var game_over=false bunu globalde oluşturdum
+
 var initial_pos_ball=Vector2(-1,-30)
 var player1_score=0
 var player2_score=0
@@ -45,13 +46,8 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	add_child(barrier)
 	current_barrier=barrier
 
+
 	
-func delete_previous_barrier(barrier):
-	pass	
-	
-
-
-
 
 func add_point(to_player:int):
 	var score_for_win=5
@@ -94,7 +90,7 @@ func add_point(to_player:int):
 		
 
 func game_over_func(winner_text:String):
-	game_over=true
+	GlobalVars.game_over=true
 	ball.set_physics_process(false)
 	paddle.set_physics_process(false)
 	paddle_2.set_physics_process(false)
@@ -107,7 +103,9 @@ func audio_play():
 
 func restart_game():
 	#var current_scene_path = get_tree().current_scene.filename
+	GlobalVars.game_over=false
 	get_tree().change_scene_to_file("res://scenes/ball_game.tscn")
+	
 	
 #func restart_game():
 	#get_tree().call_deferred("reload_current_scene") #deferred ile biraz geciktirerek parantez içi çalışır
@@ -128,7 +126,7 @@ func reset_ball(to_player:int):
 		
 	var direction=Vector2(angle_x,direction_y).normalized()	
 	ball.velocity=direction*SPEED
-	if game_over:
+	if GlobalVars.game_over:
 		ball.set_physics_process(false)
 
 func reset_ball_delay(player:int,wait_time:float):
@@ -150,7 +148,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if game_over:
+	if GlobalVars.game_over:
 		return
 	
 	if ball.position.y>200:
