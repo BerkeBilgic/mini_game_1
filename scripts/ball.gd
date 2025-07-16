@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@onready var tile_map: TileMapLayer = $"../TileMapLayer"
+#@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
-
+@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 
 
 const SPEED = 300.0
