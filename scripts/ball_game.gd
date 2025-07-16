@@ -15,6 +15,10 @@ extends Node2D
 
 
 
+@export var obstacle_scenes:Array[PackedScene]
+
+var loc_of_barriers=Vector2(0,0)
+
 var game_over=false
 var initial_pos_ball=Vector2(-1,-30)
 var player1_score=0
@@ -22,12 +26,41 @@ var player2_score=0
 var pending_player=0
 const SPEED=300
 
+var current_barrier=null
+
+func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
+	
+	if current_barrier and current_barrier.is_inside_tree():
+		current_barrier.queue_free() #önceki engeli silmek için
+		
+	
+	var position=Vector2(0,0)
+	var rng=RandomNumberGenerator.new()
+	rng.randomize() #zamana göre rastgele seed üretmeyi sağlar
+	
+	var index=rng.randi_range(0,obstacle_scenes.size()-1)
+	
+	var barrier=obstacle_scenes[index].instantiate()
+	barrier.global_position=position
+	add_child(barrier)
+	current_barrier=barrier
+
+	
+func delete_previous_barrier(barrier):
+	pass	
+	
+
+
+
+
 func add_point(to_player:int):
-	var score_for_win=3
+	var score_for_win=5
+	
 	
 	if to_player==1:
 		player1_score+=1
 		if player1_score!=score_for_win:
+			spawn_random_barrier()
 			score_sound.play()
 			
 		player_1_score.text="player1: "+str(player1_score)
@@ -39,6 +72,7 @@ func add_point(to_player:int):
 	elif to_player==2:
 		player2_score+=1
 		if player2_score!=score_for_win:
+			spawn_random_barrier()
 			score_sound.play()
 			
 		player_2_score.text="player2: "+str(player2_score)
