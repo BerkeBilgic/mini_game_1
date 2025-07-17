@@ -51,8 +51,8 @@ func _physics_process(delta: float) -> void:
 			var id = tile_map.get_cell_source_id(tile_pos)
 			print(world_pos,tile_pos,id)
 			
-			if id==1:
-				velocity = velocity.bounce(collision.get_normal())
+			#if id==1:
+			#	velocity = velocity.bounce(collision.get_normal())
 			#move_and_slide()
 				
 		if collider.name == "Paddle":
