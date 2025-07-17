@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=4 uid="uid://bdl8w47xfj8hv"]
+
+[ext_resource type="Texture2D" uid="uid://2baeo660a26c" path="res://assets/dümdüz_duvar.png" id="1_ac2s0"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_72we0"]
+texture = ExtResource("1_ac2s0")
+2:2/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_flscm"]
+sources/0 = SubResource("TileSetAtlasSource_72we0")
+
+[node name="barrier_4" type="TileMapLayer"]
+tile_map_data = PackedByteArray("AAAFAAAAAAACAAIAAAAKAAAAAAACAAIAAAAPAAAAAAACAAIAAAAUAAAAAAACAAIAAAAZAAAAAAACAAIAAAAeAAAAAAACAAIAAAAjAAAAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_flscm")

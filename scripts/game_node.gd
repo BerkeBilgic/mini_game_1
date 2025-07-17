@@ -51,8 +51,8 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	
 
 func add_point(to_player:int):
-	var score_for_win=3
-	
+	var score_for_win=300
+	GlobalVars.counter=0
 	
 	if to_player==1:
 		player1_score+=1
@@ -114,7 +114,7 @@ func restart_game():
 
 
 func reset_ball(to_player:int):
-	
+	ball.SPEED=300
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
 
@@ -127,7 +127,7 @@ func reset_ball(to_player:int):
 		direction_y=1
 		
 	var direction=Vector2(angle_x,direction_y).normalized()	
-	ball.velocity=direction*SPEED
+	ball.velocity=direction*ball.SPEED
 	if GlobalVars.game_over:
 		ball.set_physics_process(false)
 

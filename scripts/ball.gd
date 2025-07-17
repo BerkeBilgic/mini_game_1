@@ -5,8 +5,14 @@ extends CharacterBody2D
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
 
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+var SPEED = 300.0
+
+
+func speed_booster():
+	SPEED+=5
+	
+	
+
 
 func ensure_valid_angle():
 	var min_angle=50
@@ -19,6 +25,8 @@ func _ready() -> void:
 	velocity.y=150  
 
 func _physics_process(delta: float) -> void:
+	
+	
 	if velocity.length() < 20:
 		velocity = velocity.normalized() * 300  # top sıkışınca hız sıfırlanmasın diye
 		position += Vector2(randf_range(-2, 2), randf_range(-2, 2)) # hafif oynat
@@ -31,11 +39,12 @@ func _physics_process(delta: float) -> void:
 	#	velocity += get_gravity() * delta
 		
 	var collision = move_and_collide(velocity * delta)
-	var collision_counter=0
+	
 	
 	if collision:
+		speed_booster()
 		bouncing_sound.play()
-		collision_counter+=1
+		GlobalVars.counter+=1
 		
 		var collider = collision.get_collider()
 			
@@ -43,7 +52,7 @@ func _physics_process(delta: float) -> void:
 		if collider.name== "TileMapLayer":
 			
 			print("duvara çarptı")
-			collision_counter+=1
+			GlobalVars.counter+=1
 			
 			
 			var world_pos = collision.get_position()
@@ -58,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		if collider.name == "Paddle":
 			
 			print("Çarpışma oldu")
-			collision_counter+=1
+			GlobalVars.counter+=1
 			velocity.y = -abs(velocity.y)  # Yukarı seker
 			
 			var paddle_width=128 
@@ -72,5 +81,5 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
-
+		
 	
