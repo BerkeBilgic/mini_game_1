@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 			
 			var relative_x=(position.x-collider.position.x)/(paddle_width/2.0)
 			print(round(paddle_width),round(position.x),round(collider.position.x))
-			
+			print(SPEED)
 			var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 			velocity=direction*SPEED
 			

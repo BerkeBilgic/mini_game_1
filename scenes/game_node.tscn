@@ -107,10 +107,10 @@ position = Vector2(2, -22)
 stream = ExtResource("8_2rvev")
 
 [node name="MenuButton" type="MenuButton" parent="."]
-offset_left = 712.0
-offset_top = -668.0
-offset_right = 752.0
-offset_bottom = -628.0
+offset_left = 596.0
+offset_top = -83.0
+offset_right = 636.0
+offset_bottom = -43.0
 icon = ExtResource("16_nrtaf")
 item_count = 1
 popup/item_0/id = 0

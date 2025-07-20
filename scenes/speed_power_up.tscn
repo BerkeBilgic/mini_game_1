@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2rfvw30rsc42"]
+
+[ext_resource type="Texture2D" uid="uid://dwtbve1sqd02p" path="res://assets/speed_power_up.png" id="1_713av"]
+[ext_resource type="Script" uid="uid://b8w3menp6yaii" path="res://scripts/speed_power_up.gd" id="1_hwgbf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hwgbf"]
+radius = 13.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_hwgbf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("1_713av")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hwgbf")
