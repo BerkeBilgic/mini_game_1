@@ -1,12 +1,27 @@
-[gd_scene load_steps=2 format=3 uid="uid://xtw12il1e14x"]
+[gd_scene load_steps=4 format=3 uid="uid://xtw12il1e14x"]
 
 [ext_resource type="PackedScene" uid="uid://bpgxjy4k8b1bc" path="res://scenes/orange_moving_platform_2.tscn" id="1_lj8jo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81mgm"]
+size = Vector2(96.6667, 213.333)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lg67l"]
+height = 60.0
 
 [node name="CharacterBody2D" instance=ExtResource("1_lj8jo")]
 
 [node name="Sprite2D" parent="." index="0"]
-position = Vector2(403.333, 170.333)
+position = Vector2(403.333, 184)
 
 [node name="CollisionShape2D" parent="." index="1"]
-position = Vector2(400, 183.333)
-rotation = 4.71239
+position = Vector2(400, 198.333)
+rotation = -1.5708
+shape = SubResource("RectangleShape2D_81mgm")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(283.333, 196.667)
+shape = SubResource("CapsuleShape2D_lg67l")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="3"]
+position = Vector2(516.667, 196.667)
+shape = SubResource("CapsuleShape2D_lg67l")

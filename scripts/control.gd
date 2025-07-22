@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var game_over_label: Label = $Game_over_label
 @onready var retry_button: Button = $retry_button
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 signal retry_pressed
@@ -17,6 +18,7 @@ func _process(delta: float) -> void:
 
 
 func _on_retry_pressed():
+	audio_player.play()
 	retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
 	
 func show_ui(winner_text:String):

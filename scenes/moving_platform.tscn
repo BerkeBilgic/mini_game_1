@@ -1,11 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://jd0j35sg1b3v"]
+[gd_scene load_steps=5 format=3 uid="uid://jd0j35sg1b3v"]
 
 [ext_resource type="Script" uid="uid://brhyfni7504nq" path="res://scripts/moving_platform.gd" id="1_1tdcd"]
 [ext_resource type="Texture2D" uid="uid://cn5ggmsr5ufxf" path="res://assets/blue_platform.png" id="2_mb26n"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2brh"]
-radius = 51.9994
-height = 581.818
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tdcd"]
+size = Vector2(100, 546.667)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mb26n"]
+radius = 14.8147
+height = 74.0741
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
 position = Vector2(1, -5.96046e-08)
@@ -17,6 +20,16 @@ position = Vector2(626.667, -85.333)
 texture = ExtResource("2_mb26n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(626.667, -78.667)
-rotation = -1.57021
-shape = SubResource("CapsuleShape2D_g2brh")
+position = Vector2(626.667, -80)
+rotation = -1.5708
+shape = SubResource("RectangleShape2D_1tdcd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(346.667, -80)
+scale = Vector2(0.9, 0.9)
+shape = SubResource("CapsuleShape2D_mb26n")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(906.667, -80)
+scale = Vector2(0.9, 0.9)
+shape = SubResource("CapsuleShape2D_mb26n")

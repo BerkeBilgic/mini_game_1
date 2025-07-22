@@ -6,11 +6,24 @@ extends CharacterBody2D
 
 
 var SPEED = 300.0
+var previous_speed = SPEED
 
-
-func apply_speed_boost(factor: float):
+func apply_speed_boost(factor: float,duration_time:float):
+	previous_speed=SPEED
+	var timer=Timer.new()
+	timer.wait_time=duration_time
+	timer.one_shot=true
+	timer.timeout.connect(Callable(self,"_on_speed_boost_timeout"))
+	add_child(timer)
+	timer.start()
+	
 	SPEED *= factor
 	velocity = velocity.normalized() * SPEED
+	
+func _on_speed_boost_timeout():
+	SPEED = previous_speed
+	velocity = velocity.normalized() * SPEED
+	print("Speed reset to normal:", SPEED)	
 
 func speed_booster():
 	SPEED+=5

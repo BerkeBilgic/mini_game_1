@@ -1,6 +1,9 @@
 extends CanvasLayer
 
-@onready var pixel_song: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var pixel_song: AudioStreamPlayer2D = $pixel_song
+@onready var button_click: AudioStreamPlayer2D = $button_click
+
+
 
 
 
@@ -15,5 +18,20 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	var mini_timer=Timer.new()
+	mini_timer.wait_time=0.6
+	mini_timer.one_shot=true
+	mini_timer.autostart=false
+	add_child(mini_timer)
+	
+	mini_timer.connect("timeout", Callable(self, "_on_timer_timeout"))
+	
+	mini_timer.start()
 	pixel_song.stop()
+	button_click.play()
+	
+	
+	
+	
+func _on_timer_timeout():	
 	get_tree().change_scene_to_file("res://scenes/game_node.tscn")

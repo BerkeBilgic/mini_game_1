@@ -72,7 +72,7 @@ func spawn_powerup():
 	
 
 func add_point(to_player:int):
-	var score_for_win=300
+	var score_for_win=3
 	GlobalVars.counter=0
 	
 	if to_player==1:
@@ -203,6 +203,6 @@ func _on_powerup_timer_timeout() -> void:
 
 func _on_speed_powerup_collected() -> void:
 	
-	ball.apply_speed_boost(2.0)
+	ball.apply_speed_boost(2.0,1.0)
 	print("speed power up collected! speed: ",ball.SPEED)
 	powerup_timer.start()
