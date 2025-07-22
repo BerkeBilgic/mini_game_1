@@ -12,11 +12,12 @@ extends Node2D
 @onready var score_sound: AudioStreamPlayer2D = $score_sound
 
 @onready var timer: Timer = $Timer
+@onready var powerup_timer: Timer = $powerup_timer
 
 
 
-
-@export var obstacle_scenes:Array[PackedScene]
+@export var obstacle_scenes:Array[PackedScene] #engeller
+@export var power_up_scenes:Array[PackedScene] #power uplar
 
 var loc_of_barriers=Vector2(0,0)
 
@@ -29,6 +30,7 @@ var pending_player=0
 const SPEED=300
 
 var current_barrier=null
+#var current_powerup=null
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -46,6 +48,25 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	barrier.global_position=position
 	add_child(barrier)
 	current_barrier=barrier
+	
+
+func spawn_powerup():
+	var rng = RandomNumberGenerator.new()
+	rng.randomize() # rastgeleliği sağlamak için
+
+	var random_x = rng.randi_range(100, 600)
+	var random_y = rng.randi_range(-180, 180)
+	var power_up_pos=Vector2(random_x,random_y)
+	
+	var index=rng.randi_range(0,power_up_scenes.size()-1)
+	var powerup=power_up_scenes[index].instantiate()
+	
+	powerup.connect("speed_power_up_collected", Callable(self, "_on_speed_powerup_collected"))
+	#ilk sinyal emit edilince, sağdaki fonksiyonu çağırır
+	
+	powerup.global_position=power_up_pos
+	add_child(powerup)
+	
 
 
 	
@@ -142,8 +163,11 @@ func reset_ball_delay(player:int,wait_time:float):
 func _on_timer_timeout() -> void:
 	reset_ball(pending_player)
 
+	
 
 func _ready() -> void:
+	powerup_timer.start()
+	#powerup_timer.timeout(connect(signal(spawn_powerup)))
 	
 	game_over_ui.retry_pressed.connect(restart_game)
 	player_1_score.text="player1: "+str(player1_score)
@@ -172,3 +196,15 @@ func _process(delta: float) -> void:
 		
 		audio_play()"""
 			
+
+func _on_powerup_timer_timeout() -> void:
+	spawn_powerup()
+	
+
+
+
+
+func _on_speed_powerup_collected() -> void:
+	print("speed power up collected!")
+	ball.velocity*=1.5
+	powerup_timer.start()

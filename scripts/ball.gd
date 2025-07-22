@@ -12,7 +12,8 @@ func speed_booster():
 	SPEED+=5
 	
 	
-
+func speed_boost_from_powerup():
+	SPEED*=1.3
 
 func ensure_valid_angle():
 	var min_angle=50
@@ -34,9 +35,6 @@ func _physics_process(delta: float) -> void:
 		
 	ensure_valid_angle()
 		
-	# Add the gravity.
-	#if not is_on_floor():
-	#	velocity += get_gravity() * delta
 		
 	var collision = move_and_collide(velocity * delta)
 	
