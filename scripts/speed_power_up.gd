@@ -12,6 +12,7 @@ func _on_body_entered(body):
 	if body.name=="Ball":
 		print("power up collected!")
 		emit_signal("speed_power_up_collected") 
+		
 		queue_free() #power up alındıktan sonra silinir
 		
 			

@@ -55,7 +55,7 @@ func spawn_powerup():
 	rng.randomize() # rastgeleliği sağlamak için
 
 	var random_x = rng.randi_range(100, 600)
-	var random_y = rng.randi_range(-180, 180)
+	var random_y = rng.randi_range(-170, 170)
 	var power_up_pos=Vector2(random_x,random_y)
 	
 	var index=rng.randi_range(0,power_up_scenes.size()-1)
@@ -139,7 +139,7 @@ func reset_ball(to_player:int):
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
 
-	var angle_x=randf_range(-0.7,0.7)
+	var angle_x=randf_range(-0.65,0.65)
 	var direction_y
 	
 	if to_player==1:
@@ -201,10 +201,8 @@ func _on_powerup_timer_timeout() -> void:
 	spawn_powerup()
 	
 
-
-
-
 func _on_speed_powerup_collected() -> void:
-	print("speed power up collected!")
-	ball.velocity*=1.5
+	
+	ball.apply_speed_boost(2.0)
+	print("speed power up collected! speed: ",ball.SPEED)
 	powerup_timer.start()

@@ -8,12 +8,13 @@ extends CharacterBody2D
 var SPEED = 300.0
 
 
+func apply_speed_boost(factor: float):
+	SPEED *= factor
+	velocity = velocity.normalized() * SPEED
+
 func speed_booster():
 	SPEED+=5
 	
-	
-func speed_boost_from_powerup():
-	SPEED*=1.3
 
 func ensure_valid_angle():
 	var min_angle=50
@@ -41,15 +42,16 @@ func _physics_process(delta: float) -> void:
 	
 	if collision:
 		speed_booster()
+		velocity = velocity.normalized() * SPEED
 		bouncing_sound.play()
 		GlobalVars.counter+=1
 		
 		var collider = collision.get_collider()
-			
+		print(collider.name)
 		
 		if collider.name== "TileMapLayer":
 			
-			print("duvara çarptı")
+			print("duvara çarptı ",SPEED)
 			GlobalVars.counter+=1
 			
 			
@@ -58,13 +60,10 @@ func _physics_process(delta: float) -> void:
 			var id = tile_map.get_cell_source_id(tile_pos)
 			print(world_pos,tile_pos,id)
 			
-			#if id==1:
-			#	velocity = velocity.bounce(collision.get_normal())
-			#move_and_slide()
 				
 		if collider.name == "Paddle":
 			
-			print("Çarpışma oldu")
+			print("Çarpışma oldu ")
 			GlobalVars.counter+=1
 			velocity.y = -abs(velocity.y)  # Yukarı seker
 			
@@ -80,4 +79,3 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
 		
-	
