@@ -72,12 +72,12 @@ func spawn_powerup():
 	
 
 func add_point(to_player:int):
-	var score_for_win=3
+	 
 	GlobalVars.counter=0
 	
 	if to_player==1:
 		player1_score+=1
-		if player1_score!=score_for_win:
+		if player1_score!=GlobalVars.score_for_win:
 			spawn_random_barrier()
 			score_sound.play()
 			
@@ -89,7 +89,7 @@ func add_point(to_player:int):
 		
 	elif to_player==2:
 		player2_score+=1
-		if player2_score!=score_for_win:
+		if player2_score!=GlobalVars.score_for_win:
 			spawn_random_barrier()
 			score_sound.play()
 			
@@ -99,12 +99,12 @@ func add_point(to_player:int):
 		
 		
 		
-	if player1_score==score_for_win:
+	if player1_score==GlobalVars.score_for_win:
 		ball.set_physics_process(false)
 		game_over_func("Player 1 wins")
 		audio_play()
 		
-	elif player2_score==score_for_win:
+	elif player2_score==GlobalVars.score_for_win:
 		ball.set_physics_process(false)
 		game_over_func("Player 2 wins")	
 		audio_play()

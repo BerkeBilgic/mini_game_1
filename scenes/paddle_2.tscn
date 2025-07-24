@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://fds5horuxpys" path="res://assets/paddle.png" id="1_xdhv6"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_e0b55"]
-points = PackedVector2Array(47, 60, -51, 60, -65, 44, -51, 28, 48, 28, 62, 44)
+points = PackedVector2Array(49, 57, -50, 57, -65, 41, 63, 41)
 
 [node name="paddle2" type="CharacterBody2D"]
 position = Vector2(42, 42)
@@ -15,5 +15,5 @@ position = Vector2(71, 2)
 texture = ExtResource("1_xdhv6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(73, 6)
+position = Vector2(72, 9)
 shape = SubResource("ConvexPolygonShape2D_e0b55")

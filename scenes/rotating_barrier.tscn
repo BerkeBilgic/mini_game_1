@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://bb27804tw76la"]
+
+[ext_resource type="Texture2D" uid="uid://bxrefqwtfeyx3" path="res://assets/rotating_barrier.png" id="1_lcpa3"]
+[ext_resource type="Script" uid="uid://b84jmsovhxolr" path="res://scenes/rotating_barrier.gd" id="1_xbnki"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xbnki"]
+radius = 16.0312
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhvci"]
+size = Vector2(17, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oglj3"]
+size = Vector2(16, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxfnr"]
+size = Vector2(7, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j73kx"]
+size = Vector2(7.5, 16)
+
+[node name="RotatingBarrier" type="CharacterBody2D"]
+position = Vector2(233, 2)
+script = ExtResource("1_xbnki")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_lcpa3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_xbnki")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-24, -1)
+shape = SubResource("RectangleShape2D_fhvci")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(24, -1)
+shape = SubResource("RectangleShape2D_oglj3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="."]
+position = Vector2(1, -25)
+shape = SubResource("RectangleShape2D_nxfnr")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="."]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_j73kx")

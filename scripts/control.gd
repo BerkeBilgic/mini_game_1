@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
+
 signal retry_pressed
 
 # Called when the node enters the scene tree for the first time.
@@ -18,9 +19,24 @@ func _process(delta: float) -> void:
 
 
 func _on_retry_pressed():
+	
+	var mini_timer=Timer.new()
+	mini_timer.wait_time=0.6
+	mini_timer.one_shot=true
+	mini_timer.autostart=false
+	add_child(mini_timer)
+	
 	audio_player.play()
-	retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
+	
+	mini_timer.connect("timeout", Callable(self, "_on_timer_timeout"))
+	mini_timer.start()
+	
+	#retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
 	
 func show_ui(winner_text:String):
 	game_over_label.text = "Game Over\n" + winner_text
 	visible =true	
+	
+func _on_timer_timeout():
+	retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
+		

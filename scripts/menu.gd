@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	var mini_timer=Timer.new()
-	mini_timer.wait_time=0.6
+	mini_timer.wait_time=0.3
 	mini_timer.one_shot=true
 	mini_timer.autostart=false
 	add_child(mini_timer)
