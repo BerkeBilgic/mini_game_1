@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bb27804tw76la"]
 
 [ext_resource type="Texture2D" uid="uid://bxrefqwtfeyx3" path="res://assets/rotating_barrier.png" id="1_lcpa3"]
-[ext_resource type="Script" uid="uid://b84jmsovhxolr" path="res://scenes/rotating_barrier.gd" id="1_xbnki"]
+[ext_resource type="Script" uid="uid://b84jmsovhxolr" path="res://scripts/rotating_barrier.gd" id="1_xbnki"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xbnki"]
 radius = 16.0312

@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://b6fo14cmk80ni"]
+[gd_scene load_steps=25 format=4 uid="uid://b6fo14cmk80ni"]
 
 [ext_resource type="Script" uid="uid://rm1r8csj8f0l" path="res://scripts/game_node.gd" id="1_02mmc"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_8ifkp"]
@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://bb27804tw76la" path="res://scenes/rotating_barrier.tscn" id="9_0e2kn"]
 [ext_resource type="PackedScene" uid="uid://d2rfvw30rsc42" path="res://scenes/speed_power_up.tscn" id="9_yjl7k"]
 [ext_resource type="Texture2D" uid="uid://caxd1aecjypxj" path="res://assets/hamburger_menu_icon_32x32.png" id="16_nrtaf"]
+[ext_resource type="Script" uid="uid://c0v206u053ma3" path="res://scenes/menu_button.gd" id="20_kashw"]
+[ext_resource type="PackedScene" uid="uid://dbets3r6ts0vj" path="res://scenes/pause_menu.tscn" id="21_3u32m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nrtaf"]
 texture = ExtResource("1_8ifkp")
@@ -109,19 +111,26 @@ one_shot = true
 position = Vector2(2, -22)
 stream = ExtResource("8_2rvev")
 
-[node name="MenuButton" type="MenuButton" parent="."]
-offset_left = 596.0
-offset_top = -83.0
-offset_right = 636.0
-offset_bottom = -43.0
+[node name="MenuButton" type="Button" parent="."]
+offset_left = 592.0
+offset_top = -72.0
+offset_right = 632.0
+offset_bottom = -32.0
 icon = ExtResource("16_nrtaf")
-item_count = 1
-popup/item_0/id = 0
+script = ExtResource("20_kashw")
 
 [node name="powerup_timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
 
+[node name="pause_menu" parent="." instance=ExtResource("21_3u32m")]
+offset_left = 296.0
+offset_top = -96.0
+offset_right = 296.0
+offset_bottom = -96.0
+scale = Vector2(3.85234, 4.44128)
+
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="timeout" from="powerup_timer" to="." method="_on_powerup_timer_timeout"]

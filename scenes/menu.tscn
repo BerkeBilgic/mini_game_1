@@ -21,4 +21,18 @@ stream = ExtResource("2_vjb58")
 [node name="button_click" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_con2f")
 
+[node name="settings" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -479.0
+offset_right = 59.0
+offset_bottom = -448.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

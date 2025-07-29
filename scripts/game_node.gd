@@ -13,6 +13,7 @@ extends Node2D
 
 @onready var timer: Timer = $Timer
 @onready var powerup_timer: Timer = $powerup_timer
+@onready var pause_menu: Control = $pause_menu
 
 
 
@@ -31,6 +32,9 @@ const SPEED=300
 
 var current_barrier=null
 #var current_powerup=null
+
+var is_paused=false
+
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -166,6 +170,7 @@ func _on_timer_timeout() -> void:
 	
 
 func _ready() -> void:
+	pause_menu.visible=false
 	powerup_timer.start()
 	#powerup_timer.timeout(connect(signal(spawn_powerup)))
 	
@@ -206,3 +211,11 @@ func _on_speed_powerup_collected() -> void:
 	ball.apply_speed_boost(2.0,1.0)
 	print("speed power up collected! speed: ",ball.SPEED)
 	powerup_timer.start()
+
+
+func _on_menu_button_pressed() -> void:
+	is_paused=true
+	pause_menu.visible=true
+	get_tree().paused=is_paused
+	
+	
