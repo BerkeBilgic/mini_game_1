@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b44rlhwo0xp34"]
+
+[ext_resource type="Script" uid="uid://crsoc5ao2mjpy" path="res://scripts/music_manager.gd" id="1_k17rw"]
+
+[node name="menu_music" type="AudioStreamPlayer2D"]
+script = ExtResource("1_k17rw")

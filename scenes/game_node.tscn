@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bb27804tw76la" path="res://scenes/rotating_barrier.tscn" id="9_0e2kn"]
 [ext_resource type="PackedScene" uid="uid://d2rfvw30rsc42" path="res://scenes/speed_power_up.tscn" id="9_yjl7k"]
 [ext_resource type="Texture2D" uid="uid://caxd1aecjypxj" path="res://assets/hamburger_menu_icon_32x32.png" id="16_nrtaf"]
-[ext_resource type="Script" uid="uid://c0v206u053ma3" path="res://scenes/menu_button.gd" id="20_kashw"]
+[ext_resource type="Script" uid="uid://c0v206u053ma3" path="res://scripts/menu_button.gd" id="20_kashw"]
 [ext_resource type="PackedScene" uid="uid://dbets3r6ts0vj" path="res://scenes/pause_menu.tscn" id="21_3u32m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nrtaf"]
