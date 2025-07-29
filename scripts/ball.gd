@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 		speed_booster()
 		velocity = velocity.normalized() * SPEED
 		bouncing_sound.play()
+		
 		GlobalVars.counter+=1
 		
 		var collider = collision.get_collider()
@@ -65,8 +66,6 @@ func _physics_process(delta: float) -> void:
 		if collider.name== "TileMapLayer":
 			
 			print("duvara çarptı ",SPEED)
-			GlobalVars.counter+=1
-			
 			
 			var world_pos = collision.get_position()
 			var tile_pos = tile_map.local_to_map(world_pos)
@@ -77,7 +76,6 @@ func _physics_process(delta: float) -> void:
 		if collider.name == "Paddle":
 			
 			print("Çarpışma oldu ")
-			GlobalVars.counter+=1
 			velocity.y = -abs(velocity.y)  # Yukarı seker
 			
 			var paddle_width=128 

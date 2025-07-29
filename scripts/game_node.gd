@@ -7,9 +7,11 @@ extends Node2D
 @onready var game_over_ui: CanvasLayer = $GameOver_UI
 @onready var player_1_score: Label = $player1_score
 @onready var player_2_score: Label = $player2_score
+@onready var hit_count: Label = $hit_count
 
 @onready var win_sound: AudioStreamPlayer2D = $win_sound
 @onready var score_sound: AudioStreamPlayer2D = $score_sound
+
 
 @onready var timer: Timer = $Timer
 @onready var powerup_timer: Timer = $powerup_timer
@@ -77,7 +79,6 @@ func spawn_powerup():
 
 func add_point(to_player:int):
 	 
-	GlobalVars.counter=0
 	
 	if to_player==1:
 		player1_score+=1
@@ -177,9 +178,14 @@ func _ready() -> void:
 	game_over_ui.retry_pressed.connect(restart_game)
 	player_1_score.text="player1: "+str(player1_score)
 	player_2_score.text="player2: "+str(player2_score)
+	
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	hit_count.text="ball collides "+str(GlobalVars.counter)+" times"
+	
 	if GlobalVars.game_over:
 		return
 	
