@@ -3,10 +3,18 @@ extends CharacterBody2D
 #@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
-
+signal collision_happened
 
 var SPEED = 300.0
 var previous_speed = SPEED
+
+func apply_direction_power_up():
+	var random_x_direction=randf_range(-0.8,0.8)
+	var random_y_direction=randf_range(-0.8,0.8)
+	
+	var direction=Vector2(random_x_direction,random_y_direction).normalized()	
+	velocity=direction*SPEED
+	
 
 func apply_speed_boost(factor: float,duration_time:float):
 	previous_speed=SPEED
@@ -36,7 +44,6 @@ func ensure_valid_angle():
 		
 
 func _ready() -> void:
-	
 	velocity.y=150  
 
 func _physics_process(delta: float) -> void:
@@ -55,6 +62,8 @@ func _physics_process(delta: float) -> void:
 	
 	if collision:
 		speed_booster()
+		emit_signal("collision_happened")
+		
 		velocity = velocity.normalized() * SPEED
 		bouncing_sound.play()
 		
@@ -62,6 +71,11 @@ func _physics_process(delta: float) -> void:
 		
 		var collider = collision.get_collider()
 		print(collider.name)
+		
+		
+		#var relative_x=(position.x-collider.position.x)/(collider.width/2.0)
+		#var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
+		#velocity=direction*SPEED
 		
 		if collider.name== "TileMapLayer":
 			
@@ -81,8 +95,7 @@ func _physics_process(delta: float) -> void:
 			var paddle_width=128 
 			
 			var relative_x=(position.x-collider.position.x)/(paddle_width/2.0)
-			print(round(paddle_width),round(position.x),round(collider.position.x))
-			print(SPEED)
+			
 			var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 			velocity=direction*SPEED
 			

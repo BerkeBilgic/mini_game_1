@@ -14,7 +14,8 @@ extends Node2D
 
 
 @onready var timer: Timer = $Timer
-@onready var powerup_timer: Timer = $powerup_timer
+@onready var power_up_timer: Timer = $powerup_timer
+
 @onready var pause_menu: Control = $pause_menu
 
 @onready var time_counter: CanvasLayer = $time_counter
@@ -57,26 +58,34 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	current_barrier=barrier
 	
 
-func spawn_powerup():
+func spawn_power_up():
+	print("Power up spawnlandı")
+
 	var rng = RandomNumberGenerator.new()
 	rng.randomize() # rastgeleliği sağlamak için
 
 	var random_x = rng.randi_range(100, 600)
-	var random_y = rng.randi_range(-170, 170)
+	var random_y = rng.randi_range(-160, 160)
 	var power_up_pos=Vector2(random_x,random_y)
 	
 	var index=rng.randi_range(0,power_up_scenes.size()-1)
-	var powerup=power_up_scenes[index].instantiate()
+	var power_up=power_up_scenes[index].instantiate()
 	
-	powerup.connect("speed_power_up_collected", Callable(self, "_on_speed_powerup_collected"))
+	if power_up.has_signal("speed_power_up_collected"):
+		power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
+
+	if power_up.has_signal("direction_power_up_collected"):
+		power_up.connect("direction_power_up_collected", Callable(self, "_on_direction_power_up_collected"))
+
+	#power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
+	#power_up.connect("direction_power_up_collected",Callable(self,"_on_direction_power_up_collected"))
 	#ilk sinyal emit edilince, sağdaki fonksiyonu çağırır
 	
-	powerup.global_position=power_up_pos
-	add_child(powerup)
+	power_up.global_position=power_up_pos
+	
+	add_child(power_up)
 	
 
-
-	
 
 func add_point(to_player:int):
 	 
@@ -142,6 +151,7 @@ func restart_game():
 
 
 func reset_ball(to_player:int):
+	GlobalVars.paddle_speed=350
 	ball.SPEED=300
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
@@ -173,9 +183,10 @@ func _on_timer_timeout() -> void:
 	
 
 func _ready() -> void:
+	ball.connect("collision_happened", Callable(self, "_on_collision_happened"))
 	pause_menu.visible=false
-	powerup_timer.start()
-	#powerup_timer.timeout(connect(signal(spawn_powerup)))
+	power_up_timer.start()
+	#powerup_timer.timeout(connect(signal(spawn_power_up)))
 	
 	game_over_ui.retry_pressed.connect(restart_game)
 	player_1_score.text="player1: "+str(player1_score)
@@ -186,6 +197,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	if Input.is_action_just_pressed("ui_accept"):
+		spawn_power_up()
+		
+		
 	hit_count.text="ball collides "+str(GlobalVars.counter)+" times"
 	
 	if GlobalVars.game_over:
@@ -211,14 +226,19 @@ func _process(delta: float) -> void:
 			
 
 func _on_powerup_timer_timeout() -> void:
-	spawn_powerup()
+	spawn_power_up()
 	
 
-func _on_speed_powerup_collected() -> void:
+func _on_direction_power_up_collected():
+	print("direction power up alındı")
+	ball.apply_direction_power_up()
+	power_up_timer.start()
+	
+func _on_speed_power_up_collected() -> void:
 	
 	ball.apply_speed_boost(2.0,1.0)
 	print("speed power up collected! speed: ",ball.SPEED)
-	powerup_timer.start()
+	power_up_timer.start()
 
 
 func _on_menu_button_pressed() -> void:
@@ -226,4 +246,7 @@ func _on_menu_button_pressed() -> void:
 	pause_menu.visible=true
 	get_tree().paused=is_paused
 	
-	
+
+func _on_collision_happened():
+	print("sinyal alındı")
+	GlobalVars.paddle_speed+=1
