@@ -7,7 +7,7 @@
 [node name="Main_Menu" type="CanvasLayer"]
 script = ExtResource("1_yqeox")
 
-[node name="Button" type="Button" parent="."]
+[node name="Play_game" type="Button" parent="."]
 z_index = 1
 offset_left = 330.0
 offset_top = 123.0
@@ -35,4 +35,21 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Settings"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="exit" type="Button" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 199.0
+offset_right = 59.0
+offset_bottom = 230.0
+grow_horizontal = 2
+text = "Exit "
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="."]
+size = Vector2i(329, 100)
+dialog_text = "Are you sure you want to quit the game?"
+
+[connection signal="pressed" from="Play_game" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

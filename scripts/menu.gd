@@ -2,6 +2,7 @@ extends CanvasLayer
 
 
 @onready var button_click: AudioStreamPlayer2D = $button_click
+@onready var confirmation_dialog: ConfirmationDialog = $ConfirmationDialog
 
 
 
@@ -34,3 +35,12 @@ func _on_button_pressed() -> void:
 	
 func _on_timer_timeout():	
 	get_tree().change_scene_to_file("res://scenes/1_player_2_player_sceen.tscn")
+
+
+func _on_exit_pressed() -> void:
+	confirmation_dialog.popup_centered()
+	
+
+
+func _on_confirmation_dialog_confirmed() -> void:
+	get_tree().quit()
