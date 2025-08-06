@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://b6fo14cmk80ni"]
+[gd_scene load_steps=26 format=4 uid="uid://b6fo14cmk80ni"]
 
 [ext_resource type="Script" uid="uid://rm1r8csj8f0l" path="res://scripts/game_node.gd" id="1_02mmc"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_8ifkp"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://caxd1aecjypxj" path="res://assets/hamburger_menu_icon_32x32.png" id="16_nrtaf"]
 [ext_resource type="Script" uid="uid://c0v206u053ma3" path="res://scripts/menu_button.gd" id="20_kashw"]
 [ext_resource type="PackedScene" uid="uid://dbets3r6ts0vj" path="res://scenes/pause_menu.tscn" id="21_3u32m"]
+[ext_resource type="PackedScene" uid="uid://oeffm7u3tql0" path="res://scenes/time_counter.tscn" id="22_3u32m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nrtaf"]
 texture = ExtResource("1_8ifkp")
@@ -135,6 +136,8 @@ offset_left = 352.0
 offset_top = -352.0
 offset_right = 392.0
 offset_bottom = -329.0
+
+[node name="time_counter" parent="." instance=ExtResource("22_3u32m")]
 
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

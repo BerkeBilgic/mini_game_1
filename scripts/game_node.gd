@@ -17,6 +17,7 @@ extends Node2D
 @onready var powerup_timer: Timer = $powerup_timer
 @onready var pause_menu: Control = $pause_menu
 
+@onready var time_counter: CanvasLayer = $time_counter
 
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
@@ -79,6 +80,7 @@ func spawn_powerup():
 
 func add_point(to_player:int):
 	 
+	time_counter.reset_time()
 	
 	if to_player==1:
 		player1_score+=1
