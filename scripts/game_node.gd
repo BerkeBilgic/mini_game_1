@@ -39,7 +39,7 @@ var current_barrier=null
 
 var is_paused=false
 
-
+var general_barrier=null
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
 	if current_barrier and current_barrier.is_inside_tree():
@@ -54,6 +54,7 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	
 	var barrier=obstacle_scenes[index].instantiate()
 	barrier.global_position=position
+	general_barrier=barrier
 	add_child(barrier)
 	current_barrier=barrier
 	
@@ -63,7 +64,8 @@ func spawn_power_up():
 
 	var rng = RandomNumberGenerator.new()
 	rng.randomize() # rastgeleliği sağlamak için
-
+	
+	var is_pos_valid=false
 	var random_x = rng.randi_range(100, 600)
 	var random_y = rng.randi_range(-160, 160)
 	var power_up_pos=Vector2(random_x,random_y)
@@ -78,7 +80,11 @@ func spawn_power_up():
 		power_up.connect("direction_power_up_collected", Callable(self, "_on_direction_power_up_collected"))
 		
 	if power_up.has_signal("shrink_power_up_collected"):
-		power_up.connect("shrink_power_up_collected",Callable(self,"_on_shrink_power_up_collected"))	
+		power_up.connect("shrink_power_up_collected",Callable(self,"_on_shrink_power_up_collected"))
+		
+	if power_up.has_signal("reverse_dir_for_paddle_collected"):
+		power_up.connect("reverse_dir_for_paddle_collected",Callable(self,"_on_reverse_dir_for_paddle_collected"))
+				
 
 	#power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
 	#power_up.connect("direction_power_up_collected",Callable(self,"_on_direction_power_up_collected"))
@@ -200,11 +206,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	var max_collision_per_turn=0
 	if Input.is_action_just_pressed("ui_accept"):
 		spawn_power_up()
 		
 		
-	hit_count.text="ball collides "+str(GlobalVars.counter)+" times"
+	hit_count.text="ball collides "+str(GlobalVars.global_counter)+" times"
 	
 	if GlobalVars.game_over:
 		return
@@ -281,6 +288,21 @@ func _on_shrink_power_up_collected():
 		#paddle_2.scale=original_scale
 		
 
+func _on_reverse_dir_for_paddle_collected():
+	if GlobalVars.last_touch==0:
+		paddle_2.reverse_controls=true
+		
+		var t = get_tree().create_timer(5.0)
+		await t.timeout
+		paddle_2.reverse_controls = false
+		
+	elif GlobalVars.last_touch==1:
+		paddle.reverse_controls=true
+		
+		var t=get_tree().create_timer(5.0)
+		await t.timeout
+		paddle.reverse_controls=false
+			
 
 func _on_menu_button_pressed() -> void:
 	is_paused=true

@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.normalized() * SPEED
 		bouncing_sound.play()
 		
-		GlobalVars.counter+=1
+		GlobalVars.global_counter+=1
 		
 		var collider = collision.get_collider()
 		print(collider.name)

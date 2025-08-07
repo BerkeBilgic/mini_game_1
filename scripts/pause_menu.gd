@@ -23,4 +23,4 @@ func on_restart_pressed():
 func on_exit_pressed():
 	get_tree().paused=false
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
-	GlobalVars.counter=0
+	GlobalVars.global_counter=0
