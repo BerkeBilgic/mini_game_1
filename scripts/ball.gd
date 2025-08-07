@@ -88,8 +88,8 @@ func _physics_process(delta: float) -> void:
 			
 				
 		if collider.name == "Paddle":
-			
-			print("Çarpışma oldu ")
+			GlobalVars.last_touch=0
+			print("Çarpışma oldu ",collider.name)
 			velocity.y = -abs(velocity.y)  # Yukarı seker
 			
 			var paddle_width=128 
@@ -99,7 +99,23 @@ func _physics_process(delta: float) -> void:
 			var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 			velocity=direction*SPEED
 			
+	
+		elif collider.name=="paddle2":
+			print("Çarpışma oldu ",collider.name)
+			GlobalVars.last_touch=1
+		
+			velocity.y = abs(velocity.y)  # aşağı seker
+			
+			var paddle_width=128 
+			
+			var relative_x=(position.x-collider.position.x)/(paddle_width/2.0)
+			
+			var direction=Vector2(relative_x*0.8,1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
+			velocity=direction*SPEED
+		
+			
 		else:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
+		
 		

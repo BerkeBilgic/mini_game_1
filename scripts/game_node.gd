@@ -76,6 +76,9 @@ func spawn_power_up():
 
 	if power_up.has_signal("direction_power_up_collected"):
 		power_up.connect("direction_power_up_collected", Callable(self, "_on_direction_power_up_collected"))
+		
+	if power_up.has_signal("shrink_power_up_collected"):
+		power_up.connect("shrink_power_up_collected",Callable(self,"_on_shrink_power_up_collected"))	
 
 	#power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
 	#power_up.connect("direction_power_up_collected",Callable(self,"_on_direction_power_up_collected"))
@@ -239,6 +242,44 @@ func _on_speed_power_up_collected() -> void:
 	ball.apply_speed_boost(2.0,1.0)
 	print("speed power up collected! speed: ",ball.SPEED)
 	power_up_timer.start()
+
+
+func _on_shrink_power_up_collected():
+	var original_scale = paddle.scale  # Vector2(x, y)
+	var sprite_1=paddle.get_node("paddle_sprite")
+	var sprite_2=paddle_2.get_node("paddle2_sprite")
+	
+	var width_before=sprite_1.texture.get_width()*original_scale.x
+	
+	
+	if GlobalVars.last_touch==0:
+		paddle_2.scale.x*=0.8
+		
+		var width_after=sprite_1.texture.get_width()*original_scale.x
+		paddle_2.position.x+=(width_before-width_after)/2.0
+		
+		await get_tree().create_timer(3).timeout
+		
+		var width_now=sprite_2.texture.get_width()*paddle_2.scale.x
+		paddle_2.scale.x*=10/8.0
+		
+		var width_after_expand=sprite_2.texture.get_width()*paddle_2.scale.x
+		#paddle_2.scale=original_scale
+		
+	elif GlobalVars.last_touch==1:
+		paddle.scale.x*=0.8
+		
+		var width_after=sprite_2.texture.get_width()*original_scale.x
+		paddle.position.x+=(width_before-width_after)/2.0
+		
+		await get_tree().create_timer(3).timeout
+		
+		var width_now=sprite_2.texture.get_width()*paddle_2.scale.x
+		paddle.scale.x*=10/8.0
+		
+		var width_after_expand=sprite_2.texture.get_width()*paddle_2.scale.x
+		#paddle_2.scale=original_scale
+		
 
 
 func _on_menu_button_pressed() -> void:
