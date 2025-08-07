@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var game_over_label: Label = $Game_over_label
 @onready var retry_button: Button = $retry_button
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
-
+@onready var exit_button: Button = $exit_button
 
 
 signal retry_pressed
@@ -40,3 +40,7 @@ func show_ui(winner_text:String):
 func _on_timer_timeout():
 	retry_pressed.emit() #emit ile bu sinyale sahip her şey tetiklenir
 		
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
