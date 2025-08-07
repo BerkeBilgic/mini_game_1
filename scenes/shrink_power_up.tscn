@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://chtjribnydkc1"]
 
 [ext_resource type="Texture2D" uid="uid://07fvmr0hlytr" path="res://assets/shrink_power_up.png" id="1_emh8c"]
-[ext_resource type="Script" uid="uid://tpm455xrqdpq" path="res://scenes/shrink_power_up.gd" id="1_qr7uw"]
+[ext_resource type="Script" uid="uid://tpm455xrqdpq" path="res://scripts/shrink_power_up.gd" id="1_qr7uw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qr7uw"]
 radius = 16.0
