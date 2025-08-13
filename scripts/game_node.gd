@@ -20,15 +20,22 @@ extends Node2D
 
 @onready var time_counter: CanvasLayer = $time_counter
 
+@onready var countdown_label: Label = $countdown_label
+
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
+
+
+
 
 var loc_of_barriers=Vector2(0,0)
 
 #var game_over=false bunu globalde oluşturdum
 
 var initial_pos_ball=Vector2(-1,-30)
+var p1_pos=Vector2(11,-1)
+var p2_pos=Vector2(11,-384)
 var player1_score=0
 var player2_score=0
 var pending_player=0
@@ -40,6 +47,9 @@ var current_barrier=null
 var is_paused=false
 
 var general_barrier=null
+
+var set_taken_by_p1=0
+var set_taken_by_p2=0
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
 	if current_barrier and current_barrier.is_inside_tree():
@@ -102,39 +112,82 @@ func add_point(to_player:int):
 	
 	if to_player==1:
 		player1_score+=1
-		if player1_score!=GlobalVars.score_for_win:
-			spawn_random_barrier()
-			score_sound.play()
-			
-		player_1_score.text="player1: "+str(player1_score)
-		ball.position=initial_pos_ball
-		reset_ball_delay(to_player,1)
 		
+		
+		if player1_score<GlobalVars.score_for_set: #set alınmadı
+			score_sound.play()
+			spawn_random_barrier()
+			player_1_score.text="player1: "+str(player1_score)
+			reset_ball_delay(to_player,1) # set alınmadığında 1 saniyelik delay lazım
+			
+		
+		elif player1_score==GlobalVars.score_for_set: #set alındıysa
+			#ball.set_physics_process(false)
+			set_taken_by_p1+=1
+			player1_score=0
+			player2_score=0
+			
+		
+			if set_taken_by_p1<GlobalVars.score_for_win: #1.oyuncu henüz oyunu kazanmadıysa
+				await countdown_for_next_set()
+				reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
+				
+			elif set_taken_by_p1==GlobalVars.score_for_win: #1.oyuncu oyunu kazandıysa
+				game_over_func("Player 1 wins")
+				audio_play()
+				
+		ball.position=initial_pos_ball
 		
 		
 	elif to_player==2:
 		player2_score+=1
-		if player2_score!=GlobalVars.score_for_win:
+		
+		
+		if player2_score<GlobalVars.score_for_set: #set bitmediyse
 			spawn_random_barrier()
 			score_sound.play()
+			player_2_score.text="player2: "+str(player2_score)
+			reset_ball_delay(to_player,1)
+		
 			
-		player_2_score.text="player2: "+str(player2_score)
-		ball.position=initial_pos_ball
-		reset_ball_delay(to_player,1)
 		
+		elif player2_score==GlobalVars.score_for_set: #set alındıysa
+			ball.set_physics_process(false)
+			set_taken_by_p2+=1	
+			player1_score=0
+			player2_score=0
+			
 		
-		
-	if player1_score==GlobalVars.score_for_win:
-		ball.set_physics_process(false)
-		game_over_func("Player 1 wins")
-		audio_play()
-		
-	elif player2_score==GlobalVars.score_for_win:
-		ball.set_physics_process(false)
-		game_over_func("Player 2 wins")	
-		audio_play()
+			if set_taken_by_p2<GlobalVars.score_for_win: #oyun bitmediyse
+				await countdown_for_next_set()
+				reset_ball(1)
 	
 		
+			elif set_taken_by_p2==GlobalVars.score_for_win: #oyun bittiyse
+				game_over_func("Player 2 wins")
+				audio_play()
+				
+		ball.position=initial_pos_ball
+		
+func countdown_for_next_set():
+	ball.position=initial_pos_ball
+	countdown_label.visible=true
+	ball.set_physics_process(false)	
+	var time_left:=3
+	
+	while time_left>0:
+		countdown_label.text=str(time_left)
+		countdown_label.modulate=Color(1,1,1,1) #tam opak olması için içi 1,1,1,1
+		countdown_label.scale=Vector2(1,1) #bunu yapmamızın sebebi sayıyı büyüttükten sonra yeni sayıda eski haline çevirebilmek
+		
+		var tween=create_tween()
+		tween.tween_property(countdown_label,"scale",Vector2(2,2),1.0) #countdown label 2,2 ile 1 sn boyunca scale edilecek
+		tween.tween_property(countdown_label,"modulate",Color(0,0,0,0),1.0) #label 1 saniye içinde saydamlaşsın
+		
+		await get_tree().create_timer(1.0).timeout	
+		time_left-=1
+		
+	countdown_label.visible=false		
 
 func game_over_func(winner_text:String):
 	
@@ -143,7 +196,8 @@ func game_over_func(winner_text:String):
 	paddle.set_physics_process(false)
 	paddle_2.set_physics_process(false)
 	game_over_ui.show_ui(winner_text) 
-
+	player1_score=0
+	player2_score=0
 
 func audio_play():
 	if not win_sound.playing:
@@ -164,7 +218,9 @@ func reset_ball(to_player:int):
 	ball.SPEED=300
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
-
+	#paddle.position=p1_pos
+	#paddle_2.position=p2_pos
+	
 	var angle_x=randf_range(-0.65,0.65)
 	var direction_y
 	
@@ -179,7 +235,7 @@ func reset_ball(to_player:int):
 		ball.set_physics_process(false)
 
 func reset_ball_delay(player:int,wait_time:float):
-	ball.position=initial_pos_ball
+	
 	pending_player=player
 	timer.start(wait_time)
 	ball.set_physics_process(false)  # bekleme sırasında durdur
