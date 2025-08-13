@@ -22,6 +22,9 @@ extends Node2D
 
 @onready var countdown_label: Label = $countdown_label
 
+@onready var set_score_1: Label = $set_score_1
+@onready var set_score_2: Label = $set_score_2
+
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
@@ -126,9 +129,12 @@ func add_point(to_player:int):
 			set_taken_by_p1+=1
 			player1_score=0
 			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			set_score_1.text="Set score:" +str(set_taken_by_p1)
 			
-		
 			if set_taken_by_p1<GlobalVars.score_for_win: #1.oyuncu henüz oyunu kazanmadıysa
+				
 				await countdown_for_next_set()
 				reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
 				
@@ -154,9 +160,11 @@ func add_point(to_player:int):
 		elif player2_score==GlobalVars.score_for_set: #set alındıysa
 			ball.set_physics_process(false)
 			set_taken_by_p2+=1	
+			set_score_2.text="Set score:" +str(set_taken_by_p2)
 			player1_score=0
 			player2_score=0
-			
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
 		
 			if set_taken_by_p2<GlobalVars.score_for_win: #oyun bitmediyse
 				await countdown_for_next_set()

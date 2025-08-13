@@ -148,6 +148,20 @@ offset_right = 448.0
 offset_bottom = 48.0
 theme_override_font_sizes/font_size = 100
 
+[node name="set_score_1" type="Label" parent="."]
+offset_left = 88.0
+offset_top = -440.0
+offset_right = 162.0
+offset_bottom = -417.0
+text = "Set score:0"
+
+[node name="set_score_2" type="Label" parent="."]
+offset_left = 632.0
+offset_top = -432.0
+offset_right = 672.0
+offset_bottom = -409.0
+text = "Set score:0"
+
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
