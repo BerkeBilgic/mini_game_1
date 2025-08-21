@@ -18,7 +18,7 @@ func on_resume_pressed():
 func on_restart_pressed():
 	get_tree().paused=false
 	get_tree().reload_current_scene()
-	GlobalVars.counter=0
+	GlobalVars.global_counter=0
 	
 func on_exit_pressed():
 	get_tree().paused=false

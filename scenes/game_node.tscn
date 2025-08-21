@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=4 uid="uid://b6fo14cmk80ni"]
+[gd_scene load_steps=25 format=4 uid="uid://b6fo14cmk80ni"]
 
 [ext_resource type="Script" uid="uid://rm1r8csj8f0l" path="res://scripts/game_node.gd" id="1_02mmc"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_8ifkp"]
@@ -11,12 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://hde60jchv37a" path="res://scenes/control.tscn" id="5_ld4m0"]
 [ext_resource type="PackedScene" uid="uid://jd0j35sg1b3v" path="res://scenes/moving_platform.tscn" id="5_nrtaf"]
 [ext_resource type="PackedScene" uid="uid://1ucglq2jjg8b" path="res://scenes/paddle_2.tscn" id="6_02hjv"]
-[ext_resource type="PackedScene" uid="uid://dkib4bi2cakgu" path="res://scenes/orange_moving_platform_1.tscn" id="6_m4c5c"]
-[ext_resource type="PackedScene" uid="uid://xtw12il1e14x" path="res://scenes/orange_moving_platform2.tscn" id="7_2rvev"]
 [ext_resource type="AudioStream" uid="uid://c40wmxsmtyjho" path="res://assets/624878__sonically_sound__old-video-game-4.wav" id="7_m4c5c"]
 [ext_resource type="PackedScene" uid="uid://bdl8w47xfj8hv" path="res://scenes/barrier_4.tscn" id="8_0l32r"]
 [ext_resource type="AudioStream" uid="uid://d2lun0qyla6sc" path="res://assets/score_sound.mp3" id="8_2rvev"]
-[ext_resource type="PackedScene" uid="uid://bb27804tw76la" path="res://scenes/rotating_barrier.tscn" id="9_0e2kn"]
 [ext_resource type="PackedScene" uid="uid://d2rfvw30rsc42" path="res://scenes/speed_power_up.tscn" id="9_yjl7k"]
 [ext_resource type="PackedScene" uid="uid://dbvw6qpxdpx4" path="res://scenes/direction_power_up.tscn" id="11_hagl0"]
 [ext_resource type="PackedScene" uid="uid://bjl1owdnv1v0k" path="res://scenes/reverse_dir_for_paddle.tscn" id="13_8aja7"]
@@ -62,7 +59,7 @@ sources/1 = SubResource("TileSetAtlasSource_0l32r")
 
 [node name="game_node" type="Node2D"]
 script = ExtResource("1_02mmc")
-obstacle_scenes = Array[PackedScene]([ExtResource("2_02hjv"), ExtResource("4_2rvev"), ExtResource("8_0l32r"), ExtResource("3_m4c5c"), ExtResource("5_nrtaf"), ExtResource("7_2rvev"), ExtResource("6_m4c5c"), ExtResource("9_0e2kn")])
+obstacle_scenes = Array[PackedScene]([ExtResource("2_02hjv"), ExtResource("3_m4c5c"), ExtResource("4_2rvev"), ExtResource("8_0l32r"), ExtResource("5_nrtaf")])
 power_up_scenes = Array[PackedScene]([ExtResource("9_yjl7k"), ExtResource("11_hagl0"), ExtResource("13_8aja7")])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]

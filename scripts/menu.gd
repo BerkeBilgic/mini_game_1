@@ -9,7 +9,7 @@ extends CanvasLayer
 func _ready() -> void:
 	MusicManager.play()
 	MusicManager.connect("finished",Callable(self,"_on_music_finished"))
-	
+	pass 
 
 func _on_music_finished():
 	MusicManager.play()	

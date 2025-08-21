@@ -27,4 +27,13 @@ offset_right = 389.0
 offset_bottom = 166.0
 text = "2 player"
 
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 452.0
+offset_right = 333.0
+offset_bottom = 483.0
+text = "back"
+
 [connection signal="pressed" from="2 player" to="." method="_on_2_player_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

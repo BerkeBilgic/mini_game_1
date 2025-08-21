@@ -19,7 +19,7 @@ size = Vector2(7, 16)
 size = Vector2(7.5, 16)
 
 [node name="RotatingBarrier" type="CharacterBody2D"]
-position = Vector2(233, 2)
+position = Vector2(40, 0)
 script = ExtResource("1_xbnki")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

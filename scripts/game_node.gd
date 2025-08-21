@@ -58,18 +58,22 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 	if current_barrier and current_barrier.is_inside_tree():
 		current_barrier.queue_free() #önceki engeli silmek için
 		
+	if GlobalVars.is_set_taken:
+		current_barrier.queue_free()
+		
+		
+	else:	
+		var position=Vector2(0,0)
+		var rng=RandomNumberGenerator.new()
+		rng.randomize() #zamana göre rastgele seed üretmeyi sağlar
 	
-	var position=Vector2(0,0)
-	var rng=RandomNumberGenerator.new()
-	rng.randomize() #zamana göre rastgele seed üretmeyi sağlar
+		var index=rng.randi_range(0,obstacle_scenes.size()-1)
 	
-	var index=rng.randi_range(0,obstacle_scenes.size()-1)
-	
-	var barrier=obstacle_scenes[index].instantiate()
-	barrier.global_position=position
-	general_barrier=barrier
-	add_child(barrier)
-	current_barrier=barrier
+		var barrier=obstacle_scenes[index].instantiate()
+		barrier.global_position=position
+		general_barrier=barrier
+		add_child(barrier)
+		current_barrier=barrier
 	
 
 func spawn_power_up():
@@ -118,6 +122,7 @@ func add_point(to_player:int):
 		
 		
 		if player1_score<GlobalVars.score_for_set: #set alınmadı
+			GlobalVars.is_set_taken=false
 			score_sound.play()
 			spawn_random_barrier()
 			player_1_score.text="player1: "+str(player1_score)
@@ -125,7 +130,8 @@ func add_point(to_player:int):
 			
 		
 		elif player1_score==GlobalVars.score_for_set: #set alındıysa
-			#ball.set_physics_process(false)
+			ball.set_physics_process(false)
+			GlobalVars.is_set_taken=true
 			set_taken_by_p1+=1
 			player1_score=0
 			player2_score=0
@@ -150,15 +156,17 @@ func add_point(to_player:int):
 		
 		
 		if player2_score<GlobalVars.score_for_set: #set bitmediyse
+			GlobalVars.is_set_taken=false
 			spawn_random_barrier()
 			score_sound.play()
 			player_2_score.text="player2: "+str(player2_score)
 			reset_ball_delay(to_player,1)
-		
+			
 			
 		
 		elif player2_score==GlobalVars.score_for_set: #set alındıysa
 			ball.set_physics_process(false)
+			GlobalVars.is_set_taken=true
 			set_taken_by_p2+=1	
 			set_score_2.text="Set score:" +str(set_taken_by_p2)
 			player1_score=0
@@ -188,9 +196,9 @@ func countdown_for_next_set():
 		countdown_label.modulate=Color(1,1,1,1) #tam opak olması için içi 1,1,1,1
 		countdown_label.scale=Vector2(1,1) #bunu yapmamızın sebebi sayıyı büyüttükten sonra yeni sayıda eski haline çevirebilmek
 		
-		var tween=create_tween()
-		tween.tween_property(countdown_label,"scale",Vector2(2,2),1.0) #countdown label 2,2 ile 1 sn boyunca scale edilecek
-		tween.tween_property(countdown_label,"modulate",Color(0,0,0,0),1.0) #label 1 saniye içinde saydamlaşsın
+		#var tween=create_tween()
+		#tween.tween_property(countdown_label,"scale",Vector2(2,2),1.0) #countdown label 2,2 ile 1 sn boyunca scale edilecek
+		#tween.tween_property(countdown_label,"modulate",Color(0.1,0.1,0.1,0.1),1.0) #label 1 saniye içinde saydamlaşsın
 		
 		await get_tree().create_timer(1.0).timeout	
 		time_left-=1
