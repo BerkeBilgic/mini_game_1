@@ -280,6 +280,9 @@ func _on_timer_timeout() -> void:
 	
 
 func _ready() -> void:
+	GlobalVars.game_over=false
+	GlobalVars.global_counter=0
+	
 	ball.connect("collision_happened", Callable(self, "_on_collision_happened"))
 	pause_menu.visible=false
 	power_up_timer.start()
@@ -328,7 +331,11 @@ func _process(delta: float) -> void:
 			
 
 func _on_powerup_timer_timeout() -> void:
-	spawn_power_up()
+	if GlobalVars.game_over:
+		pass
+		
+	else:	
+		spawn_power_up()
 	
 
 func _on_direction_power_up_collected():

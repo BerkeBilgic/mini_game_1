@@ -1,6 +1,9 @@
-extends CharacterBody2D
+extends StaticBody2D
 
 
 
-func _process(delta: float) -> void:
-	rotation += deg_to_rad(90) * delta  # saniyede 90 derece döner
+func _physics_process(delta: float) -> void:
+	if GlobalVars.game_over:
+		set_physics_process(false)
+	else:	
+		rotation += deg_to_rad(60) * delta  # saniyede 60 derece döner

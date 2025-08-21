@@ -18,7 +18,7 @@ size = Vector2(7, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j73kx"]
 size = Vector2(7.5, 16)
 
-[node name="RotatingBarrier" type="CharacterBody2D"]
+[node name="RotatingBarrier" type="StaticBody2D"]
 position = Vector2(40, 0)
 script = ExtResource("1_xbnki")
 
