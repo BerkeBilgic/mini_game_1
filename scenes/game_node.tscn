@@ -140,10 +140,10 @@ offset_bottom = -329.0
 
 [node name="countdown_label" type="Label" parent="."]
 visible = false
-offset_left = 296.0
-offset_top = -96.0
-offset_right = 448.0
-offset_bottom = 48.0
+offset_left = 336.0
+offset_top = -88.0
+offset_right = 488.0
+offset_bottom = 56.0
 theme_override_font_sizes/font_size = 100
 
 [node name="set_score_1" type="Label" parent="."]

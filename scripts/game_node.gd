@@ -39,9 +39,11 @@ var loc_of_barriers=Vector2(0,0)
 var initial_pos_ball=Vector2(-1,-30)
 var p1_pos=Vector2(11,-1)
 var p2_pos=Vector2(11,-384)
+
 var player1_score=0
 var player2_score=0
 var pending_player=0
+
 const SPEED=300
 
 var current_barrier=null
@@ -53,13 +55,17 @@ var general_barrier=null
 
 var set_taken_by_p1=0
 var set_taken_by_p2=0
+var current_index=0
+
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
+	
+	var prev_index=current_index
 	
 	if current_barrier and current_barrier.is_inside_tree():
 		current_barrier.queue_free() #önceki engeli silmek için
 		
 	if GlobalVars.is_set_taken:
-		current_barrier.queue_free()
+		current_barrier=null
 		
 		
 	else:	
@@ -68,13 +74,17 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 		rng.randomize() #zamana göre rastgele seed üretmeyi sağlar
 	
 		var index=rng.randi_range(0,obstacle_scenes.size()-1)
-	
+		current_index=index
+		
+		while index==prev_index:
+			index=rng.randi_range(0,obstacle_scenes.size()-1)
+			
 		var barrier=obstacle_scenes[index].instantiate()
 		barrier.global_position=position
 		general_barrier=barrier
 		add_child(barrier)
 		current_barrier=barrier
-	
+		barrier.add_to_group("barriers")
 
 func spawn_power_up():
 	print("Power up spawnlandı")
@@ -105,20 +115,23 @@ func spawn_power_up():
 	if power_up.has_signal("slow_power_up_collected"):
 		power_up.connect("slow_power_up_collected",Callable(self,"_on_slow_power_up_collected"))				
 
-	#power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
-	#power_up.connect("direction_power_up_collected",Callable(self,"_on_direction_power_up_collected"))
-	#ilk sinyal emit edilince, sağdaki fonksiyonu çağırır
 	
 	power_up.global_position=power_up_pos
 	
 	add_child(power_up)
+	power_up.add_to_group("power_ups")
+
+func clean_after_set_taken(): 
 	
-
-
+	for child in get_tree().get_nodes_in_group("barriers"):
+		child.queue_free()
+		
 func add_point(to_player:int):
-	 
 	time_counter.reset_time()
 	
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
 	if to_player==1:
 		player1_score+=1
 		
@@ -232,7 +245,8 @@ func restart_game():
 
 
 func reset_ball(to_player:int):
-	GlobalVars.paddle_speed=350
+	paddle.speed=360
+	paddle_2.speed=360
 	ball.SPEED=300
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
@@ -281,6 +295,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	var max_collision_per_turn=0
+	if GlobalVars.is_set_taken:
+		clean_after_set_taken()
+		
+		
 	if Input.is_action_just_pressed("ui_accept"):
 		spawn_power_up()
 		
@@ -380,16 +398,21 @@ func _on_reverse_dir_for_paddle_collected():
 
 func _on_slow_power_up_collected():
 	print("slow power up çalışıyor")
+	var prev_hit_count=GlobalVars.global_counter
 	
 	if GlobalVars.last_touch==0:
+		
+		var prev_speed=paddle_2.speed
 		paddle_2.speed*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle_2.speed*=2
+		paddle_2.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
 	
 	elif GlobalVars.last_touch==1:
+		
+		var prev_speed=paddle.speed
 		paddle.speed*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle.speed*=2
+		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
 			
 
 func _on_menu_button_pressed() -> void:
@@ -400,4 +423,5 @@ func _on_menu_button_pressed() -> void:
 
 func _on_collision_happened():
 	print("sinyal alındı")
-	GlobalVars.paddle_speed+=1
+	paddle.speed+=1
+	paddle_2.speed+=1
