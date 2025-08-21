@@ -101,7 +101,9 @@ func spawn_power_up():
 		
 	if power_up.has_signal("reverse_dir_for_paddle_collected"):
 		power_up.connect("reverse_dir_for_paddle_collected",Callable(self,"_on_reverse_dir_for_paddle_collected"))
-				
+
+	if power_up.has_signal("slow_power_up_collected"):
+		power_up.connect("slow_power_up_collected",Callable(self,"_on_slow_power_up_collected"))				
 
 	#power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
 	#power_up.connect("direction_power_up_collected",Callable(self,"_on_direction_power_up_collected"))
@@ -374,6 +376,20 @@ func _on_reverse_dir_for_paddle_collected():
 		var t=get_tree().create_timer(5.0)
 		await t.timeout
 		paddle.reverse_controls=false
+
+
+func _on_slow_power_up_collected():
+	print("slow power up çalışıyor")
+	
+	if GlobalVars.last_touch==0:
+		paddle_2.speed*=0.5
+		await get_tree().create_timer(3.0).timeout
+		paddle_2.speed*=2
+	
+	elif GlobalVars.last_touch==1:
+		paddle.speed*=0.5
+		await get_tree().create_timer(3.0).timeout
+		paddle.speed*=2
 			
 
 func _on_menu_button_pressed() -> void:

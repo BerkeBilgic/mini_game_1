@@ -64,11 +64,11 @@ text = "back"
 [node name="saved_label" type="Label" parent="."]
 visible = false
 layout_mode = 0
-offset_left = 307.0
-offset_top = 289.0
-offset_right = 357.0
-offset_bottom = 312.0
-scale = Vector2(2, 2)
+offset_left = 313.0
+offset_top = 300.0
+offset_right = 363.0
+offset_bottom = 323.0
+scale = Vector2(1.5, 1.5)
 text = "saved!"
 
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]

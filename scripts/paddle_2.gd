@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 var fixed_y;
 var reverse_controls=false
+var speed=360
 
 func _ready() -> void:
 	fixed_y=position.y
@@ -22,9 +23,9 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis(left_key,right_key)
 	
 	if direction:
-		velocity.x = direction * GlobalVars.paddle_speed
+		velocity.x = direction *speed #GlobalVars.paddle_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, GlobalVars.paddle_speed)
+		velocity.x = move_toward(velocity.x, 0,speed)
 
 	move_and_slide()
 	position.y=fixed_y
