@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-
+var pos=Vector2(180,0)
 
 func _physics_process(delta: float) -> void:
 	if GlobalVars.game_over:

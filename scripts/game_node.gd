@@ -69,22 +69,32 @@ func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, d
 		
 		
 	else:	
-		var position=Vector2(0,0)
+		var barrier_position=Vector2(0,0)
 		var rng=RandomNumberGenerator.new()
 		rng.randomize() #zamana göre rastgele seed üretmeyi sağlar
 	
 		var index=rng.randi_range(0,obstacle_scenes.size()-1)
-		current_index=index
+		
 		
 		while index==prev_index:
 			index=rng.randi_range(0,obstacle_scenes.size()-1)
-			
+		
+		current_index=index	
 		var barrier=obstacle_scenes[index].instantiate()
-		barrier.global_position=position
-		general_barrier=barrier
+		var p=barrier.get("pos")
+		
+		if p!=null:
+			barrier.global_position=barrier.pos
+		
+		else:	
+			barrier.global_position=barrier_position
+			#general_barrier=barrier
+			
 		add_child(barrier)
 		current_barrier=barrier
 		barrier.add_to_group("barriers")
+		print("barrier name: ",barrier)
+		print("barrier position: ",barrier.global_position)
 
 func spawn_power_up():
 	print("Power up spawnlandı")
