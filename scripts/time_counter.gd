@@ -13,11 +13,14 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	elapsed_time+=1
 	time_label.text=str(elapsed_time," s")
-
+	
 
 func reset_time():
 	elapsed_time=0
 	time_label.text=str(elapsed_time," s")
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	
+	if elapsed_time>GlobalVars.longest_turn:
+		GlobalVars.longest_turn=elapsed_time

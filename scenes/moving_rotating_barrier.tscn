@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3n88w6lq6tkp"]
+
+[ext_resource type="Script" uid="uid://cmexylnw3tx5f" path="res://moving_rotating_barrier.gd" id="1_m0wac"]
+[ext_resource type="PackedScene" uid="uid://bb27804tw76la" path="res://scenes/rotating_barrier.tscn" id="2_7iggn"]
+
+[node name="Moving_rotating_barrier" type="Node2D"]
+script = ExtResource("1_m0wac")
+
+[node name="RotatingBarrier" parent="." instance=ExtResource("2_7iggn")]
+position = Vector2(0, 0)

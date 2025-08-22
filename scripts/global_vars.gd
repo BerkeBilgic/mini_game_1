@@ -9,3 +9,5 @@ var last_touch=null
 var score_for_set=3
 var score_for_win=3
 var is_set_taken=false
+
+var longest_turn=0
