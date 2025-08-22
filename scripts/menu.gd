@@ -7,12 +7,8 @@ extends CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	MusicManager.play()
-	MusicManager.connect("finished",Callable(self,"_on_music_finished"))
 	pass 
 
-func _on_music_finished():
-	MusicManager.play()	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
