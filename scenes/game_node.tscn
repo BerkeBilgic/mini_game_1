@@ -130,9 +130,9 @@ scale = Vector2(3.85234, 4.44128)
 
 [node name="hit_count" type="Label" parent="."]
 offset_left = 352.0
-offset_top = -352.0
+offset_top = -272.0
 offset_right = 392.0
-offset_bottom = -329.0
+offset_bottom = -249.0
 
 [node name="time_counter" parent="." instance=ExtResource("22_3u32m")]
 

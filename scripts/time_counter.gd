@@ -24,3 +24,6 @@ func _process(delta: float) -> void:
 	
 	if elapsed_time>GlobalVars.longest_turn:
 		GlobalVars.longest_turn=elapsed_time
+	
+	if GlobalVars.game_over:
+		timer.stop()	

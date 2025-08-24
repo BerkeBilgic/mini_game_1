@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var retry_button: Button = $retry_button
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var exit_button: Button = $exit_button
+@onready var statistics: Label = $statistics
 
 
 signal retry_pressed
@@ -15,7 +16,11 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if GlobalVars.game_over:
+		statistics.text=str("winner: ",GlobalVars.winner,"\n","total score: ",str(GlobalVars.p1_score),"-",
+		str(GlobalVars.p2_score),"\n","total hit: ",str(GlobalVars.global_counter),"\n","longest turn: ",
+		str(GlobalVars.longest_turn),"s\n","power ups taken: ",str(GlobalVars.power_ups_taken))
+		
 
 
 func _on_retry_pressed():

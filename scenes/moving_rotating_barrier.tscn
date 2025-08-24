@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://d3n88w6lq6tkp"]
 
-[ext_resource type="Script" path="res://scripts/moving_rotating_barrier.gd" id="1_m0wac"]
+[ext_resource type="Script" uid="uid://cmexylnw3tx5f" path="res://scripts/moving_rotating_barrier.gd" id="1_m0wac"]
 [ext_resource type="PackedScene" uid="uid://bb27804tw76la" path="res://scenes/rotating_barrier.tscn" id="2_7iggn"]
 
 [node name="Moving_rotating_barrier" type="Node2D"]

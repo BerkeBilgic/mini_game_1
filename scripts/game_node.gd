@@ -144,7 +144,7 @@ func add_point(to_player:int):
 		
 	if to_player==1:
 		player1_score+=1
-		
+		GlobalVars.p1_score+=1
 		
 		if player1_score<GlobalVars.score_for_set: #set alınmadı
 			GlobalVars.is_set_taken=false
@@ -171,6 +171,7 @@ func add_point(to_player:int):
 				
 			elif set_taken_by_p1==GlobalVars.score_for_win: #1.oyuncu oyunu kazandıysa
 				game_over_func("Player 1 wins")
+				GlobalVars.winner="Player 1"
 				audio_play()
 				
 		ball.position=initial_pos_ball
@@ -178,6 +179,7 @@ func add_point(to_player:int):
 		
 	elif to_player==2:
 		player2_score+=1
+		GlobalVars.p2_score+=1
 		
 		
 		if player2_score<GlobalVars.score_for_set: #set bitmediyse
@@ -206,6 +208,7 @@ func add_point(to_player:int):
 		
 			elif set_taken_by_p2==GlobalVars.score_for_win: #oyun bittiyse
 				game_over_func("Player 2 wins")
+				GlobalVars.winner="Player 2"
 				audio_play()
 				
 		ball.position=initial_pos_ball
@@ -349,6 +352,8 @@ func _on_powerup_timer_timeout() -> void:
 	
 
 func _on_direction_power_up_collected():
+	GlobalVars.power_ups_taken+=1
+	
 	print("direction power up alındı")
 	ball.apply_direction_power_up()
 	power_up_timer.start()
@@ -361,6 +366,7 @@ func _on_speed_power_up_collected() -> void:
 
 
 func _on_shrink_power_up_collected():
+	GlobalVars.power_ups_taken+=1
 	var original_scale = paddle.scale  # Vector2(x, y)
 	var sprite_1=paddle.get_node("paddle_sprite")
 	var sprite_2=paddle_2.get_node("paddle2_sprite")
@@ -398,6 +404,7 @@ func _on_shrink_power_up_collected():
 		
 
 func _on_reverse_dir_for_paddle_collected():
+	GlobalVars.power_ups_taken+=1
 	if GlobalVars.last_touch==0:
 		paddle_2.reverse_controls=true
 		
@@ -414,6 +421,7 @@ func _on_reverse_dir_for_paddle_collected():
 
 
 func _on_slow_power_up_collected():
+	GlobalVars.power_ups_taken+=1
 	print("slow power up çalışıyor")
 	var prev_hit_count=GlobalVars.global_counter
 	

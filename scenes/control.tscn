@@ -10,30 +10,36 @@ subpixel_positioning = 0
 script = ExtResource("1_r67kn")
 
 [node name="Game_over_label" type="Label" parent="."]
-offset_left = 179.0
-offset_top = -32.0
-offset_right = 409.0
-offset_bottom = 23.0
+offset_left = 25.0
+offset_top = -20.0
+offset_right = 255.0
+offset_bottom = 35.0
 theme_override_fonts/font = SubResource("SystemFont_cr3o2")
 theme_override_font_sizes/font_size = 40
 text = "GAME OVER"
 horizontal_alignment = 1
 
 [node name="retry_button" type="Button" parent="."]
-offset_left = 277.0
-offset_top = 82.0
-offset_right = 323.0
-offset_bottom = 113.0
+offset_left = 77.0
+offset_top = 410.0
+offset_right = 123.0
+offset_bottom = 441.0
 text = "retry"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_r67kn")
 
 [node name="exit_button" type="Button" parent="."]
-offset_left = 277.0
-offset_top = 120.0
-offset_right = 323.0
-offset_bottom = 151.0
+offset_left = 77.0
+offset_top = 450.0
+offset_right = 123.0
+offset_bottom = 481.0
 text = "exit"
+
+[node name="statistics" type="Label" parent="."]
+offset_left = 77.0
+offset_top = 168.0
+offset_right = 117.0
+offset_bottom = 191.0
 
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]

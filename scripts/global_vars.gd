@@ -6,8 +6,12 @@ var local_counter=0
 
 var last_touch=null 
 
-var score_for_set=3
+var score_for_set=7
 var score_for_win=3
 var is_set_taken=false
 
 var longest_turn=0
+var winner=null
+var p1_score=0
+var p2_score=0
+var power_ups_taken=0
