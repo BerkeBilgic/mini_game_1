@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://blnbie566f2dp" path="res://assets/pixel-song-21-72627.mp3" id="2_vjb58"]
 [ext_resource type="AudioStream" uid="uid://bqde527qkhgoj" path="res://assets/button-124476.mp3" id="3_con2f"]
 
-[node name="Main_Menu" type="CanvasLayer"]
+[node name="Main_Menu" type="CanvasLayer" groups=["menu"]]
 script = ExtResource("1_yqeox")
 
 [node name="Play_game" type="Button" parent="."]

@@ -296,6 +296,8 @@ func _ready() -> void:
 	GlobalVars.game_over=false
 	GlobalVars.global_counter=0
 	
+	MusicManager.scene_changed(self)
+	
 	ball.connect("collision_happened", Callable(self, "_on_collision_happened"))
 	pause_menu.visible=false
 	power_up_timer.start()

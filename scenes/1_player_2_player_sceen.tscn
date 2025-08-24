@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://culvoodgfk6f7" path="res://scripts/1_player_2_player_sceen.gd" id="1_6nxqo"]
 
-[node name="1Player2PlayerSceen" type="Control"]
+[node name="1Player2PlayerSceen" type="Control" groups=["menu"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

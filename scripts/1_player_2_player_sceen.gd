@@ -5,7 +5,7 @@ extends Control
 
 
 func _ready() -> void:
-	pass 
+	MusicManager.scene_changed(self)
 
 func _process(delta: float) -> void:
 	pass
@@ -13,8 +13,9 @@ func _process(delta: float) -> void:
 
 func _on_2_player_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/game_node.tscn")
-	MusicManager.stop()
+	
 
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/ball_game.tscn")
+	

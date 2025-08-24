@@ -8,6 +8,8 @@ extends Control
 func _ready() -> void:
 	score_for_set.value=GlobalVars.score_for_set
 	set_score_for_win.value=GlobalVars.score_for_win
+	
+	MusicManager.scene_changed(self)
 
 func _apply_changes():
 	GlobalVars.score_for_set=int(score_for_set.value)
@@ -31,3 +33,4 @@ func _on_save_button_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	
