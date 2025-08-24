@@ -2,6 +2,8 @@ extends AudioStreamPlayer
 
 var mode:String="" #menü veya game modunda olacak
 const game_music="res://assets/pixel-song-21-72627.mp3"
+const button_click=preload("res://assets/button-124476.wav")
+var sfx_player:AudioStreamPlayer
 
 func _ready():
 	
@@ -13,8 +15,12 @@ func _ready():
 		play()
 		
 	connect("finished",Callable(self,"_on_music_finished"))
-	
 	apply_mode_for_scene(get_tree().current_scene)
+	
+	sfx_player=AudioStreamPlayer.new()
+	add_child(sfx_player)
+	sfx_player.bus="SFX"
+	
 		
 func _on_music_finished():
 	#stream=preload("res://assets/pixel-song-21-72627.mp3")
@@ -46,3 +52,33 @@ func apply_mode_for_scene(scene):
 		#	play()	
 	else:
 		print("bir sorun var")	
+
+
+#mermi sesleri, patlamalar, çoklu adım sesi, yağmur damlaları için 
+func sfx_one_shot(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
+	var s=AudioStreamPlayer.new()
+	s.bus="SFX" # bus ile sesi kategorize edersin. şuanda sound efect yaptık
+	add_child(s)
+	
+	s.stream=stream
+	s.pitch_scale=pitch #pitch kalınlık tizlik ayarlar, pitche 0.95-1.05 arası rastgele değer verirsek 
+	#mekanik olmayan bir etki yaratır
+	s.volume_db=vol_db
+	s.play()
+	
+	if not s.finished.is_connected(s.queue_free):
+		s.finished.connect(s.queue_free)
+
+#buton tıklaması, uyarı, tekli adım sesi gibi sesler için	
+func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
+	if sfx_player.playing:
+		sfx_one_shot(stream,pitch,vol_db)
+	
+	sfx_player.stream=stream
+	sfx_player.pitch_scale=pitch
+	sfx_player.volume_db=vol_db
+	
+	sfx_player.play()	
+
+func button_click_sound():
+	play_sfx(button_click,randf_range(0.95,1.05)) #verilen pitch değeri sesi hafif kalınlaştırıp inceltir

@@ -23,6 +23,8 @@ func _process(delta: float) -> void:
 
 
 func _on_save_button_pressed() -> void:
+	MusicManager.button_click_sound()
+	
 	_apply_changes()
 	print("save alındı")
 	saved_label.visible=true
@@ -32,5 +34,7 @@ func _on_save_button_pressed() -> void:
 
 
 func _on_back_button_pressed() -> void:
+	
+	MusicManager.button_click_sound()
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	

@@ -443,6 +443,8 @@ func _on_slow_power_up_collected():
 			
 
 func _on_menu_button_pressed() -> void:
+	MusicManager.button_click_sound()
+	
 	is_paused=true
 	pause_menu.visible=true
 	get_tree().paused=is_paused

@@ -12,15 +12,21 @@ func _ready() -> void:
 
 
 func on_resume_pressed():
+	MusicManager.button_click_sound()
+	
 	get_tree().paused=false
 	visible=false
 
 func on_restart_pressed():
+	MusicManager.button_click_sound()
+	
 	get_tree().paused=false
 	get_tree().reload_current_scene()
 	GlobalVars.global_counter=0
 	
 func on_exit_pressed():
+	MusicManager.button_click_sound()
+	
 	get_tree().paused=false
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	GlobalVars.global_counter=0
