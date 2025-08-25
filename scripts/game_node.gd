@@ -25,6 +25,7 @@ extends Node2D
 @onready var set_score_1: Label = $set_score_1
 @onready var set_score_2: Label = $set_score_2
 
+@onready var timer_for_time_mode: Label = $timer_for_time_mode
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
@@ -56,6 +57,8 @@ var general_barrier=null
 var set_taken_by_p1=0
 var set_taken_by_p2=0
 var current_index=0
+
+var time_left=GameConfig.time_s
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -141,6 +144,7 @@ func _init_classic_mode() -> void:
 	print("klasik mod çalışıyor")
 	set_score_1.visible=false
 	set_score_2.visible=false
+	timer_for_time_mode.visible=false
 	
 	
 	
@@ -148,13 +152,81 @@ func _init_set_mode()->void:
 	print("Set modu çalışıyor")
 	set_score_1.visible=true
 	set_score_2.visible=true
+	timer_for_time_mode.visible=false
 	
 func _init_time_mode() -> void:	
 	print("Time modu çalışıyor")
+	
 	set_score_1.visible=false
 	set_score_2.visible=false			
+	timer_for_time_mode.visible=true
+	if not GlobalVars.game_over:
+		var t=Timer.new()
+		time_left=GameConfig.time_s
+		t.wait_time=1.0 #her saniye sayaç güncellenmeli
+		t.one_shot=false #otomatik tekrar etsin
+		t.autostart=true
+		add_child(t)
+		t.timeout.connect(Callable(self,"_on_time_mode_timer_timeout"))
 		
+		timer_for_time_mode.text=str(time_left)+"s"	
+
+func _on_time_mode_timer_timeout():
+	print("t süresi doldu")
+	time_left-=1
+	timer_for_time_mode.text=str(time_left)+"s"
+	
+	if time_left==0:
+		print("süre doldu")
+		end_game_by_time()
+			
+func end_game_by_time():
+	if player1_score>player2_score:
+		ball.set_physics_process(false)
+		GlobalVars.game_over=true
+		timer_for_time_mode.visible=false
+			
+		player_1_score.text="player1: "+str(player1_score)
+		player_2_score.text="player2: "+str(player2_score)
 		
+		player1_score=0
+		player2_score=0
+		GlobalVars.game_over=true
+		game_over_func("Player 1 wins")
+		GlobalVars.winner="Player 1"
+		audio_play()
+		
+		ball.position=initial_pos_ball
+		
+	elif player1_score<player2_score:
+		ball.set_physics_process(false)
+		GlobalVars.game_over=true
+		player_1_score.text="player1: "+str(player1_score)
+		player_2_score.text="player2: "+str(player2_score)
+		
+		player1_score=0
+		player2_score=0
+			
+		game_over_func("Player 2 wins")
+		GlobalVars.winner="Player 2"
+		audio_play()
+		ball.position=initial_pos_ball
+	
+	else: #zaman modunda berabere bitebilir
+		ball.set_physics_process(false)
+		GlobalVars.game_over=true
+		player_1_score.text="player1: "+str(player1_score)
+		player_2_score.text="player2: "+str(player2_score)
+		
+		player1_score=0
+		player2_score=0
+		
+		game_over_func("Draw")
+		GlobalVars.winner="draw"
+		audio_play()
+		ball.position=initial_pos_ball	
+		
+				
 func add_point_set(to_player:int):
 	print("add point set çağrıldı")
 	
@@ -235,7 +307,7 @@ func add_point_set(to_player:int):
 		ball.position=initial_pos_ball
 
 
-func add_point_classic(to_player:int): #time modu için de kullanılabilir.
+func add_point_classic(to_player:int): 
 	print("add point klasik çağrıldı")
 	time_counter.reset_time()
 	
@@ -304,6 +376,38 @@ func add_point_classic(to_player:int): #time modu için de kullanılabilir.
 		ball.position=initial_pos_ball
 
 
+func add_point_time(to_player:int): 
+	print("add point time çağrıldı")
+	time_counter.reset_time()
+	
+	var t=Timer.new()
+	var time_counter=GameConfig.time_s
+	
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		
+		score_sound.play()
+		spawn_random_barrier()
+		player_1_score.text="player1: "+str(player1_score)
+		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+			
+		
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		
+		score_sound.play()
+		spawn_random_barrier()
+		player_1_score.text="player1: "+str(player1_score)
+		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+					
+	ball.position=initial_pos_ball		
+		
 		
 func countdown_for_next_set():
 	ball.position=initial_pos_ball
@@ -438,7 +542,7 @@ func _process(delta: float) -> void:
 			print("set add point if else girildi")
 			add_point_set(1)
 				
-	elif GameConfig.mode==GameConfig.MODE.Classic_mode or GameConfig.mode==GameConfig.MODE.Time_mode:
+	elif GameConfig.mode==GameConfig.MODE.Classic_mode:
 		
 		if ball.position.y>200:
 			print("klasik add point if else girildi")
@@ -447,7 +551,15 @@ func _process(delta: float) -> void:
 			print("klasik add point if else girildi")
 			add_point_classic(1)	
 		
+	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
+		if ball.position.y>200:
+			print("time add point if else girildi")
+			add_point_time(2)
+		elif ball.position.y<-350:
+			print("time add point if else girildi")
+			add_point_time(1)
+			
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
 		print("ball is fallen")

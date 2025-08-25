@@ -158,6 +158,13 @@ offset_right = 672.0
 offset_bottom = -409.0
 text = "Set score:0"
 
+[node name="timer_for_time_mode" type="Label" parent="."]
+offset_left = 300.0
+offset_top = -400.0
+offset_right = 340.0
+offset_bottom = -377.0
+scale = Vector2(5, 5)
+
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]
