@@ -13,7 +13,8 @@ func _process(delta: float) -> void:
 
 func _on_2_player_pressed() -> void:
 	MusicManager.button_click_sound()
-	get_tree().change_scene_to_file("res://scenes/game_node.tscn")
+	SceneRouter.goto("Mode_select")
+	#get_tree().change_scene_to_file("res://scenes/game_node.tscn")
 	
 
 

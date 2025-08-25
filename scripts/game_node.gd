@@ -136,7 +136,28 @@ func clean_after_set_taken():
 	for child in get_tree().get_nodes_in_group("barriers"):
 		child.queue_free()
 		
-func add_point(to_player:int):
+		
+func _init_classic_mode() -> void:
+	print("klasik mod çalışıyor")
+	set_score_1.visible=false
+	set_score_2.visible=false
+	
+	
+	
+func _init_set_mode()->void:
+	print("Set modu çalışıyor")
+	set_score_1.visible=true
+	set_score_2.visible=true
+	
+func _init_time_mode() -> void:	
+	print("Time modu çalışıyor")
+	set_score_1.visible=false
+	set_score_2.visible=false			
+		
+		
+func add_point_set(to_player:int):
+	print("add point set çağrıldı")
+	
 	time_counter.reset_time()
 	
 	for child in get_tree().get_nodes_in_group("power_ups"): 
@@ -212,6 +233,77 @@ func add_point(to_player:int):
 				audio_play()
 				
 		ball.position=initial_pos_ball
+
+
+func add_point_classic(to_player:int): #time modu için de kullanılabilir.
+	print("add point klasik çağrıldı")
+	time_counter.reset_time()
+	
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		
+		if player1_score<GameConfig.score_for_set: #oyun bitmedi
+			
+			score_sound.play()
+			spawn_random_barrier()
+			player_1_score.text="player1: "+str(player1_score)
+			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+			
+		
+		elif player1_score==GameConfig.score_for_set: #oyun bitti
+			
+			ball.set_physics_process(false)
+			GlobalVars.game_over=true
+			
+			player1_score=0
+			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			
+			game_over_func("Player 1 wins")
+			GlobalVars.winner="Player 1"
+			audio_play()
+				
+		ball.position=initial_pos_ball
+		
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		
+		
+		if player2_score<GameConfig.score_for_set: #oyun bitmediyse
+			
+			spawn_random_barrier()
+			score_sound.play()
+			player_2_score.text="player2: "+str(player2_score)
+			reset_ball_delay(to_player,1)
+			
+			
+		
+		elif player2_score==GameConfig.score_for_set: #oyun bittiyse
+			
+			ball.set_physics_process(false)
+			GlobalVars.game_over=true
+			set_taken_by_p2+=1	
+			
+			player1_score=0
+			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			
+			game_over_func("Player 2 wins")
+			GlobalVars.winner="Player 2"
+			audio_play()
+		
+				
+		ball.position=initial_pos_ball
+
+
 		
 func countdown_for_next_set():
 	ball.position=initial_pos_ball
@@ -250,7 +342,8 @@ func audio_play():
 func restart_game():
 	#var current_scene_path = get_tree().current_scene.filename
 	GlobalVars.game_over=false
-	get_tree().change_scene_to_file("res://scenes/game_node.tscn")
+	SceneRouter.goto("Game_node")
+	#get_tree().change_scene_to_file("res://scenes/game_node.tscn")
 	
 	
 #func restart_game():
@@ -293,6 +386,17 @@ func _on_timer_timeout() -> void:
 	
 
 func _ready() -> void:
+	
+	match GameConfig.mode:
+		GameConfig.MODE.Classic_mode:
+			_init_classic_mode()
+			
+		GameConfig.MODE.Set_mode:	
+			_init_set_mode()
+		
+		GameConfig.MODE.Time_mode:
+			_init_time_mode()	
+	
 	GlobalVars.game_over=false
 	GlobalVars.global_counter=0
 	
@@ -306,7 +410,6 @@ func _ready() -> void:
 	game_over_ui.retry_pressed.connect(restart_game)
 	player_1_score.text="player1: "+str(player1_score)
 	player_2_score.text="player2: "+str(player2_score)
-	
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -326,12 +429,23 @@ func _process(delta: float) -> void:
 	if GlobalVars.game_over:
 		return
 	
-	if ball.position.y>200:
-		add_point(2)
+	if GameConfig.mode==GameConfig.MODE.Set_mode:
 		
+		if ball.position.y>200:
+			print("set add point if else girildi")
+			add_point_set(2)
+		elif ball.position.y<-350:
+			print("set add point if else girildi")
+			add_point_set(1)
+				
+	elif GameConfig.mode==GameConfig.MODE.Classic_mode or GameConfig.mode==GameConfig.MODE.Time_mode:
 		
-	elif ball.position.y<-350:
-		add_point(1)
+		if ball.position.y>200:
+			print("klasik add point if else girildi")
+			add_point_classic(2)
+		elif ball.position.y<-350:
+			print("klasik add point if else girildi")
+			add_point_classic(1)	
 		
 		
 	"""if ball.position.y>200 or ball.position.y<-250:
