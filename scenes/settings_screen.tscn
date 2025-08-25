@@ -13,38 +13,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_srqes")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 261.0
-offset_top = 47.0
-offset_right = 452.0
-offset_bottom = 87.0
-
-[node name="Label" type="Label" parent="HBoxContainer"]
-layout_mode = 2
-text = "  score for set:   "
-
-[node name="score_for_set" type="SpinBox" parent="HBoxContainer"]
-layout_mode = 2
-min_value = 1.0
-value = 1.0
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 253.0
-offset_top = 100.0
-offset_right = 471.0
-offset_bottom = 140.0
-
-[node name="Label" type="Label" parent="HBoxContainer2"]
-layout_mode = 2
-text = "set score for win"
-
-[node name="set_score_for_win" type="SpinBox" parent="HBoxContainer2"]
-layout_mode = 2
-min_value = 1.0
-value = 1.0
-
 [node name="save_button" type="Button" parent="."]
 layout_mode = 0
 offset_left = 292.0
@@ -70,6 +38,49 @@ offset_right = 363.0
 offset_bottom = 323.0
 scale = Vector2(1.5, 1.5)
 text = "saved!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_right = 540.0
+offset_bottom = 400.0
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "  score for set:     "
+
+[node name="score_for_set" type="SpinBox" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "set score for win"
+
+[node name="set_score_for_win" type="SpinBox" parent="VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+text = "    time:                 "
+
+[node name="time_setter" type="SpinBox" parent="VBoxContainer/HBoxContainer3"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
 
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]

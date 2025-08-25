@@ -146,7 +146,7 @@ func add_point(to_player:int):
 		player1_score+=1
 		GlobalVars.p1_score+=1
 		
-		if player1_score<GlobalVars.score_for_set: #set alınmadı
+		if player1_score<GameConfig.score_for_set:#GlobalVars.score_for_set: #set alınmadı
 			GlobalVars.is_set_taken=false
 			score_sound.play()
 			spawn_random_barrier()
@@ -154,7 +154,7 @@ func add_point(to_player:int):
 			reset_ball_delay(to_player,1) # set alınmadığında 1 saniyelik delay lazım
 			
 		
-		elif player1_score==GlobalVars.score_for_set: #set alındıysa
+		elif player1_score==GameConfig.score_for_set:#GlobalVars.score_for_set: #set alındıysa
 			ball.set_physics_process(false)
 			GlobalVars.is_set_taken=true
 			set_taken_by_p1+=1
@@ -164,12 +164,12 @@ func add_point(to_player:int):
 			player_2_score.text="player2: "+str(player2_score)
 			set_score_1.text="Set score:" +str(set_taken_by_p1)
 			
-			if set_taken_by_p1<GlobalVars.score_for_win: #1.oyuncu henüz oyunu kazanmadıysa
+			if set_taken_by_p1<GameConfig.sets_to_win: #1.oyuncu henüz oyunu kazanmadıysa
 				
 				await countdown_for_next_set()
 				reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
 				
-			elif set_taken_by_p1==GlobalVars.score_for_win: #1.oyuncu oyunu kazandıysa
+			elif set_taken_by_p1==GameConfig.sets_to_win: #1.oyuncu oyunu kazandıysa
 				game_over_func("Player 1 wins")
 				GlobalVars.winner="Player 1"
 				audio_play()
@@ -182,7 +182,7 @@ func add_point(to_player:int):
 		GlobalVars.p2_score+=1
 		
 		
-		if player2_score<GlobalVars.score_for_set: #set bitmediyse
+		if player2_score<GameConfig.score_for_set: #set bitmediyse
 			GlobalVars.is_set_taken=false
 			spawn_random_barrier()
 			score_sound.play()
@@ -191,7 +191,7 @@ func add_point(to_player:int):
 			
 			
 		
-		elif player2_score==GlobalVars.score_for_set: #set alındıysa
+		elif player2_score==GameConfig.score_for_set: #set alındıysa
 			ball.set_physics_process(false)
 			GlobalVars.is_set_taken=true
 			set_taken_by_p2+=1	
@@ -201,12 +201,12 @@ func add_point(to_player:int):
 			player_1_score.text="player1: "+str(player1_score)
 			player_2_score.text="player2: "+str(player2_score)
 		
-			if set_taken_by_p2<GlobalVars.score_for_win: #oyun bitmediyse
+			if set_taken_by_p2<GameConfig.sets_to_win: #oyun bitmediyse
 				await countdown_for_next_set()
 				reset_ball(1)
 	
 		
-			elif set_taken_by_p2==GlobalVars.score_for_win: #oyun bittiyse
+			elif set_taken_by_p2==GameConfig.sets_to_win: #oyun bittiyse
 				game_over_func("Player 2 wins")
 				GlobalVars.winner="Player 2"
 				audio_play()

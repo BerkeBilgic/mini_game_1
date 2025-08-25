@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://mpavlvlvsy4i"]
+
+[ext_resource type="Script" uid="uid://csre3eh5tu8fx" path="res://scripts/game_mode_select.gd" id="1_7oi5t"]
+
+[node name="Game_mode_select" type="Control" groups=["menu"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_7oi5t")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Select mode"
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="classic" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "classic"
+
+[node name="time" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "time"
+
+[node name="set" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "set"
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 1096.0
+offset_right = 381.0
+offset_bottom = 1127.0
+text = "back"
+
+[connection signal="pressed" from="VBoxContainer/classic" to="." method="_on_classic_pressed"]
+[connection signal="pressed" from="VBoxContainer/time" to="." method="_on_time_pressed"]
+[connection signal="pressed" from="VBoxContainer/set" to="." method="_on_set_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

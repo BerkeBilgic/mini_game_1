@@ -28,5 +28,6 @@ func on_exit_pressed():
 	MusicManager.button_click_sound()
 	
 	get_tree().paused=false
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	SceneRouter.goto("Main_menu")
+	#get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	GlobalVars.global_counter=0

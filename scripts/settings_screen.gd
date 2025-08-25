@@ -1,20 +1,24 @@
 extends Control
-@onready var score_for_set: SpinBox = $HBoxContainer/score_for_set
-@onready var set_score_for_win: SpinBox = $HBoxContainer2/set_score_for_win
+
+@onready var score_for_set: SpinBox = $VBoxContainer/HBoxContainer/score_for_set
+@onready var set_score_for_win: SpinBox = $VBoxContainer/HBoxContainer2/set_score_for_win
+@onready var time_setter: SpinBox = $VBoxContainer/HBoxContainer3/time_setter
+
 @onready var saved_label: Label = $saved_label
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	score_for_set.value=GlobalVars.score_for_set
-	set_score_for_win.value=GlobalVars.score_for_win
+	score_for_set.value=GameConfig.score_for_set
+	set_score_for_win.value=GameConfig.sets_to_win
+	time_setter.value=GameConfig.time_s
 	
 	MusicManager.scene_changed(self)
 
 func _apply_changes():
-	GlobalVars.score_for_set=int(score_for_set.value)
-	GlobalVars.score_for_win=int(set_score_for_win.value)
-	
+	GameConfig.score_for_set=int(score_for_set.value)
+	GameConfig.sets_to_win=int(set_score_for_win.value)
+	GameConfig.time_s=int(time_setter.value)
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -36,5 +40,6 @@ func _on_save_button_pressed() -> void:
 func _on_back_button_pressed() -> void:
 	
 	MusicManager.button_click_sound()
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	SceneRouter.goto("Main_menu")
+	#get_tree().change_scene_to_file("res://scenes/menu.tscn")
 	

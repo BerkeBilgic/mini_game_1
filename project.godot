@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 GlobalVars="*res://scripts/global_vars.gd"
 MusicManager="*res://scripts/music_manager.gd"
+GameConfig="*res://scripts/game_config.gd"
+SceneRouter="*res://scripts/scene_router.gd"
 
 [display]
 

@@ -17,7 +17,8 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	MusicManager.button_click_sound()
-	get_tree().change_scene_to_file("res://scenes/1_player_2_player_sceen.tscn")
+	SceneRouter.goto("1_player_2_player")
+	#get_tree().change_scene_to_file("res://scenes/1_player_2_player_sceen.tscn")
 
 func _on_exit_pressed() -> void:
 	MusicManager.button_click_sound()
@@ -31,5 +32,6 @@ func _on_confirmation_dialog_confirmed() -> void:
 
 func _on_settings_pressed() -> void:
 	MusicManager.button_click_sound()
-	get_tree().change_scene_to_file("res://scenes/settings_screen.tscn")
+	SceneRouter.goto("Settings")
+	#get_tree().change_scene_to_file("res://scenes/settings_screen.tscn")
 	
