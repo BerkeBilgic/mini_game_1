@@ -26,6 +26,9 @@ extends Node2D
 @onready var set_score_2: Label = $set_score_2
 
 @onready var timer_for_time_mode: Label = $timer_for_time_mode
+@onready var anim_for_countdown: AnimationPlayer = $anim_for_countdown
+
+
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
@@ -59,6 +62,10 @@ var set_taken_by_p2=0
 var current_index=0
 
 var time_left=GameConfig.time_s
+
+var last10_s:bool=false
+var last3_s:bool=false
+var beep_sound
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -160,6 +167,12 @@ func _init_time_mode() -> void:
 	set_score_1.visible=false
 	set_score_2.visible=false			
 	timer_for_time_mode.visible=true
+	last10_s=false
+	last3_s=false
+	timer_for_time_mode.scale=5*Vector2.ONE
+	timer_for_time_mode.modulate=Color.WHITE
+	anim_for_countdown.stop(true)
+	
 	if not GlobalVars.game_over:
 		var t=Timer.new()
 		time_left=GameConfig.time_s
@@ -176,56 +189,73 @@ func _on_time_mode_timer_timeout():
 	time_left-=1
 	timer_for_time_mode.text=str(time_left)+"s"
 	
+	
+	if time_left<=10 and time_left>0 and not last10_s:
+		last10_s=true
+		anim_for_countdown.play("new_animation") #new animation denilen son 10saniyedeki animasyon
+	
+	if time_left<=3 and time_left>0:
+		#last3_s=true sanırım gerek yok
+		beep_sound=AudioStreamPlayer.new()
+		beep_sound.stream=preload("res://assets/beep_sound.wav")
+		add_child(beep_sound)
+		beep_sound.play()
+		anim_for_countdown.play("last_3seconds")
+		anim_for_countdown.queue("new_animation") #üstteki bir kere çalışacak ardından bu devam
+		
 	if time_left==0:
 		print("süre doldu")
 		end_game_by_time()
+		return
 			
 func end_game_by_time():
+	ball.set_physics_process(false)
+	GlobalVars.game_over=true
+	timer_for_time_mode.visible=false
+	timer_for_time_mode.modulate=Color.WHITE
+	timer_for_time_mode.scale=5*Vector2.ONE #biz bu labelı 5le scale ederek kullanıyoruz
+	last10_s=false
+	last3_s=false
+	anim_for_countdown.stop(true)
+	audio_play()
+	ball.position=initial_pos_ball
+	beep_sound.stop()	
+	
 	if player1_score>player2_score:
-		ball.set_physics_process(false)
-		GlobalVars.game_over=true
-		timer_for_time_mode.visible=false
-			
 		player_1_score.text="player1: "+str(player1_score)
 		player_2_score.text="player2: "+str(player2_score)
-		
-		player1_score=0
-		player2_score=0
-		GlobalVars.game_over=true
 		game_over_func("Player 1 wins")
 		GlobalVars.winner="Player 1"
-		audio_play()
-		
-		ball.position=initial_pos_ball
 		
 	elif player1_score<player2_score:
-		ball.set_physics_process(false)
-		GlobalVars.game_over=true
 		player_1_score.text="player1: "+str(player1_score)
 		player_2_score.text="player2: "+str(player2_score)
-		
-		player1_score=0
-		player2_score=0
 			
 		game_over_func("Player 2 wins")
 		GlobalVars.winner="Player 2"
-		audio_play()
-		ball.position=initial_pos_ball
-	
+		
 	else: #zaman modunda berabere bitebilir
-		ball.set_physics_process(false)
-		GlobalVars.game_over=true
 		player_1_score.text="player1: "+str(player1_score)
 		player_2_score.text="player2: "+str(player2_score)
 		
-		player1_score=0
-		player2_score=0
-		
 		game_over_func("Draw")
 		GlobalVars.winner="draw"
-		audio_play()
-		ball.position=initial_pos_ball	
 		
+		
+
+"""
+func build_time_anim():
+	if anim_for_countdown.has_animation("PulseLoop"): #animasyon kullanılıp işi bittikten sonra sıfırlansın
+		anim_for_countdown.remove_animation("PulseLoop")
+		
+	if anim_for_countdown.has_animation("Flash"):
+		anim_for_countdown.remove_animation("Flash")
+		
+	#pulse loop	
+	var pulse=Animation.new()
+	pulse.length=0.5
+	pulse.loop_mode=true
+	"""
 				
 func add_point_set(to_player:int):
 	print("add point set çağrıldı")
@@ -403,7 +433,7 @@ func add_point_time(to_player:int):
 		
 		score_sound.play()
 		spawn_random_barrier()
-		player_1_score.text="player1: "+str(player1_score)
+		player_2_score.text="player2: "+str(player2_score)
 		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
 					
 	ball.position=initial_pos_ball		

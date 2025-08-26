@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://b6fo14cmk80ni"]
+[gd_scene load_steps=28 format=4 uid="uid://b6fo14cmk80ni"]
 
 [ext_resource type="Script" uid="uid://rm1r8csj8f0l" path="res://scripts/game_node.gd" id="1_02mmc"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_8ifkp"]
@@ -55,6 +55,85 @@ texture = ExtResource("2_02mmc")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_nrtaf")
 sources/1 = SubResource("TileSetAtlasSource_0l32r")
+
+[sub_resource type="Animation" id="Animation_3k2ls"]
+resource_name = "new_animation"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("timer_for_time_mode:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(5.6, 5.6), Vector2(5, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("timer_for_time_mode:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5, 0.5, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kashw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("timer_for_time_mode:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("timer_for_time_mode:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.5, 0.5, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3u32m"]
+resource_name = "last_3seconds"
+length = 0.18
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("timer_for_time_mode:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.09, 0.18),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hagl0"]
+_data = {
+&"RESET": SubResource("Animation_kashw"),
+&"last_3seconds": SubResource("Animation_3u32m"),
+&"new_animation": SubResource("Animation_3k2ls")
+}
 
 [node name="game_node" type="Node2D" groups=["game"]]
 script = ExtResource("1_02mmc")
@@ -159,11 +238,18 @@ offset_bottom = -409.0
 text = "Set score:0"
 
 [node name="timer_for_time_mode" type="Label" parent="."]
+modulate = Color(1, 0.5, 0.5, 1)
 offset_left = 300.0
 offset_top = -400.0
 offset_right = 340.0
 offset_bottom = -377.0
 scale = Vector2(5, 5)
+text = "deneme"
+
+[node name="anim_for_countdown" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hagl0")
+}
 
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

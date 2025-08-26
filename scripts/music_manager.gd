@@ -49,9 +49,7 @@ func apply_mode_for_scene(scene):
 			play(0.0)
 			
 		#elif prev_mode=="menu":
-		#	play()	
-	else:
-		print("bir sorun var")	
+		#	play()		
 
 
 #mermi sesleri, patlamalar, çoklu adım sesi, yağmur damlaları için 
