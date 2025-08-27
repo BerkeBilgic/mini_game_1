@@ -41,8 +41,8 @@ var loc_of_barriers=Vector2(0,0)
 #var game_over=false bunu globalde oluşturdum
 
 var initial_pos_ball=Vector2(-1,-30)
-var p1_pos=Vector2(11,-1)
-var p2_pos=Vector2(11,-384)
+var p2_pos=Vector2(44,-800)
+var p1_pos=Vector2(44,384)
 
 var player1_score=0
 var player2_score=0
@@ -206,7 +206,7 @@ func _on_time_mode_timer_timeout():
 	if time_left==0:
 		print("süre doldu")
 		end_game_by_time()
-		return
+		time_left-=1 #bu kod bloğu bir daha çalışmasın diye
 			
 func end_game_by_time():
 	ball.set_physics_process(false)
@@ -565,28 +565,28 @@ func _process(delta: float) -> void:
 	
 	if GameConfig.mode==GameConfig.MODE.Set_mode:
 		
-		if ball.position.y>200:
+		if ball.position.y>400:
 			print("set add point if else girildi")
 			add_point_set(2)
-		elif ball.position.y<-350:
+		elif ball.position.y<-830:
 			print("set add point if else girildi")
 			add_point_set(1)
 				
 	elif GameConfig.mode==GameConfig.MODE.Classic_mode:
 		
-		if ball.position.y>200:
+		if ball.position.y>400:
 			print("klasik add point if else girildi")
 			add_point_classic(2)
-		elif ball.position.y<-350:
+		elif ball.position.y<-830:
 			print("klasik add point if else girildi")
 			add_point_classic(1)	
 		
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
-		if ball.position.y>200:
+		if ball.position.y>400:
 			print("time add point if else girildi")
 			add_point_time(2)
-		elif ball.position.y<-350:
+		elif ball.position.y<-830:
 			print("time add point if else girildi")
 			add_point_time(1)
 			

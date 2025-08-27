@@ -25,7 +25,6 @@ func _on_exit_pressed() -> void:
 	confirmation_dialog.popup_centered()
 	
 
-
 func _on_confirmation_dialog_confirmed() -> void:
 	get_tree().quit()
 
