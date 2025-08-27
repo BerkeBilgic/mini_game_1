@@ -10,7 +10,8 @@ export_presets.cfg~
 # Android build ignores
 # -------------------------
 /android/              
-*.apk                  
+*.apk   
+*.idsig
 *.aab                  
 *.log                  
 *.tmp                  
