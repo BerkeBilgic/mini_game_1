@@ -1,3 +1,30 @@
-# Godot 4+ specific ignores
-.godot/
-/android/
+# -------------------------
+# Godot 4+ project ignores
+# -------------------------
+.godot/                
+.import/               
+export_presets.cfg~    
+.editor_settings-*     
+
+# -------------------------
+# Android build ignores
+# -------------------------
+/android/              
+*.apk                  
+*.aab                  
+*.log                  
+*.tmp                  
+
+# -------------------------
+# OS / IDE files
+# -------------------------
+Thumbs.db
+.DS_Store
+.idea/                 
+.vscode/               
+
+# -------------------------
+# Python (eğer test/script varsa)
+# -------------------------
+__pycache__/
+*.pyc
