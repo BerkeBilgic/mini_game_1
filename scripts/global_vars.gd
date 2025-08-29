@@ -15,3 +15,9 @@ var winner=null
 var p1_score=0
 var p2_score=0
 var power_ups_taken=0
+
+var prev_score=null 
+var streak=0
+var score=Vector2.ZERO
+
+var obstacle_scenes:Array[PackedScene]

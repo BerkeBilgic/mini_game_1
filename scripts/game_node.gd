@@ -135,7 +135,8 @@ func spawn_power_up():
 	if power_up.has_signal("slow_power_up_collected"):
 		power_up.connect("slow_power_up_collected",Callable(self,"_on_slow_power_up_collected"))				
 
-	
+	if power_up.has_signal("speed_paddle_power_up_collected"):
+		power_up.connect("speed_paddle_power_up_collected",Callable(self,"_on_speed_paddle_power_up_collected"))
 	power_up.global_position=power_up_pos
 	
 	add_child(power_up)
@@ -268,7 +269,7 @@ func add_point_set(to_player:int):
 	if to_player==1:
 		player1_score+=1
 		GlobalVars.p1_score+=1
-		
+		GlobalVars.score[0]+=1
 		if player1_score<GameConfig.score_for_set:#GlobalVars.score_for_set: #set alınmadı
 			GlobalVars.is_set_taken=false
 			score_sound.play()
@@ -303,7 +304,7 @@ func add_point_set(to_player:int):
 	elif to_player==2:
 		player2_score+=1
 		GlobalVars.p2_score+=1
-		
+		GlobalVars.score[1]+=1
 		
 		if player2_score<GameConfig.score_for_set: #set bitmediyse
 			GlobalVars.is_set_taken=false
@@ -347,7 +348,7 @@ func add_point_classic(to_player:int):
 	if to_player==1:
 		player1_score+=1
 		GlobalVars.p1_score+=1
-		
+		GlobalVars.score[0]+=1
 		if player1_score<GameConfig.score_for_set: #oyun bitmedi
 			
 			score_sound.play()
@@ -376,7 +377,7 @@ func add_point_classic(to_player:int):
 	elif to_player==2:
 		player2_score+=1
 		GlobalVars.p2_score+=1
-		
+		GlobalVars.score[1]+=1
 		
 		if player2_score<GameConfig.score_for_set: #oyun bitmediyse
 			
@@ -419,7 +420,7 @@ func add_point_time(to_player:int):
 	if to_player==1:
 		player1_score+=1
 		GlobalVars.p1_score+=1
-		
+		GlobalVars.score[0]+=1
 		score_sound.play()
 		spawn_random_barrier()
 		player_1_score.text="player1: "+str(player1_score)
@@ -430,7 +431,7 @@ func add_point_time(to_player:int):
 	elif to_player==2:
 		player2_score+=1
 		GlobalVars.p2_score+=1
-		
+		GlobalVars.score[1]+=1
 		score_sound.play()
 		spawn_random_barrier()
 		player_2_score.text="player2: "+str(player2_score)
@@ -468,7 +469,9 @@ func game_over_func(winner_text:String):
 	game_over_ui.show_ui(winner_text) 
 	player1_score=0
 	player2_score=0
-
+	GlobalVars.prev_score=null
+	GlobalVars.streak=0
+	
 func audio_play():
 	if not win_sound.playing:
 		win_sound.play()
@@ -518,8 +521,23 @@ func _on_timer_timeout() -> void:
 	reset_ball(pending_player)
 
 	
-
+func effect_streak():
+	if GlobalVars.streak==3:
+		pass
+	elif GlobalVars.streak==5:
+		pass
+		
+func effect_flawless_win():		
+	if abs(GlobalVars.score[0]-GlobalVars.score[1])==GlobalVars.score_for_set and GlobalVars.game_over:
+		pass	
+			
 func _ready() -> void:
+	
+	GlobalVars.streak=0
+	GlobalVars.prev_score=null
+	GlobalVars.game_over=false
+	player1_score=0
+	player2_score=0
 	
 	match GameConfig.mode:
 		GameConfig.MODE.Classic_mode:
@@ -548,8 +566,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	var max_collision_per_turn=0
+
 	if GlobalVars.is_set_taken:
 		clean_after_set_taken()
 		
@@ -568,27 +586,70 @@ func _process(delta: float) -> void:
 		if ball.position.y>400:
 			print("set add point if else girildi")
 			add_point_set(2)
+			
+			if GlobalVars.prev_score==2:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	#1.oyuncunun streaki başladı
+				
+			GlobalVars.prev_score=2
+			
 		elif ball.position.y<-830:
 			print("set add point if else girildi")
 			add_point_set(1)
+			
+			if GlobalVars.prev_score==1:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	
+			GlobalVars.prev_score=1	
 				
 	elif GameConfig.mode==GameConfig.MODE.Classic_mode:
 		
 		if ball.position.y>400:
 			print("klasik add point if else girildi")
 			add_point_classic(2)
+			
+			if GlobalVars.prev_score==2:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	#1.oyuncunun streaki başladı
+				
+			GlobalVars.prev_score=2
+			
+			
 		elif ball.position.y<-830:
 			print("klasik add point if else girildi")
 			add_point_classic(1)	
-		
+			
+			if GlobalVars.prev_score==1:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	
+			GlobalVars.prev_score=1	
+			
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
 		if ball.position.y>400:
 			print("time add point if else girildi")
 			add_point_time(2)
+			
+			if GlobalVars.prev_score==2:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	#1.oyuncunun streaki başladı
+				
+			GlobalVars.prev_score=2
+			
 		elif ball.position.y<-830:
 			print("time add point if else girildi")
 			add_point_time(1)
+			
+			if GlobalVars.prev_score==1:
+				GlobalVars.streak+=1
+			else:
+				GlobalVars.streak=1	
+			GlobalVars.prev_score=1	
 			
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
@@ -666,14 +727,14 @@ func _on_reverse_dir_for_paddle_collected():
 	if GlobalVars.last_touch==0:
 		paddle_2.reverse_controls=true
 		
-		var t = get_tree().create_timer(5.0)
+		var t = get_tree().create_timer(3.0)
 		await t.timeout
 		paddle_2.reverse_controls = false
 		
 	elif GlobalVars.last_touch==1:
 		paddle.reverse_controls=true
 		
-		var t=get_tree().create_timer(5.0)
+		var t=get_tree().create_timer(3.0)
 		await t.timeout
 		paddle.reverse_controls=false
 
@@ -697,6 +758,27 @@ func _on_slow_power_up_collected():
 		await get_tree().create_timer(3.0).timeout
 		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
 			
+			
+			
+func _on_speed_paddle_power_up_collected():
+	GlobalVars.power_ups_taken+=1
+	print("speed paddle power up çalışıyor")
+	var prev_hit_count=GlobalVars.global_counter
+	
+	if GlobalVars.last_touch==1:
+		
+		var prev_speed=paddle_2.speed
+		paddle_2.speed*=1.5
+		await get_tree().create_timer(3.0).timeout
+		paddle_2.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
+	
+	elif GlobalVars.last_touch==0:
+		
+		var prev_speed=paddle.speed
+		paddle.speed*=1.5
+		await get_tree().create_timer(3.0).timeout
+		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
+						
 
 func _on_menu_button_pressed() -> void:
 	MusicManager.button_click_sound()
@@ -708,5 +790,5 @@ func _on_menu_button_pressed() -> void:
 
 func _on_collision_happened():
 	print("sinyal alındı")
-	paddle.speed+=1
-	paddle_2.speed+=1
+	paddle.speed+=2
+	paddle_2.speed+=2

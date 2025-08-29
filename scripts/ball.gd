@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
 signal collision_happened
 
-var SPEED = 400.0
+var SPEED = 500.0
 var previous_speed = SPEED
 
 func apply_direction_power_up():

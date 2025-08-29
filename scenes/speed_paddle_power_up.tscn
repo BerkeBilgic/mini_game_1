@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://beaq0eawpa0nf"]
+
+[ext_resource type="Script" uid="uid://bgjrqekg05r4g" path="res://scenes/speed_paddle_power_up.gd" id="1_il6es"]
+[ext_resource type="Texture2D" uid="uid://vdkhse7dw2gt" path="res://assets/ChatGPT Image 29 Ağu 2025 23_03_22.png" id="2_il6es"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ns7ux"]
+radius = 16.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_il6es")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 3.14159
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("2_il6es")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ns7ux")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
