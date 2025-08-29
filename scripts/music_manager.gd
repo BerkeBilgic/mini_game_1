@@ -4,6 +4,7 @@ var mode:String="" #menü veya game modunda olacak
 const game_music="res://assets/pixel-song-21-72627.mp3"
 const button_click=preload("res://assets/button-124476.wav")
 const flawless_victory=preload("res://assets/create_flawless_vict_small.mp3")
+const three_in_a_row=preload("res://assets/3_in_a_row_small.mp3")
 var sfx_player:AudioStreamPlayer
 
 func _ready():
@@ -84,3 +85,7 @@ func button_click_sound():
 	
 func flawless_victory_sound():
 	play_sfx(flawless_victory,0.8)	
+	
+	
+func three_in_row_sound():
+	play_sfx(three_in_a_row,0.9)	

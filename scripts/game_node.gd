@@ -65,6 +65,7 @@ var time_left=GameConfig.time_s
 
 var last10_s:bool=false
 var last3_s:bool=false
+
 var is_flawless:bool=false
 var beep_sound
 
@@ -634,7 +635,9 @@ func _process(delta: float) -> void:
 				GlobalVars.streak=1	
 			GlobalVars.prev_score=1	
 			
-			
+		if GlobalVars.streak==3 and not GlobalVars.game_over:
+			GlobalVars.streak=0 
+			MusicManager.three_in_row_sound()	
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
 		if ball.position.y>400:
@@ -657,7 +660,11 @@ func _process(delta: float) -> void:
 			else:
 				GlobalVars.streak=1	
 			GlobalVars.prev_score=1	
-				
+		
+		if GlobalVars.streak==3 and not GlobalVars.game_over:
+			GlobalVars.streak=0
+			#await get_tree().create_timer(1) 
+			MusicManager.three_in_row_sound()		
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
 		print("ball is fallen")

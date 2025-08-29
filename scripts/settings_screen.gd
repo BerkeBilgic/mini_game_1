@@ -6,7 +6,6 @@ extends Control
 
 @onready var saved_label: Label = $saved_label
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	score_for_set.value=GameConfig.score_for_set
@@ -23,7 +22,17 @@ func _apply_changes():
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	
+	if Input.is_action_pressed("ui_accept"):
+		_apply_changes()
+		print("save alındı")
+		saved_label.visible=true
+	
+		await get_tree().create_timer(1.0).timeout
+		saved_label.visible=false
+			
+		
+		
 
 
 func _on_save_button_pressed() -> void:
