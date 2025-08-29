@@ -3,6 +3,7 @@ extends AudioStreamPlayer
 var mode:String="" #menü veya game modunda olacak
 const game_music="res://assets/pixel-song-21-72627.mp3"
 const button_click=preload("res://assets/button-124476.wav")
+const flawless_victory=preload("res://assets/create_flawless_vict_small.mp3")
 var sfx_player:AudioStreamPlayer
 
 func _ready():
@@ -80,3 +81,6 @@ func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
 
 func button_click_sound():
 	play_sfx(button_click,randf_range(0.95,1.05)) #verilen pitch değeri sesi hafif kalınlaştırıp inceltir
+	
+func flawless_victory_sound():
+	play_sfx(flawless_victory,0.8)	

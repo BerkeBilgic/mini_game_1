@@ -65,6 +65,7 @@ var time_left=GameConfig.time_s
 
 var last10_s:bool=false
 var last3_s:bool=false
+var is_flawless:bool=false
 var beep_sound
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
@@ -359,17 +360,12 @@ func add_point_classic(to_player:int):
 		
 		elif player1_score==GameConfig.score_for_set: #oyun bitti
 			
-			ball.set_physics_process(false)
-			GlobalVars.game_over=true
-			
-			player1_score=0
-			player2_score=0
 			player_1_score.text="player1: "+str(player1_score)
 			player_2_score.text="player2: "+str(player2_score)
 			
 			game_over_func("Player 1 wins")
 			GlobalVars.winner="Player 1"
-			audio_play()
+			
 				
 		ball.position=initial_pos_ball
 		
@@ -461,7 +457,11 @@ func countdown_for_next_set():
 	countdown_label.visible=false		
 
 func game_over_func(winner_text:String):
-	
+
+	effect_flawless_win()	
+	if not is_flawless:
+		audio_play()
+		
 	GlobalVars.game_over=true
 	ball.set_physics_process(false)
 	paddle.set_physics_process(false)
@@ -471,6 +471,9 @@ func game_over_func(winner_text:String):
 	player2_score=0
 	GlobalVars.prev_score=null
 	GlobalVars.streak=0
+	
+	is_flawless=false
+		
 	
 func audio_play():
 	if not win_sound.playing:
@@ -528,8 +531,10 @@ func effect_streak():
 		pass
 		
 func effect_flawless_win():		
-	if abs(GlobalVars.score[0]-GlobalVars.score[1])==GlobalVars.score_for_set and GlobalVars.game_over:
-		pass	
+	if abs(GlobalVars.score[0]-GlobalVars.score[1])==GameConfig.score_for_set:
+		is_flawless=true
+		print("flawless win fonk çalıştı")
+		MusicManager.flawless_victory_sound()	
 			
 func _ready() -> void:
 	
@@ -608,8 +613,9 @@ func _process(delta: float) -> void:
 		
 		if ball.position.y>400:
 			print("klasik add point if else girildi")
-			add_point_classic(2)
 			
+			add_point_classic(2)
+				
 			if GlobalVars.prev_score==2:
 				GlobalVars.streak+=1
 			else:
@@ -621,12 +627,13 @@ func _process(delta: float) -> void:
 		elif ball.position.y<-830:
 			print("klasik add point if else girildi")
 			add_point_classic(1)	
-			
+				
 			if GlobalVars.prev_score==1:
 				GlobalVars.streak+=1
 			else:
 				GlobalVars.streak=1	
 			GlobalVars.prev_score=1	
+			
 			
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
@@ -650,7 +657,7 @@ func _process(delta: float) -> void:
 			else:
 				GlobalVars.streak=1	
 			GlobalVars.prev_score=1	
-			
+				
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
 		print("ball is fallen")
