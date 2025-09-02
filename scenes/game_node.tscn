@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://b6fo14cmk80ni"]
+[gd_scene load_steps=27 format=4 uid="uid://b6fo14cmk80ni"]
 
 [ext_resource type="Script" uid="uid://rm1r8csj8f0l" path="res://scripts/game_node.gd" id="1_02mmc"]
 [ext_resource type="Texture2D" uid="uid://y2vimnoci53b" path="res://assets/tiles.png" id="1_8ifkp"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://d2rfvw30rsc42" path="res://scenes/speed_power_up.tscn" id="9_yjl7k"]
 [ext_resource type="PackedScene" uid="uid://cluejbv4fvora" path="res://scenes/slow_power_up.tscn" id="10_3u32m"]
 [ext_resource type="Texture2D" uid="uid://caxd1aecjypxj" path="res://assets/hamburger_menu_icon_32x32.png" id="16_nrtaf"]
+[ext_resource type="PackedScene" uid="uid://bl6dwjb6autbi" path="res://scenes/flawless_victory.tscn" id="19_0e2kn"]
 [ext_resource type="Script" uid="uid://c0v206u053ma3" path="res://scripts/menu_button.gd" id="20_kashw"]
 [ext_resource type="PackedScene" uid="uid://dbets3r6ts0vj" path="res://scenes/pause_menu.tscn" id="21_3u32m"]
 [ext_resource type="PackedScene" uid="uid://oeffm7u3tql0" path="res://scenes/time_counter.tscn" id="22_3u32m"]
@@ -248,6 +249,8 @@ text = "deneme"
 libraries = {
 &"": SubResource("AnimationLibrary_hagl0")
 }
+
+[node name="flawless_effect" parent="." instance=ExtResource("19_0e2kn")]
 
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

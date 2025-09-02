@@ -8,7 +8,14 @@ const three_in_a_row=preload("res://assets/3_in_a_row_small.mp3")
 var sfx_player:AudioStreamPlayer
 
 func _ready():
+	var bus_index=AudioServer.get_bus_index("Master")
+	var current_db=AudioServer.get_bus_volume_db(bus_index)
+	# desibel ölçeği logaritmiktir, onu yarılamak için önce lineere çevirip sonra tekrar orjinal hale çevirilmeli
+	var current_linear=db_to_linear(current_db)
+	var half_linear=current_linear/2.0
+	var new_db=linear_to_db(half_linear)
 	
+	AudioServer.set_bus_volume_db(bus_index,new_db)
 	#stream=preload("res://assets/pixel-song-21-72627.mp3")
 	if stream==null:
 		stream=preload(game_music)
@@ -55,7 +62,8 @@ func apply_mode_for_scene(scene):
 
 
 #mermi sesleri, patlamalar, çoklu adım sesi, yağmur damlaları için 
-func sfx_one_shot(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
+func sfx_one_shot(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0,
+fade_in:float=0.0,fade_out:float=0.0):
 	var s=AudioStreamPlayer.new()
 	s.bus="SFX" # bus ile sesi kategorize edersin. şuanda sound efect yaptık
 	add_child(s)
@@ -64,6 +72,9 @@ func sfx_one_shot(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
 	s.pitch_scale=pitch #pitch kalınlık tizlik ayarlar, pitche 0.95-1.05 arası rastgele değer verirsek 
 	#mekanik olmayan bir etki yaratır
 	s.volume_db=vol_db
+	if fade_in>0.0:
+		var tw=create_tween()
+		tw.tween_property(s,"volume_db",vol_db,fade_in).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	s.play()
 	
 	if not s.finished.is_connected(s.queue_free):
@@ -84,7 +95,7 @@ func button_click_sound():
 	play_sfx(button_click,randf_range(0.95,1.05)) #verilen pitch değeri sesi hafif kalınlaştırıp inceltir
 	
 func flawless_victory_sound():
-	play_sfx(flawless_victory,0.8)	
+	play_sfx(flawless_victory,0.85,-12)	
 	
 	
 func three_in_row_sound():

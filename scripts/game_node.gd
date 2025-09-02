@@ -33,6 +33,7 @@ extends Node2D
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
 
+@onready var flawless_effect: CanvasLayer = $flawless_effect
 
 
 
@@ -531,11 +532,15 @@ func effect_streak():
 	elif GlobalVars.streak==5:
 		pass
 		
-func effect_flawless_win():		
-	if abs(GlobalVars.score[0]-GlobalVars.score[1])==GameConfig.score_for_set:
+func effect_flawless_win():	
+	var flawless_condition:bool=max(GlobalVars.score[0],GlobalVars.score[1])-min(GlobalVars.score[0],GlobalVars.score[1])==GameConfig.score_for_set	
+	if flawless_condition and GameConfig.score_for_set>=5:
 		is_flawless=true
 		print("flawless win fonk çalıştı")
-		MusicManager.flawless_victory_sound()	
+		MusicManager.flawless_victory_sound()
+		flawless_effect.visible=true
+		flawless_effect.play_flawless_effect()
+		flawless_effect.add_confeti_5times(Vector2(360,420))	
 			
 func _ready() -> void:
 	

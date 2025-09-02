@@ -8,5 +8,5 @@ script = ExtResource("1_8g8td")
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "FLAWLESS VICTORY"
+text = "SENOŞUMM"
 metadata/_edit_use_anchors_ = true
