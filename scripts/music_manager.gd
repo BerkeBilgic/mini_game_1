@@ -1,13 +1,17 @@
 extends AudioStreamPlayer
 
 var mode:String="" #menü veya game modunda olacak
+var muted=false
+var bus_index=AudioServer.get_bus_index("Master")
 const game_music="res://assets/pixel-song-21-72627.mp3"
 const button_click=preload("res://assets/button-124476.wav")
 const flawless_victory=preload("res://assets/create_flawless_vict_small.mp3")
 const three_in_a_row=preload("res://assets/3_in_a_row_small.mp3")
 var sfx_player:AudioStreamPlayer
 
+
 func _ready():
+	
 	var bus_index=AudioServer.get_bus_index("Master")
 	var current_db=AudioServer.get_bus_volume_db(bus_index)
 	# desibel ölçeği logaritmiktir, onu yarılamak için önce lineere çevirip sonra tekrar orjinal hale çevirilmeli
@@ -80,6 +84,7 @@ fade_in:float=0.0,fade_out:float=0.0):
 	if not s.finished.is_connected(s.queue_free):
 		s.finished.connect(s.queue_free)
 
+
 #buton tıklaması, uyarı, tekli adım sesi gibi sesler için	
 func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
 	if sfx_player.playing:
@@ -90,6 +95,18 @@ func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
 	sfx_player.volume_db=vol_db
 	
 	sfx_player.play()	
+
+
+func _process(delta: float) -> void:
+	if(Input.is_action_just_pressed("ui_mute")):
+		muted=not muted
+	
+		if muted:
+			
+			AudioServer.set_bus_mute(bus_index,true)
+		if not muted:
+			AudioServer.set_bus_mute(bus_index,false)
+				
 
 func button_click_sound():
 	play_sfx(button_click,randf_range(0.95,1.05)) #verilen pitch değeri sesi hafif kalınlaştırıp inceltir

@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4ke5qu22hp6y"]
+
+[ext_resource type="Texture2D" uid="uid://mt57qk220wpr" path="res://assets/tiless.png" id="1_lfn7c"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q3yfo"]
+texture = ExtResource("1_lfn7c")
+2:2/0 = 0
+3:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+12:4/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+12:6/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_vt7c8"]
+sources/1 = SubResource("TileSetAtlasSource_q3yfo")
+
+[node name="TileMapLayer" type="TileMapLayer"]
+tile_set = SubResource("TileSet_vt7c8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
