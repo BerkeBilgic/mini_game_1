@@ -44,7 +44,7 @@ func ensure_valid_angle():
 		
 
 func _ready() -> void:
-	velocity.y=150  
+	velocity.y=250  
 
 func _physics_process(delta: float) -> void:
 	

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-var fixed_y;
+var fixed_y
 var reverse_controls=false
 var speed=360
 func _ready() -> void:
