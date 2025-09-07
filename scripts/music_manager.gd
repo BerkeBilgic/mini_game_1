@@ -6,7 +6,10 @@ var bus_index=AudioServer.get_bus_index("Master")
 const game_music="res://assets/pixel-song-21-72627.mp3"
 const button_click=preload("res://assets/button-124476.wav")
 const flawless_victory=preload("res://assets/create_flawless_vict_small.mp3")
-const three_in_a_row=preload("res://assets/3_in_a_row_small.mp3")
+const three_in_a_row=preload("res://assets/say_3_in_a_row_with_-#3-1757262001993.wav")
+const pop_effect=preload("res://assets/create_mini_pop_soun-1757260319931.wav")
+
+
 var sfx_player:AudioStreamPlayer
 
 
@@ -115,5 +118,8 @@ func flawless_victory_sound():
 	play_sfx(flawless_victory,0.85,-12)	
 	
 	
-func three_in_row_sound():
-	play_sfx(three_in_a_row,0.9)	
+# üçlü eşleşme anında
+func play_three_in_a_row_sfx():
+	# Ana parlak ses (chime)
+	play_sfx(three_in_a_row,randf_range(0.95, 1.05),randf_range(-3.0, -1.0))
+	

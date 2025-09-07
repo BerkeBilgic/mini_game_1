@@ -526,12 +526,16 @@ func _on_timer_timeout() -> void:
 	reset_ball(pending_player)
 
 	
-func effect_streak():
-	if GlobalVars.streak==3:
-		pass
-	elif GlobalVars.streak==5:
-		pass
-		
+
+func effect_three_row():
+	MusicManager.play_three_in_a_row_sfx()
+	var text=Label.new()
+	add_child(text)
+	text.text="3 in a row"
+	text.position=Vector2(360,420)
+	await get_tree().create_timer(1.5).timeout
+	text.queue_free()	
+	
 func effect_flawless_win():	
 	var flawless_condition:bool=max(GlobalVars.score[0],GlobalVars.score[1])-min(GlobalVars.score[0],GlobalVars.score[1])==GameConfig.score_for_set	
 	if flawless_condition and GameConfig.score_for_set>=5:
@@ -642,7 +646,8 @@ func _process(delta: float) -> void:
 			
 		if GlobalVars.streak==3 and not GlobalVars.game_over:
 			GlobalVars.streak=0 
-			MusicManager.three_in_row_sound()	
+			#MusicManager.play_three_in_a_row_sfx()
+			effect_three_row()
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
 		
 		if ball.position.y>400:
@@ -669,7 +674,8 @@ func _process(delta: float) -> void:
 		if GlobalVars.streak==3 and not GlobalVars.game_over:
 			GlobalVars.streak=0
 			#await get_tree().create_timer(1) 
-			MusicManager.three_in_row_sound()		
+			#MusicManager.play_three_in_a_row_sfx()	
+			effect_three_row()	
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
 		print("ball is fallen")
