@@ -528,11 +528,16 @@ func _on_timer_timeout() -> void:
 	
 
 func effect_three_row():
+	
 	MusicManager.play_three_in_a_row_sfx()
 	var text=Label.new()
-	add_child(text)
 	text.text="3 in a row"
-	text.position=Vector2(360,420)
+	text.add_theme_font_size_override("font_size",40)
+	text.add_theme_color_override("font_color",Color.DARK_RED)
+	text.position=Vector2(270,-150)
+	text.visible=true
+	text.visibility_layer=100
+	add_child(text)
 	await get_tree().create_timer(1.5).timeout
 	text.queue_free()	
 	

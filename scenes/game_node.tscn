@@ -145,7 +145,7 @@ tile_set = SubResource("TileSet_yjl7k")
 
 [node name="Ball" parent="." instance=ExtResource("3_ofruh")]
 visibility_layer = 2
-position = Vector2(-1, -64)
+position = Vector2(-50, -64)
 
 [node name="Paddle" parent="." instance=ExtResource("4_xaus7")]
 light_mask = 2
