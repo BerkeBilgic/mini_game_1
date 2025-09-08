@@ -562,7 +562,7 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_5times(Vector2(360,420))	
 			
 func _ready() -> void:
-	
+	add_to_group("game_node")
 	GlobalVars.streak=0
 	GlobalVars.prev_score=null
 	GlobalVars.game_over=false
@@ -821,7 +821,8 @@ func _on_speed_paddle_power_up_collected():
 						
 
 
-func _on_multiball_power_up_collected(source_ball:CharacterBody2D):
+func _on_multiball_power_up_collected(source_ball:CharacterBody2D): 
+	print("GameNodeda multiball çalıştı---------------------------------", source_ball)
 	if GlobalVars.num_of_ball<GlobalVars.max_multiballs:
 		GlobalVars.num_of_ball+=1
 		
@@ -832,6 +833,7 @@ func _on_multiball_power_up_collected(source_ball:CharacterBody2D):
 		var offset = Vector2(-6 if base_direction.x>0 else 6,0)
 		var new_pos=source_ball.position+offset
 		
+		await get_tree().process_frame
 		spawn_ball(new_pos,new_direction,new_speed)		
 		
 
