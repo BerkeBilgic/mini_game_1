@@ -34,7 +34,7 @@ extends Node2D
 @export var power_up_scenes:Array[PackedScene] #power uplar
 @export var ball_scene:PackedScene # power up ile gelecek toplar için
 
-var ball_list:Array[Node]=[]
+var ball_list:Array[Node]=[] #SADECE POWER UP ILE GELEN TOPLAR İÇİN
 
 @onready var flawless_effect: CanvasLayer = $flawless_effect
 
@@ -502,6 +502,12 @@ func reset_ball(to_player:int):
 	ball.SPEED=500
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
+	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
+			
 	#paddle.position=p1_pos
 	#paddle_2.position=p2_pos
 	
@@ -820,11 +826,13 @@ func _on_multiball_power_up_collected(source_ball:CharacterBody2D):
 		GlobalVars.num_of_ball+=1
 		
 		var base_direction=source_ball.velocity.normalized() #ana topun yönü
-		var speed=source_ball.velocity.length() #ana topun hızının büyüklüğü
+		var new_speed=source_ball.velocity.length() #ana topun hızının büyüklüğü
 		var angles=[-15.0,15.0]
-		var new_direction=base_direction.rotated(deg_to_rad(angles[0] if base_direction>0 else angles[1]))
-		var offset = Vector2(randf_range(-5,5), randf_range(-5,5))
-		var new_pos=source_ball.position+offset		
+		var new_direction=base_direction.rotated( deg_to_rad(angles[0] if base_direction.x>0 else angles[1]) )
+		var offset = Vector2(-6 if base_direction.x>0 else 6,0)
+		var new_pos=source_ball.position+offset
+		
+		spawn_ball(new_pos,new_direction,new_speed)		
 		
 
 
@@ -832,14 +840,15 @@ func spawn_ball(position:Vector2,direction:Vector2,speed:float,immune_frame=1):
 	var b=ball_scene.instantiate()
 	add_child(b)
 	b.global_position=position
-	b.velocity=direction*speed
-	register_ball(b)
-
+	b.velocity=direction.normalized()*speed
+	ball_list.append(b)
+	b.add_to_group("Ball")
+"""
 func register_ball(new_ball): #bu fonksiyon daha düzenli bir kullanım sağlıyor
 	ball_list.append(new_ball)
 	new_ball.connect("scored",Callable(self,"_on_scored"))
 	new_ball.connect("ball_died",Callable(self,"_on_ball_died"))
-	
+"""	
 func _on_menu_button_pressed() -> void:
 	MusicManager.button_click_sound()
 	

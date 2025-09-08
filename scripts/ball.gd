@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
 signal collision_happened
-signal scored(to_player) # to_player=1 ise 1. oyuncu (aşağıdaki)
+#signal scored(to_player) # to_player=1 ise 1. oyuncu (aşağıdaki)
 
 var SPEED = 500.0
 var previous_speed = SPEED
@@ -45,6 +45,7 @@ func ensure_valid_angle():
 		
 
 func _ready() -> void:
+	add_to_group("Ball")
 	velocity.y=250  
 
 func _physics_process(delta: float) -> void:
@@ -128,4 +129,6 @@ func _physics_process(delta: float) -> void:
 func check_bounds():
 	if global_position.y>400:
 		emit_signal("scored",2)
-		"""
+	elif global_position.y<-830:
+		emit_signal("scored",1)	
+"""

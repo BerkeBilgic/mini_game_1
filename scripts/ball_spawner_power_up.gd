@@ -7,8 +7,10 @@ func _ready() -> void:
 	
 func _on_body_entered(body:Node2D):
 	
+
 	if body.is_in_group("Ball"):
-		emit_signal("multiball_power_up_collected")
+		print("ball spamlayan power body girildi-------------------------------------")
+		emit_signal("multiball_power_up_collected",body)
 		queue_free()
 	
 	"""
