@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2dfpsn6m4anc"]
+
+[ext_resource type="Script" uid="uid://c21ob2vr6wr5t" path="res://scripts/ball_spawner_power_up.gd" id="1_6iju8"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_6iju8")

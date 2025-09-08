@@ -29,6 +29,10 @@ window/size/viewport_height=1280
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
 
+[global_group]
+
+Ball=""
+
 [input]
 
 ui_a={

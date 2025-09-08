@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
 signal collision_happened
+signal scored(to_player) # to_player=1 ise 1. oyuncu (aşağıdaki)
 
 var SPEED = 500.0
 var previous_speed = SPEED
@@ -94,8 +95,10 @@ func _physics_process(delta: float) -> void:
 			
 			var paddle_width=128 
 			
-			var relative_x=(position.x-collider.position.x)/(paddle_width/2.0)
-			
+			var relative_x=(global_position.x-collider.global_position.x)/(paddle_width/2.0)
+			relative_x=clamp(relative_x,-1.0,1.0)
+			print("global position: ",global_position.x," collider pos: ",collider.global_position.x,
+			"relative x: ",relative_x)
 			var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 			velocity=direction*SPEED
 			
@@ -108,7 +111,10 @@ func _physics_process(delta: float) -> void:
 			
 			var paddle_width=128 
 			
-			var relative_x=(position.x-collider.position.x)/(paddle_width/2.0)
+			var relative_x=(global_position.x-collider.global_position.x)/(paddle_width/2.0)
+			relative_x=clamp(relative_x,-1.0,1.0)
+			print("global position: ",global_position.x," collider pos: ",collider.global_position.x,
+			"relative x: ",relative_x)
 			
 			var direction=Vector2(relative_x*0.8,1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 			velocity=direction*SPEED
@@ -117,5 +123,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
-		
-		
+
+"""		
+func check_bounds():
+	if global_position.y>400:
+		emit_signal("scored",2)
+		"""

@@ -1,8 +1,8 @@
 extends CharacterBody2D
 class_name Bot
 
-@export var react_ms: int = 120              # hedefi yeniden hesaplama aralığı (insansı gecikme)
-@export var aim_error_px: float = 20.0       # hedefte hata payı (kolayda yüksek, zorda düşük)
+@export var react_ms: int = 120 # hedefi yeniden hesaplama aralığı (insansı gecikme)
+@export var aim_error_px: float = 20.0 # hedefte hata payı (kolayda yüksek, zorda düşük)
 @export var anticipation_scale: float = 1.0  # top uzaksa hedefe yaklaşma isteği
 
 var _next_think_time= 0

@@ -10,9 +10,8 @@ points = PackedVector2Array(49, 57, -50, 57, -65, 41, 63, 41)
 script = ExtResource("1_e0b55")
 
 [node name="paddle2_sprite" type="Sprite2D" parent="."]
-position = Vector2(356, 129)
 texture = ExtResource("1_xdhv6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(357, 135)
+position = Vector2(1, 7)
 shape = SubResource("ConvexPolygonShape2D_e0b55")

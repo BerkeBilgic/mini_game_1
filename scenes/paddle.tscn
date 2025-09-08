@@ -12,9 +12,8 @@ script = ExtResource("1_y7wee")
 [node name="paddle_sprite" type="Sprite2D" parent="."]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(356, 129)
 texture = ExtResource("2_mo4dg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(327, 154)
+position = Vector2(-29, 26)
 shape = SubResource("ConvexPolygonShape2D_pacq5")

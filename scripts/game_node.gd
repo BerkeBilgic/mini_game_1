@@ -32,6 +32,9 @@ extends Node2D
 
 @export var obstacle_scenes:Array[PackedScene] #engeller
 @export var power_up_scenes:Array[PackedScene] #power uplar
+@export var ball_scene:PackedScene # power up ile gelecek toplar için
+
+var ball_list:Array[Node]=[]
 
 @onready var flawless_effect: CanvasLayer = $flawless_effect
 
@@ -41,21 +44,17 @@ var loc_of_barriers=Vector2(0,0)
 
 #var game_over=false bunu globalde oluşturdum
 
-var initial_pos_ball=Vector2(-1,-30)
-var p2_pos=Vector2(44,-800)
-var p1_pos=Vector2(44,384)
+var initial_pos_ball=Vector2(400,-32)
+var p2_pos=Vector2(400,-600)
+var p1_pos=Vector2(400,256)
 
 var player1_score=0
 var player2_score=0
 var pending_player=0
 
-const SPEED=300
-
+const SPEED=500
 var current_barrier=null
-#var current_powerup=null
-
 var is_paused=false
-
 var general_barrier=null
 
 var set_taken_by_p1=0
@@ -140,6 +139,11 @@ func spawn_power_up():
 
 	if power_up.has_signal("speed_paddle_power_up_collected"):
 		power_up.connect("speed_paddle_power_up_collected",Callable(self,"_on_speed_paddle_power_up_collected"))
+	
+	if power_up.has_signal("multiball_power_up_collected"):
+		power_up.connect("multiball_power_up_collected",Callable(self,"_on_multiball_power_up_collected"))
+	
+	
 	power_up.global_position=power_up_pos
 	
 	add_child(power_up)
@@ -495,7 +499,7 @@ func restart_game():
 func reset_ball(to_player:int):
 	paddle.speed=360
 	paddle_2.speed=360
-	ball.SPEED=300
+	ball.SPEED=500
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
 	#paddle.position=p1_pos
@@ -810,6 +814,32 @@ func _on_speed_paddle_power_up_collected():
 		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
 						
 
+
+func _on_multiball_power_up_collected(source_ball:CharacterBody2D):
+	if GlobalVars.num_of_ball<GlobalVars.max_multiballs:
+		GlobalVars.num_of_ball+=1
+		
+		var base_direction=source_ball.velocity.normalized() #ana topun yönü
+		var speed=source_ball.velocity.length() #ana topun hızının büyüklüğü
+		var angles=[-15.0,15.0]
+		var new_direction=base_direction.rotated(deg_to_rad(angles[0] if base_direction>0 else angles[1]))
+		var offset = Vector2(randf_range(-5,5), randf_range(-5,5))
+		var new_pos=source_ball.position+offset		
+		
+
+
+func spawn_ball(position:Vector2,direction:Vector2,speed:float,immune_frame=1):
+	var b=ball_scene.instantiate()
+	add_child(b)
+	b.global_position=position
+	b.velocity=direction*speed
+	register_ball(b)
+
+func register_ball(new_ball): #bu fonksiyon daha düzenli bir kullanım sağlıyor
+	ball_list.append(new_ball)
+	new_ball.connect("scored",Callable(self,"_on_scored"))
+	new_ball.connect("ball_died",Callable(self,"_on_ball_died"))
+	
 func _on_menu_button_pressed() -> void:
 	MusicManager.button_click_sound()
 	

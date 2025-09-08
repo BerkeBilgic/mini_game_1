@@ -8,17 +8,15 @@
 radius = 16.0
 
 [node name="Ball" type="CharacterBody2D"]
-position = Vector2(-69, 79)
 script = ExtResource("1_cxlvu")
 
-[node name="ball2" type="Sprite2D" parent="."]
+[node name="ball2" type="Sprite2D" parent="." groups=["Ball"]]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(370, 48)
+position = Vector2(16, 0)
 texture = ExtResource("2_f7cbr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(354, 48)
 shape = SubResource("CircleShape2D_cxlvu")
 
 [node name="bouncing_sound" type="AudioStreamPlayer2D" parent="."]
