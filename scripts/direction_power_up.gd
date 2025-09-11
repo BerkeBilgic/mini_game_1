@@ -11,7 +11,7 @@ func _ready() -> void:
 func _on_body_entered(body):
 	print("body girdi", body.name)
 	
-	if body.name=="Ball":
+	if body.is_in_group("Ball"):
 		print("direction power up collected!")
 		emit_signal("direction_power_up_collected") 
 		
