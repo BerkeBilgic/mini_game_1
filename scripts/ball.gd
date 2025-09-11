@@ -124,11 +124,3 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
-
-"""		
-func check_bounds():
-	if global_position.y>400:
-		emit_signal("scored",2)
-	elif global_position.y<-830:
-		emit_signal("scored",1)	
-"""

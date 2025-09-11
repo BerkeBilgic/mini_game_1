@@ -14,9 +14,5 @@ func _on_body_entered(body:Node2D):
 		#emit_signal("multiball_power_up_collected",body)
 		call_deferred("queue_free")
 	
-	"""
-	if body.name=="Ball":
-		emit_signal("multiball_power_up_collected")
-		queue_free()
-	"""
+
 		

@@ -34,7 +34,7 @@ extends Node2D
 @export var power_up_scenes:Array[PackedScene] #power uplar
 @export var ball_scene:PackedScene # power up ile gelecek toplar için
 
-var ball_list:Array[Node]=[] #SADECE POWER UP ILE GELEN TOPLAR İÇİN
+var ball_list:Array[CharacterBody2D]=[] #SADECE POWER UP ILE GELEN TOPLAR İÇİN
 
 @onready var flawless_effect: CanvasLayer = $flawless_effect
 
@@ -67,7 +67,14 @@ var last10_s:bool=false
 var last3_s:bool=false
 
 var is_flawless:bool=false
+
 var beep_sound
+var score_locked=false
+var score_array:Array[int]=[]
+
+signal scored_in_classic(to_player:int)
+signal scored_in_set(to_player:int)
+signal scored_in_time(to_player:int)
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -270,6 +277,11 @@ func add_point_set(to_player:int):
 	
 	time_counter.reset_time()
 	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+	
 	for child in get_tree().get_nodes_in_group("power_ups"): 
 		child.queue_free()	 #sayı alındıktan sonra power upları siler
 		
@@ -349,6 +361,11 @@ func add_point_classic(to_player:int):
 	print("add point klasik çağrıldı")
 	time_counter.reset_time()
 	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+		
 	for child in get_tree().get_nodes_in_group("power_ups"): 
 		child.queue_free()	 #sayı alındıktan sonra power upları siler
 		
@@ -416,6 +433,11 @@ func add_point_time(to_player:int):
 	var t=Timer.new()
 	var time_counter=GameConfig.time_s
 	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+	
 	for child in get_tree().get_nodes_in_group("power_ups"): 
 		child.queue_free()	 #sayı alındıktan sonra power upları siler
 		
@@ -477,7 +499,7 @@ func game_over_func(winner_text:String):
 	player2_score=0
 	GlobalVars.prev_score=null
 	GlobalVars.streak=0
-	
+	score_array=[]
 	is_flawless=false
 		
 	
@@ -497,19 +519,17 @@ func restart_game():
 
 
 func reset_ball(to_player:int):
-	paddle.speed=360
-	paddle_2.speed=360
-	ball.SPEED=500
-	ball.position=initial_pos_ball
-	ball.set_physics_process(true)
-	
 	for b in ball_list:
 		if is_instance_valid(b):
 			b.queue_free()
 	ball_list.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
 			
-	#paddle.position=p1_pos
-	#paddle_2.position=p2_pos
+	paddle.speed=360
+	paddle_2.speed=360
+	ball.SPEED=500
+	ball.position=initial_pos_ball
+	ball.set_physics_process(true)
+	score_locked=false
 	
 	var angle_x=randf_range(-0.65,0.65)
 	var direction_y
@@ -528,6 +548,7 @@ func reset_ball_delay(player:int,wait_time:float):
 	
 	pending_player=player
 	timer.start(wait_time)
+	score_locked=false
 	ball.set_physics_process(false)  # bekleme sırasında durdur
 
 	
@@ -562,6 +583,10 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_5times(Vector2(360,420))	
 			
 func _ready() -> void:
+	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
+	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
+	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
+	
 	add_to_group("game_node")
 	GlobalVars.streak=0
 	GlobalVars.prev_score=null
@@ -594,10 +619,135 @@ func _ready() -> void:
 	player_2_score.text="player2: "+str(player2_score)
 	
 
+
+func check_score():
+	if GameConfig.mode==GameConfig.MODE.Classic_mode:
+		if score_locked:
+			return
+			
+		if ball.position.y>400:
+			emit_signal("scored_in_classic",2)
+			GlobalVars.prev_score=2
+			score_locked=true
+			score_array.append(2)
+			count_streak(len(score_array))
+			return
+			
+		elif ball.position.y<-830:
+			emit_signal("scored_in_classic",1)	
+			GlobalVars.prev_score=1
+			score_locked=true
+			score_array.append(1)
+			count_streak(len(score_array))
+			return
+			
+		for b in ball_list:
+			if b.position.y>400:
+				emit_signal("scored_in_classic",2)
+				GlobalVars.prev_score=2
+				score_locked=true
+				score_array.append(2)
+				count_streak(len(score_array))
+				return
+				
+			elif b.position.y<-830:
+				emit_signal("scored_in_classic",1)
+				GlobalVars.prev_score=1
+				score_locked=true
+				score_array.append(1)
+				count_streak(len(score_array))
+				return
+				
+	elif GameConfig.mode==GameConfig.MODE.Set_mode:
+		if score_locked:
+			return
+		
+		if ball.position.y>400:
+			emit_signal("scored_in_set",2)
+			GlobalVars.prev_score=2
+			score_locked=true
+			score_array.append(2)
+			count_streak(len(score_array))
+			return
+			
+		elif ball.position.y<-830:
+			emit_signal("scored_in_set",1)
+			GlobalVars.prev_score=1
+			score_locked=true
+			score_array.append(1)
+			count_streak(len(score_array))
+			return	
+				
+		for b in ball_list:
+			if b.position.y>400:
+				emit_signal("scored_in_set",2)
+				GlobalVars.prev_score=2
+				score_locked=true
+				score_array.append(2)
+				count_streak(len(score_array))
+				return
+				
+			elif b.position.y<-830:
+				emit_signal("scored_in_set",1)
+				GlobalVars.prev_score=1
+				score_locked=true
+				score_array.append(1)
+				count_streak(len(score_array))
+				return
+	
+	
+	elif GameConfig.mode==GameConfig.MODE.Time_mode:
+		if score_locked:
+			return
+			
+		if ball.position.y>400:
+			emit_signal("scored_in_time",2)
+			GlobalVars.prev_score=2
+			score_locked=true
+			score_array.append(2)
+			count_streak(len(score_array))
+			return
+			
+		elif ball.position.y<-830:
+			emit_signal("scored_in_time",1)
+			GlobalVars.prev_score=1
+			score_array.append(1)
+			count_streak(len(score_array))
+			score_locked=true
+			return
+					
+		for b in ball_list:
+			if b.position.y>400:
+				emit_signal("scored_in_time",2)
+				GlobalVars.prev_score=2
+				score_array.append(2)
+				count_streak(len(score_array))
+				score_locked=true
+				return
+				
+			elif b.position.y<-830:
+				emit_signal("scored_in_time",1)
+				GlobalVars.prev_score=1
+				score_array.append(1)
+				count_streak(len(score_array))
+				score_locked=true
+				return				
+		
+
+func count_streak(nth_score:int):
+	if nth_score<3:
+		pass
+	else:
+		if score_array[nth_score]==score_array[nth_score-1] and score_array[nth_score]==score_array[nth_score-2]:
+			effect_three_row()	
+		
+	
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var max_collision_per_turn=0
-
+	check_score()
+	
 	if GlobalVars.is_set_taken:
 		clean_after_set_taken()
 		
@@ -611,86 +761,8 @@ func _process(delta: float) -> void:
 	if GlobalVars.game_over:
 		return
 	
-	if GameConfig.mode==GameConfig.MODE.Set_mode:
+	
 		
-		if ball.position.y>400:
-			print("set add point if else girildi")
-			add_point_set(2)
-			
-			if GlobalVars.prev_score==2:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	#1.oyuncunun streaki başladı
-				
-			GlobalVars.prev_score=2
-			
-		elif ball.position.y<-830:
-			print("set add point if else girildi")
-			add_point_set(1)
-			
-			if GlobalVars.prev_score==1:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	
-			GlobalVars.prev_score=1	
-				
-	elif GameConfig.mode==GameConfig.MODE.Classic_mode:
-		
-		if ball.position.y>400:
-			print("klasik add point if else girildi")
-			
-			add_point_classic(2)
-				
-			if GlobalVars.prev_score==2:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	#1.oyuncunun streaki başladı
-				
-			GlobalVars.prev_score=2
-			
-			
-		elif ball.position.y<-830:
-			print("klasik add point if else girildi")
-			add_point_classic(1)	
-				
-			if GlobalVars.prev_score==1:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	
-			GlobalVars.prev_score=1	
-			
-		if GlobalVars.streak==3 and not GlobalVars.game_over:
-			GlobalVars.streak=0 
-			#MusicManager.play_three_in_a_row_sfx()
-			effect_three_row()
-	elif GameConfig.mode==GameConfig.MODE.Time_mode:
-		
-		if ball.position.y>400:
-			print("time add point if else girildi")
-			add_point_time(2)
-			
-			if GlobalVars.prev_score==2:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	#1.oyuncunun streaki başladı
-				
-			GlobalVars.prev_score=2
-			
-		elif ball.position.y<-830:
-			print("time add point if else girildi")
-			add_point_time(1)
-			
-			if GlobalVars.prev_score==1:
-				GlobalVars.streak+=1
-			else:
-				GlobalVars.streak=1	
-			GlobalVars.prev_score=1	
-		
-		if GlobalVars.streak==3 and not GlobalVars.game_over:
-			GlobalVars.streak=0
-			#await get_tree().create_timer(1) 
-			#MusicManager.play_three_in_a_row_sfx()	
-			effect_three_row()	
 	"""if ball.position.y>200 or ball.position.y<-250:
 		
 		print("ball is fallen")
@@ -823,18 +895,18 @@ func _on_speed_paddle_power_up_collected():
 
 func _on_multiball_power_up_collected(source_ball:CharacterBody2D): 
 	print("GameNodeda multiball çalıştı---------------------------------", source_ball)
-	if GlobalVars.num_of_ball<GlobalVars.max_multiballs:
-		GlobalVars.num_of_ball+=1
+	#if GlobalVars.num_of_ball<GlobalVars.max_multiballs:
+	GlobalVars.num_of_ball+=1
 		
-		var base_direction=source_ball.velocity.normalized() #ana topun yönü
-		var new_speed=source_ball.velocity.length() #ana topun hızının büyüklüğü
-		var angles=[-15.0,15.0]
-		var new_direction=base_direction.rotated( deg_to_rad(angles[0] if base_direction.x>0 else angles[1]) )
-		var offset = Vector2(-6 if base_direction.x>0 else 6,0)
-		var new_pos=source_ball.position+offset
+	var base_direction=source_ball.velocity.normalized() #ana topun yönü
+	var new_speed=source_ball.velocity.length() #ana topun hızının büyüklüğü
+	var angles=[-15.0,15.0]
+	var new_direction=base_direction.rotated( deg_to_rad(angles[0] if base_direction.x>0 else angles[1]) )
+	var offset = Vector2(-6 if base_direction.x>0 else 6,0)
+	var new_pos=source_ball.position+offset
 		
-		await get_tree().process_frame
-		spawn_ball(new_pos,new_direction,new_speed)		
+	await get_tree().process_frame
+	spawn_ball(new_pos,new_direction,new_speed)		
 		
 
 
@@ -863,3 +935,193 @@ func _on_collision_happened():
 	print("sinyal alındı")
 	paddle.speed+=2
 	paddle_2.speed+=2
+
+
+func _on_scored_in_classic(to_player:int):
+	print("add point klasik çağrıldı")
+	time_counter.reset_time()
+	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+		
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		GlobalVars.score[0]+=1
+		if player1_score<GameConfig.score_for_set: #oyun bitmedi
+			
+			score_sound.play()
+			spawn_random_barrier()
+			player_1_score.text="player1: "+str(player1_score)
+			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+			
+		
+		elif player1_score==GameConfig.score_for_set: #oyun bitti
+			
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			
+			game_over_func("Player 1 wins")
+			GlobalVars.winner="Player 1"
+			
+				
+		ball.position=initial_pos_ball
+		
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		GlobalVars.score[1]+=1
+		
+		if player2_score<GameConfig.score_for_set: #oyun bitmediyse
+			
+			spawn_random_barrier()
+			score_sound.play()
+			player_2_score.text="player2: "+str(player2_score)
+			reset_ball_delay(to_player,1)
+			
+		
+		elif player2_score==GameConfig.score_for_set: #oyun bittiyse
+			
+			ball.set_physics_process(false)
+			GlobalVars.game_over=true
+			set_taken_by_p2+=1	
+			
+			player1_score=0
+			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			
+			game_over_func("Player 2 wins")
+			GlobalVars.winner="Player 2"
+			audio_play()
+		
+				
+		ball.position=initial_pos_ball
+
+func _on_scored_in_set(to_player:int):
+	print("on_scored_set çalışıyor")
+	
+	time_counter.reset_time()
+	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+	
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		GlobalVars.score[0]+=1
+		if player1_score<GameConfig.score_for_set:#GlobalVars.score_for_set: #set alınmadı
+			GlobalVars.is_set_taken=false
+			score_sound.play()
+			spawn_random_barrier()
+			player_1_score.text="player1: "+str(player1_score)
+			reset_ball_delay(to_player,1) # set alınmadığında 1 saniyelik delay lazım
+			
+		
+		elif player1_score==GameConfig.score_for_set:#GlobalVars.score_for_set: #set alındıysa
+			ball.set_physics_process(false)
+			GlobalVars.is_set_taken=true
+			set_taken_by_p1+=1
+			player1_score=0
+			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+			set_score_1.text="Set score:" +str(set_taken_by_p1)
+			
+			if set_taken_by_p1<GameConfig.sets_to_win: #1.oyuncu henüz oyunu kazanmadıysa
+				
+				await countdown_for_next_set()
+				reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
+				
+			elif set_taken_by_p1==GameConfig.sets_to_win: #1.oyuncu oyunu kazandıysa
+				game_over_func("Player 1 wins")
+				GlobalVars.winner="Player 1"
+				audio_play()
+				
+		ball.position=initial_pos_ball
+		
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		GlobalVars.score[1]+=1
+		
+		if player2_score<GameConfig.score_for_set: #set bitmediyse
+			GlobalVars.is_set_taken=false
+			spawn_random_barrier()
+			score_sound.play()
+			player_2_score.text="player2: "+str(player2_score)
+			reset_ball_delay(to_player,1)
+			
+			
+		
+		elif player2_score==GameConfig.score_for_set: #set alındıysa
+			ball.set_physics_process(false)
+			GlobalVars.is_set_taken=true
+			set_taken_by_p2+=1	
+			set_score_2.text="Set score:" +str(set_taken_by_p2)
+			player1_score=0
+			player2_score=0
+			player_1_score.text="player1: "+str(player1_score)
+			player_2_score.text="player2: "+str(player2_score)
+		
+			if set_taken_by_p2<GameConfig.sets_to_win: #oyun bitmediyse
+				await countdown_for_next_set()
+				reset_ball(1)
+	
+		
+			elif set_taken_by_p2==GameConfig.sets_to_win: #oyun bittiyse
+				game_over_func("Player 2 wins")
+				GlobalVars.winner="Player 2"
+				audio_play()
+				
+		ball.position=initial_pos_ball
+
+func _on_scored_in_time(to_player:int):
+	print("add point time çağrıldı")
+	time_counter.reset_time()
+	
+	var t=Timer.new()
+	var time_counter=GameConfig.time_s
+	
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()
+	
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()	 #sayı alındıktan sonra power upları siler
+		
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		GlobalVars.score[0]+=1
+		score_sound.play()
+		spawn_random_barrier()
+		player_1_score.text="player1: "+str(player1_score)
+		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+			
+		
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		GlobalVars.score[1]+=1
+		score_sound.play()
+		spawn_random_barrier()
+		player_2_score.text="player2: "+str(player2_score)
+		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+					
+	ball.position=initial_pos_ball
+			
