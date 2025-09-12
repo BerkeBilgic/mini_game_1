@@ -17,6 +17,7 @@ var power_ups_taken=0
 var prev_score=null 
 var streak=0
 var score=Vector2.ZERO
+var last_scorer
 
 var max_multiballs=3
 var num_of_ball=1

@@ -382,19 +382,21 @@ func _on_timer_timeout() -> void:
 	
 
 func effect_three_row():
-	
-	MusicManager.play_three_in_a_row_sfx()
+	print("three_row girildi")
+	var streak=count_streak() if !score_array.is_empty() else 0
 	var text=Label.new()
-	if GlobalVars.streak>=3:
-		text.text=str(GlobalVars.streak)+" in a row"
-		
-	text.add_theme_font_size_override("font_size",40)
-	text.add_theme_color_override("font_color",Color.DARK_RED)
-	text.position=Vector2(270,-150)
-	text.visible=true
-	text.visibility_layer=100
-	add_child(text)
-	await get_tree().create_timer(1.5).timeout
+	
+	if streak>=3 and !GlobalVars.game_over:
+		MusicManager.play_three_in_a_row_sfx()
+	
+		text.text=str(streak)+" in a row"	
+		text.add_theme_font_size_override("font_size",40)
+		text.add_theme_color_override("font_color",Color.DARK_RED)
+		text.position=Vector2(270,-150)
+		text.visible=true
+		text.visibility_layer=100
+		add_child(text)
+		await get_tree().create_timer(1.5).timeout
 	text.queue_free()	
 	
 func effect_flawless_win():	
@@ -451,48 +453,53 @@ func check_score():
 			return
 			
 		if ball.position.y>400:
-			emit_signal("scored_in_classic",2)
-			GlobalVars.prev_score=2
-			score_locked=true
 			score_array.append(2)
 			if score_multiplier==2:
 				score_array.append(2)
+				
+			emit_signal("scored_in_classic",2)
+			GlobalVars.prev_score=2
+			score_locked=true
+			
 					
-			count_streak(len(score_array))
 			return
 			
 		elif ball.position.y<-830:
-			emit_signal("scored_in_classic",1)	
-			GlobalVars.prev_score=1
-			score_locked=true
 			score_array.append(1)
 			if score_multiplier==2:
 				score_array.append(1)
 				
-			count_streak(len(score_array))
+			emit_signal("scored_in_classic",1)	
+			GlobalVars.prev_score=1
+			score_locked=true
+			
+				
 			return
 			
 		for b in ball_list:
 			if b.position.y>400:
-				emit_signal("scored_in_classic",2)
-				GlobalVars.prev_score=2
-				score_locked=true
 				score_array.append(2)
 				if score_multiplier==2:
 					score_array.append(2)
 					
-				count_streak(len(score_array))
+				emit_signal("scored_in_classic",2)
+				GlobalVars.prev_score=2
+				score_locked=true
+				
+					
 				return
 				
 			elif b.position.y<-830:
-				emit_signal("scored_in_classic",1)
-				GlobalVars.prev_score=1
-				score_locked=true
 				score_array.append(1)
 				
 				if score_multiplier==2:
 					score_array.append(1)
-				count_streak(len(score_array))
+					
+				emit_signal("scored_in_classic",1)
+				GlobalVars.prev_score=1
+				score_locked=true
+				
+				
 				return
 				
 	elif GameConfig.mode==GameConfig.MODE.Set_mode:
@@ -506,7 +513,7 @@ func check_score():
 			score_array.append(2)
 			if score_multiplier==2:
 				score_array.append(2)
-			count_streak(len(score_array))
+			
 			return
 			
 		elif ball.position.y<-830:
@@ -516,7 +523,7 @@ func check_score():
 			score_array.append(1)
 			if score_multiplier==2:
 				score_array.append(1)
-			count_streak(len(score_array))
+		
 			return	
 				
 		for b in ball_list:
@@ -527,7 +534,7 @@ func check_score():
 				score_array.append(2)
 				if score_multiplier==2:
 					score_array.append(2)
-				count_streak(len(score_array))
+				
 				return
 				
 			elif b.position.y<-830:
@@ -537,7 +544,7 @@ func check_score():
 				score_array.append(1)
 				if score_multiplier==2:
 					score_array.append(1)
-				count_streak(len(score_array))
+				
 				return
 	
 	
@@ -552,7 +559,7 @@ func check_score():
 			score_array.append(2)
 			if score_multiplier==2:
 				score_array.append(2)
-			count_streak(len(score_array))
+			
 			return
 			
 		elif ball.position.y<-830:
@@ -563,8 +570,6 @@ func check_score():
 				score_array.append(1)
 			score_locked=true
 			
-			count_streak(len(score_array))
-			
 			return
 					
 		for b in ball_list:
@@ -574,7 +579,6 @@ func check_score():
 				score_array.append(2)
 				if score_multiplier==2:
 					score_array.append(2)
-				count_streak(len(score_array))
 				score_locked=true
 				return
 				
@@ -584,20 +588,27 @@ func check_score():
 				score_array.append(1)
 				if score_multiplier==2:
 					score_array.append(1)
-				count_streak(len(score_array))
+				
 				score_locked=true
 				return				
 		
 
-func count_streak(nth_score:int):
-	print(score_array," ",nth_score)
-	if nth_score<3:
-		pass
-	elif nth_score>=3:
-		if score_array[-1]==score_array[-2] and score_array[-1]==score_array[-3]:
-			print("three_row_çağrıldı")
-			effect_three_row()	
-		"""	
+func count_streak():
+	GlobalVars.streak=0
+	
+	if score_array.is_empty():
+		return 0
+		
+	var last_score=score_array.back()
+	
+	for i in range(score_array.size() - 1, -1, -1):
+		if score_array[i] == last_score:
+			GlobalVars.streak += 1
+		else:
+			break	
+	print(score_array,GlobalVars.streak)		
+	return GlobalVars.streak				
+	"""	
 	var i=0	
 	if len(score_array)>1:	
 		while score_array[i]!=score_array[i+1] or i<=nth_score-2:
@@ -611,9 +622,8 @@ func count_streak(nth_score:int):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var max_collision_per_turn=0
-	var i=0
-	check_score()
 	
+	check_score()
 	
 	if GlobalVars.is_set_taken:
 		clean_after_set_taken()
@@ -877,7 +887,8 @@ func _on_scored_in_classic(to_player:int):
 		
 				
 		ball.position=initial_pos_ball
-
+	effect_three_row()
+	
 func _on_scored_in_set(to_player:int):
 	print("on_scored_set çalışıyor")
 	
@@ -962,8 +973,10 @@ func _on_scored_in_set(to_player:int):
 				audio_play()
 				
 		ball.position=initial_pos_ball
-
+	effect_three_row()
+	
 func _on_scored_in_time(to_player:int):
+	
 	print("add point time çağrıldı")
 	time_counter.reset_time()
 	
@@ -999,7 +1012,7 @@ func _on_scored_in_time(to_player:int):
 		reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
 					
 	ball.position=initial_pos_ball
-			
+	effect_three_row()		
 func two_x_score_text(pos:Vector2):
 	print("two x label fonk çalıştı----------------")
 	var l=Label.new()
