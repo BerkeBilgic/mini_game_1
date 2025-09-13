@@ -3,11 +3,20 @@ extends CharacterBody2D
 #@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
 @onready var tile_map: TileMapLayer = $"../TileMapLayer"
+@onready var sprite_2d: Sprite2D = $ball2
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var ball: CharacterBody2D = $"."
+
+#var Giant_power_up=preload("res://scenes/giant_ball_power_up.tscn").instantiate()
+
 signal collision_happened
 #signal scored(to_player) # to_player=1 ise 1. oyuncu (aşağıdaki)
 
 var SPEED = 500.0
 var previous_speed = SPEED
+var base_radius
+var base_scale
+var is_giant_active=false
 
 func apply_direction_power_up():
 	var random_x_direction=randf_range(-0.8,0.8)
@@ -45,11 +54,16 @@ func ensure_valid_angle():
 		
 
 func _ready() -> void:
+	
+	#add_child(Giant_power_up)
 	add_to_group("Ball")
 	velocity.y=250  
-
-func _physics_process(delta: float) -> void:
+	base_radius=(collision_shape_2d.shape as CircleShape2D).radius
+	base_scale=sprite_2d.scale
 	
+	#Giant_power_up.connect("giant_ball_power_up_collected",Callable(self,"_on_giant_ball_power_up_collected"))
+	
+func _physics_process(delta: float) -> void:
 	
 	if velocity.length() < 20:
 		velocity = velocity.normalized() * 300  # top sıkışınca hız sıfırlanmasın diye
@@ -124,3 +138,44 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.bounce(collision.get_normal())
 		#move_and_slide()
+
+
+func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıksın
+	print("giant_power_up_collected çalıştı------ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ----")
+	var multiplier=1.5
+	is_giant_active=true
+	
+	var new_scale=base_scale*multiplier
+	var new_radius=base_radius*multiplier
+	
+	#ÖNEMLİ
+	var tw=create_tween() # Tween.new()'dan farkı ağaca otomatik eklenir, işi bitince otomatik silinir
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #ease_out hızlı başlar yavaş biter
+	tw.tween_property(ball,"scale",new_scale,0.25)
+	
+	
+	#tw parallel bir önceki tw ile senkronize çalışır
+	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius=r,
+	#base_radius,new_radius,0.25)
+	
+	if not has_node("Giant_ball_timer"):
+		var t=Timer.new()
+		t.name="Giant_ball_timer"
+		t.one_shot=true
+		add_child(t)
+		
+		t.timeout.connect(_on_giant_timer_timeout)
+	
+	$Giant_ball_timer.start(5.0)	
+
+
+
+func _on_giant_timer_timeout():
+	#var current_radius=(collision_shape_2d.shape as CircleShape2D).radius
+	var tw=create_tween()
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(ball,"scale",base_scale,0.25)
+	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
+	#current_radius,base_radius,0.25)
+	tw.finished.connect(func(): is_giant_active=false)
+	

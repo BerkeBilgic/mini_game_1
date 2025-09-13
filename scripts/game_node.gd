@@ -153,9 +153,11 @@ func spawn_power_up():
 		power_up.connect("multiball_power_up_collected",Callable(self,"_on_multiball_power_up_collected"))
 	
 	if power_up.has_signal("two_x_point_collected"):
-		print("sinyal bağlandı-------------------------")
 		power_up.connect("two_x_point_collected",Callable(self,"_on_two_x_point_collected"))
 	
+	if power_up.has_signal("giant_ball_power_up_collected"):
+		power_up.connect("giant_ball_power_up_collected",Callable(ball,"_on_giant_ball_power_up_collected"))
+		
 	power_up.global_position=power_up_pos
 	
 	add_child(power_up)

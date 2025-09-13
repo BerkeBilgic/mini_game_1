@@ -10,9 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://hde60jchv37a" path="res://scenes/control.tscn" id="5_ld4m0"]
 [ext_resource type="PackedScene" uid="uid://jd0j35sg1b3v" path="res://scenes/moving_platform.tscn" id="5_nrtaf"]
 [ext_resource type="PackedScene" uid="uid://1ucglq2jjg8b" path="res://scenes/paddle_2.tscn" id="6_02hjv"]
-[ext_resource type="PackedScene" uid="uid://b2dfpsn6m4anc" path="res://scenes/ball_spawner_power_up.tscn" id="7_3k2ls"]
 [ext_resource type="AudioStream" uid="uid://c40wmxsmtyjho" path="res://assets/624878__sonically_sound__old-video-game-4.wav" id="7_m4c5c"]
 [ext_resource type="AudioStream" uid="uid://d2lun0qyla6sc" path="res://assets/score_sound.mp3" id="8_2rvev"]
+[ext_resource type="PackedScene" uid="uid://b8guv776h5caw" path="res://scenes/giant_ball_power_up.tscn" id="8_kashw"]
 [ext_resource type="PackedScene" uid="uid://beaq0eawpa0nf" path="res://scenes/speed_paddle_power_up.tscn" id="9_hagl0"]
 [ext_resource type="PackedScene" uid="uid://fmihxn6tvwsm" path="res://scenes/2x_point_power_up.tscn" id="10_hagl0"]
 [ext_resource type="Texture2D" uid="uid://caxd1aecjypxj" path="res://assets/hamburger_menu_icon_32x32.png" id="16_nrtaf"]
@@ -138,7 +138,7 @@ _data = {
 [node name="game_node" type="Node2D" groups=["game"]]
 script = ExtResource("1_02mmc")
 obstacle_scenes = Array[PackedScene]([ExtResource("5_nrtaf"), ExtResource("3_0e2kn"), ExtResource("4_3k2ls")])
-power_up_scenes = Array[PackedScene]([ExtResource("7_3k2ls"), ExtResource("9_hagl0"), ExtResource("10_hagl0")])
+power_up_scenes = Array[PackedScene]([ExtResource("9_hagl0"), ExtResource("10_hagl0"), ExtResource("8_kashw")])
 ball_scene = ExtResource("3_ofruh")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
