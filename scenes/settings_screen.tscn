@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=6 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
 [ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
+[ext_resource type="Texture2D" uid="uid://djjhuc0xwdsxc" path="res://assets/direction_power_up.png" id="3_qrqa7"]
+[ext_resource type="Texture2D" uid="uid://uabkod21rvkx" path="res://assets/reverse_dir_power_up.png" id="4_pt01f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
 bg_color = Color(0.593824, 0.718042, 0.780537, 1)
@@ -139,6 +141,7 @@ offset_left = 55.0
 offset_top = 5.0
 offset_right = 95.0
 offset_bottom = 45.0
+icon = ExtResource("3_qrqa7")
 
 [node name="Button3" type="Button" parent="Panel"]
 layout_mode = 0
@@ -146,6 +149,7 @@ offset_left = 105.0
 offset_top = 5.0
 offset_right = 145.0
 offset_bottom = 45.0
+icon = ExtResource("4_pt01f")
 
 [node name="Button4" type="Button" parent="Panel"]
 layout_mode = 0
