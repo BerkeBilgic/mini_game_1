@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=4 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
+[ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
+bg_color = Color(0.593824, 0.718042, 0.780537, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="settings_screen" type="Control" groups=["menu"]]
 layout_mode = 3
@@ -82,7 +90,7 @@ layout_mode = 2
 min_value = 1.0
 value = 1.0
 
-[node name="Label" type="Label" parent="."]
+[node name="sound_label" type="Label" parent="."]
 layout_mode = 2
 offset_left = 182.0
 offset_top = 123.0
@@ -99,6 +107,87 @@ offset_bottom = 144.0
 max_value = 1.0
 step = 0.01
 value = 1.0
+
+[node name="power_up_label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 183.0
+offset_right = 272.0
+offset_bottom = 206.0
+text = "power ups: "
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 180.0
+offset_right = 425.0
+offset_bottom = 330.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_srqes")
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 35.0
+offset_bottom = 35.0
+icon = ExtResource("2_assm4")
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 45.0
+
+[node name="Button3" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 5.0
+offset_right = 145.0
+offset_bottom = 45.0
+
+[node name="Button4" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 55.0
+offset_right = 45.0
+offset_bottom = 95.0
+
+[node name="Button5" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 55.0
+offset_right = 95.0
+offset_bottom = 95.0
+
+[node name="Button6" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 55.0
+offset_right = 145.0
+offset_bottom = 95.0
+
+[node name="Button7" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 105.0
+offset_right = 45.0
+offset_bottom = 145.0
+
+[node name="Button8" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 105.0
+offset_right = 95.0
+offset_bottom = 145.0
+
+[node name="Button9" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 105.0
+offset_right = 145.0
+offset_bottom = 145.0
 
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]

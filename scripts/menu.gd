@@ -1,7 +1,6 @@
 extends CanvasLayer
 
 
-@onready var button_click: AudioStreamPlayer2D = $button_click
 @onready var confirmation_dialog: ConfirmationDialog = $ConfirmationDialog
 
 

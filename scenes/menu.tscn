@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://hey1egle5vvx"]
+[gd_scene load_steps=3 format=3 uid="uid://hey1egle5vvx"]
 
 [ext_resource type="Script" uid="uid://cxcglq47luy7q" path="res://scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="AudioStream" uid="uid://blnbie566f2dp" path="res://assets/pixel-song-21-72627.mp3" id="2_vjb58"]
-[ext_resource type="AudioStream" uid="uid://bqde527qkhgoj" path="res://assets/button-124476.mp3" id="3_con2f"]
 
 [node name="Main_Menu" type="CanvasLayer" groups=["menu"]]
 script = ExtResource("1_yqeox")
@@ -17,9 +16,6 @@ text = "Play Game"
 
 [node name="pixel_song" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_vjb58")
-
-[node name="button_click" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_con2f")
 
 [node name="settings" type="Button" parent="."]
 anchors_preset = 8
