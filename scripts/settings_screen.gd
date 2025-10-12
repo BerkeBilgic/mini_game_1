@@ -1,5 +1,10 @@
 extends Control
 
+
+const COLOR_ACTIVE=Color("#DCDCDC")
+const COLOR_PASSIVE=Color("#293133")
+const STYLEBOX_TYPE="normal"
+
 @onready var score_for_set: SpinBox = $VBoxContainer/HBoxContainer/score_for_set
 @onready var set_score_for_win: SpinBox = $VBoxContainer/HBoxContainer2/set_score_for_win
 @onready var time_setter: SpinBox = $VBoxContainer/HBoxContainer3/time_setter
@@ -12,6 +17,7 @@ extends Control
 @onready var button_5: Button = $Panel/Button5
 @onready var button_6: Button = $Panel/Button6
 
+@onready var panel: Panel = $Panel
 
 
 
@@ -27,11 +33,35 @@ var two_x_power_up_active=false
 var multiball_power_up_active=false
 var big_ball_power_up_active=false
 
-
+#@onready var button_arrays=Array[button,button_2,button_3,button_4,button_5,button_6,button_7,button_8,button_9]
 
 var bus_index=AudioServer.get_bus_index("Master")
 # Called when the node enters the scene tree for the first time.
+
+func update_button_style(target_button:Button, color: Color):
+	if not target_button is Button:
+		print("UPDATE BUTTON FONKSİYONUNA BUTON OLMAYAN INPUT GİRİLDİ")
+		return
+		
+	var style_box=StyleBoxFlat
+	var current_style = target_button.get_theme_stylebox(STYLEBOX_TYPE)
+	if get_theme_stylebox(STYLEBOX_TYPE) is StyleBoxFlat:
+		style_box = target_button.get_theme_stylebox(STYLEBOX_TYPE).duplicate() as StyleBoxFlat
+		
+	else:
+		style_box=StyleBoxFlat.new()
+		
+	style_box.bg_color=color
+	target_button.add_theme_stylebox_override(STYLEBOX_TYPE, style_box)
+	
+
+
 func _ready() -> void:
+	var button_arrays:Array[Node]=panel.get_children().filter(func(child): return child is Button)
+	
+	for buton in button_arrays:
+		update_button_style(buton,COLOR_PASSIVE)
+	
 	
 	score_for_set.value=GameConfig.score_for_set
 	set_score_for_win.value=GameConfig.sets_to_win
@@ -41,6 +71,9 @@ func _ready() -> void:
 	h_slider_for_sound.value=db_to_linear(current_db)
 	h_slider_for_sound.connect("value_changed",Callable(self,"_on_slider_changed"))
 	MusicManager.scene_changed(self)
+
+
+
 
 func _apply_changes():
 	GameConfig.score_for_set=int(score_for_set.value)
@@ -88,15 +121,17 @@ func _on_slider_changed(value):
 
 func _on_button_pressed() -> void:
  	# speed power up
-	speed_paddle_power_up_active=!speed_paddle_power_up_active #true ise false, false ise true
+	speed_power_up_active=!speed_power_up_active #true ise false, false ise true
 	
-	if speed_paddle_power_up_active:
+	if speed_power_up_active:
+		update_button_style(button,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_power_up.tscn")
 		var tik_gorseli: TextureRect = get_node("Panel/Button/TextureRect")
 		tik_gorseli.visible=true
 		await get_tree().create_timer(1.5).timeout
 		tik_gorseli.visible=false
 	else:
+		update_button_style(button,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/speed_power_up.tscn")
 		GlobalVars.power_up_scenes.remove_at(idx_num)	
 
@@ -106,6 +141,7 @@ func _on_button_2_pressed() -> void:
 	
 	direction_power_up_active=!direction_power_up_active
 	if direction_power_up_active:
+		update_button_style(button_2,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/direction_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button2/TextureRect")
 		tick_img.visible=true
@@ -114,6 +150,7 @@ func _on_button_2_pressed() -> void:
 		print(GlobalVars.power_up_scenes)
 		
 	else:
+		update_button_style(button_2,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/direction_power_up.tscn")	
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
@@ -122,6 +159,7 @@ func _on_button_3_pressed() -> void:
 	#reverse dir
 	reverse_dir_power_up_active=!reverse_dir_power_up_active
 	if reverse_dir_power_up_active:
+		update_button_style(button_3,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/reverse_dir_for_paddle.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button3/TextureRect")
 		tick_img.visible=true
@@ -131,6 +169,7 @@ func _on_button_3_pressed() -> void:
 		
 		
 	else:
+		update_button_style(button_3,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/reverse_dir_for_paddle.tscn")	
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
@@ -140,6 +179,7 @@ func _on_button_4_pressed() -> void:
 	slow_power_up_active=!slow_power_up_active
 	
 	if slow_power_up_active:
+		update_button_style(button_4,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/slow_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button4/TextureRect")
 		tick_img.visible=true
@@ -148,6 +188,7 @@ func _on_button_4_pressed() -> void:
 		print(GlobalVars.power_up_scenes)
 		
 	else:		
+		update_button_style(button_4,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/slow_power_up.tscn")	
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
@@ -157,7 +198,7 @@ func _on_button_5_pressed() -> void:
 	speed_paddle_power_up_active=!speed_paddle_power_up_active
 	
 	if speed_paddle_power_up_active:
-		
+		update_button_style(button_5,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_paddle_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button5/TextureRect")
 		tick_img.visible=true
@@ -166,7 +207,8 @@ func _on_button_5_pressed() -> void:
 		print(GlobalVars.power_up_scenes)
 		
 	else:
-		var idx_num=  GlobalVars.power_up_scenes.find("res://scenes/speed_paddle_power_up.tscn")
+		update_button_style(button_5,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/speed_paddle_power_up.tscn")
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 		
