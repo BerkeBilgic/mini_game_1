@@ -111,7 +111,62 @@ func _on_button_2_pressed() -> void:
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
 		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
 		
 	else:
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/direction_power_up.tscn")	
 		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+
+func _on_button_3_pressed() -> void:
+	#reverse dir
+	reverse_dir_power_up_active=!reverse_dir_power_up_active
+	if reverse_dir_power_up_active:
+		GlobalVars.power_up_scenes.append("res://scenes/reverse_dir_for_paddle.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button3/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+		
+	else:
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/reverse_dir_for_paddle.tscn")	
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+
+func _on_button_4_pressed() -> void:
+	 # slow power up
+	slow_power_up_active=!slow_power_up_active
+	
+	if slow_power_up_active:
+		GlobalVars.power_up_scenes.append("res://scenes/slow_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button4/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:		
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/slow_power_up.tscn")	
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+
+func _on_button_5_pressed() -> void:
+	# speed paddle power up
+	speed_paddle_power_up_active=!speed_paddle_power_up_active
+	
+	if speed_paddle_power_up_active:
+		
+		GlobalVars.power_up_scenes.append("res://scenes/speed_paddle_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button5/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		var idx_num=  GlobalVars.power_up_scenes.find("res://scenes/speed_paddle_power_up.tscn")
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+		
