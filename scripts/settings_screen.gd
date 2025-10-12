@@ -5,8 +5,29 @@ extends Control
 @onready var time_setter: SpinBox = $VBoxContainer/HBoxContainer3/time_setter
 @onready var h_slider_for_sound: HSlider = $HSlider_for_sound
 
+@onready var button: Button = $Panel/Button
+@onready var button_2: Button = $Panel/Button2
+@onready var button_3: Button = $Panel/Button3
+@onready var button_4: Button = $Panel/Button4
+@onready var button_5: Button = $Panel/Button5
+@onready var button_6: Button = $Panel/Button6
+
+
+
+
 
 @onready var saved_label: Label = $saved_label
+
+var speed_power_up_active=false
+var direction_power_up_active=false
+var slow_power_up_active=false
+var reverse_dir_power_up_active=false
+var speed_paddle_power_up_active=false
+var two_x_power_up_active=false
+var multiball_power_up_active=false
+var big_ball_power_up_active=false
+
+
 
 var bus_index=AudioServer.get_bus_index("Master")
 # Called when the node enters the scene tree for the first time.
@@ -63,3 +84,34 @@ func _on_slider_changed(value):
 	#log0 döner ki bu tanımsızdır, bunu önlemek için ekleniyor
 	var db=linear_to_db(linear)
 	AudioServer.set_bus_volume_db(bus_index,db)
+
+
+func _on_button_pressed() -> void:
+ 	# speed power up
+	speed_paddle_power_up_active=!speed_paddle_power_up_active #true ise false, false ise true
+	
+	if speed_paddle_power_up_active:
+		GlobalVars.power_up_scenes.append("res://scenes/speed_power_up.tscn")
+		var tik_gorseli: TextureRect = get_node("Panel/Button/TextureRect")
+		tik_gorseli.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tik_gorseli.visible=false
+	else:
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/speed_power_up.tscn")
+		GlobalVars.power_up_scenes.remove_at(idx_num)	
+
+
+func _on_button_2_pressed() -> void:
+	#direction power up
+	
+	direction_power_up_active=!direction_power_up_active
+	if direction_power_up_active:
+		GlobalVars.power_up_scenes.append("res://scenes/direction_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button2/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		
+	else:
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/direction_power_up.tscn")	
+		GlobalVars.power_up_scenes.remove_at(idx_num)

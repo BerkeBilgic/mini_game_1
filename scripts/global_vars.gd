@@ -22,4 +22,5 @@ var last_scorer
 var max_multiballs=3
 var num_of_ball=1
 
-var obstacle_scenes:Array[PackedScene]
+var obstacle_scenes:Array
+var power_up_scenes:Array
