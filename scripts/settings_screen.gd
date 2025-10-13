@@ -247,3 +247,40 @@ func _on_button_mouse_entered() -> void:
 
 func _on_button_mouse_exited() -> void:
 	describer_panel.visible=false
+
+
+func _on_button_2_mouse_entered() -> void:
+	# direction power up için
+	power_up_describer(button_2,"direction of ball suddenly changes!")
+
+
+func _on_button_2_mouse_exited() -> void:
+	describer_panel.visible=false
+
+
+func _on_button_3_mouse_entered() -> void:
+	 #reverse direction power up için
+	power_up_describer(button_3,"something is wrong, I can feel it!")
+
+
+func _on_button_3_mouse_exited() -> void:
+	describer_panel.visible=false
+
+
+func _on_button_4_mouse_entered() -> void:
+	#slow power up
+	power_up_describer(button_4,"opponent's paddle will be slow down!")
+	
+
+
+func _on_button_4_mouse_exited() -> void:
+	describer_panel.visible=false
+
+
+func _on_button_5_mouse_entered() -> void:
+	 # speed paddle power up
+	power_up_describer(button_5,"your paddle is now way too fast!")
+
+
+func _on_button_5_mouse_exited() -> void:
+	describer_panel.visible=false
