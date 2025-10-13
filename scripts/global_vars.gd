@@ -24,3 +24,13 @@ var num_of_ball=1
 
 var obstacle_scenes:Array
 var power_up_scenes:Array
+
+
+var speed_power_up_active=false
+var direction_power_up_active=false
+var slow_power_up_active=false
+var reverse_dir_power_up_active=false
+var speed_paddle_power_up_active=false
+var two_x_power_up_active=false
+var multiball_power_up_active=false
+var big_ball_power_up_active=false

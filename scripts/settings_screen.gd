@@ -24,14 +24,14 @@ const STYLEBOX_TYPE="normal"
 
 @onready var saved_label: Label = $saved_label
 
-var speed_power_up_active=false
-var direction_power_up_active=false
-var slow_power_up_active=false
-var reverse_dir_power_up_active=false
-var speed_paddle_power_up_active=false
-var two_x_power_up_active=false
-var multiball_power_up_active=false
-var big_ball_power_up_active=false
+#var speed_power_up_active=false
+#var direction_power_up_active=false
+#var slow_power_up_active=false
+#var reverse_dir_power_up_active=false
+#var speed_paddle_power_up_active=false
+#var two_x_power_up_active=false
+#var multiball_power_up_active=false
+#var big_ball_power_up_active=false
 
 #@onready var button_arrays=Array[button,button_2,button_3,button_4,button_5,button_6,button_7,button_8,button_9]
 
@@ -59,8 +59,13 @@ func update_button_style(target_button:Button, color: Color):
 func _ready() -> void:
 	var button_arrays:Array[Node]=panel.get_children().filter(func(child): return child is Button)
 	
-	for buton in button_arrays:
-		update_button_style(buton,COLOR_PASSIVE)
+	var active_arrays:Array[bool]=[GlobalVars.speed_power_up_active,GlobalVars.direction_power_up_active,
+	GlobalVars.reverse_dir_power_up_active,GlobalVars.slow_power_up_active,GlobalVars.speed_paddle_power_up_active,
+	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false] #sondaki false boyut tutsun diye var
+	
+	for i in range(len(button_arrays)):
+		var color=COLOR_ACTIVE if active_arrays[i] else COLOR_PASSIVE
+		update_button_style(button_arrays[i],color)
 	
 	
 	score_for_set.value=GameConfig.score_for_set
@@ -121,9 +126,9 @@ func _on_slider_changed(value):
 
 func _on_button_pressed() -> void:
  	# speed power up
-	speed_power_up_active=!speed_power_up_active #true ise false, false ise true
+	GlobalVars.speed_power_up_active=!GlobalVars.speed_power_up_active #true ise false, false ise true
 	
-	if speed_power_up_active:
+	if GlobalVars.speed_power_up_active:
 		update_button_style(button,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_power_up.tscn")
 		var tik_gorseli: TextureRect = get_node("Panel/Button/TextureRect")
@@ -139,8 +144,8 @@ func _on_button_pressed() -> void:
 func _on_button_2_pressed() -> void:
 	#direction power up
 	
-	direction_power_up_active=!direction_power_up_active
-	if direction_power_up_active:
+	GlobalVars.direction_power_up_active=!GlobalVars.direction_power_up_active
+	if GlobalVars.direction_power_up_active:
 		update_button_style(button_2,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/direction_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button2/TextureRect")
@@ -157,8 +162,8 @@ func _on_button_2_pressed() -> void:
 
 func _on_button_3_pressed() -> void:
 	#reverse dir
-	reverse_dir_power_up_active=!reverse_dir_power_up_active
-	if reverse_dir_power_up_active:
+	GlobalVars.reverse_dir_power_up_active=!GlobalVars.reverse_dir_power_up_active
+	if GlobalVars.reverse_dir_power_up_active:
 		update_button_style(button_3,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/reverse_dir_for_paddle.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button3/TextureRect")
@@ -176,9 +181,9 @@ func _on_button_3_pressed() -> void:
 
 func _on_button_4_pressed() -> void:
 	 # slow power up
-	slow_power_up_active=!slow_power_up_active
+	GlobalVars.slow_power_up_active=!GlobalVars.slow_power_up_active
 	
-	if slow_power_up_active:
+	if GlobalVars.slow_power_up_active:
 		update_button_style(button_4,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/slow_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button4/TextureRect")
@@ -195,9 +200,9 @@ func _on_button_4_pressed() -> void:
 
 func _on_button_5_pressed() -> void:
 	# speed paddle power up
-	speed_paddle_power_up_active=!speed_paddle_power_up_active
+	GlobalVars.speed_paddle_power_up_active=!GlobalVars.speed_paddle_power_up_active
 	
-	if speed_paddle_power_up_active:
+	if GlobalVars.speed_paddle_power_up_active:
 		update_button_style(button_5,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_paddle_power_up.tscn")
 		var tick_img:TextureRect=get_node("Panel/Button5/TextureRect")
