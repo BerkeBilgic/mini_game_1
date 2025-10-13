@@ -34,7 +34,7 @@ const STYLEBOX_TYPE="normal"
 #var big_ball_power_up_active=false
 
 #@onready var button_arrays=Array[button,button_2,button_3,button_4,button_5,button_6,button_7,button_8,button_9]
-
+var describer_panel
 var bus_index=AudioServer.get_bus_index("Master")
 # Called when the node enters the scene tree for the first time.
 
@@ -54,6 +54,27 @@ func update_button_style(target_button:Button, color: Color):
 	style_box.bg_color=color
 	target_button.add_theme_stylebox_override(STYLEBOX_TYPE, style_box)
 	
+
+
+
+func power_up_describer(button_node:Button,description:String):
+	describer_panel=Panel.new()
+	
+	#panel.size=Vector2(50,100)
+	var describer=Label.new()
+	describer.text=description
+	#describer.visible=false #oyuncu mouse'unu getirdiğinde gözükecek
+	
+	describer_panel.add_child(describer)
+	
+	var label_size=describer.get_minimum_size()
+	var padding=Vector2(20,20)
+	describer_panel.size=label_size+padding
+	
+	# aşağıdaki kod ile panel, butonun üstünde olur, panel y'si buton boyu kadar yukarıda
+	describer_panel.global_position = button_node.global_position - Vector2(0, describer_panel.size.y)
+	describer.position=Vector2(10,10)
+	add_child(describer_panel)
 
 
 func _ready() -> void:
@@ -217,3 +238,12 @@ func _on_button_5_pressed() -> void:
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 		
+
+
+func _on_button_mouse_entered() -> void:
+	 # speed power up için
+	power_up_describer(button,"ball gets faster for a short time")
+
+
+func _on_button_mouse_exited() -> void:
+	describer_panel.visible=false
