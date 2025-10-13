@@ -128,40 +128,45 @@ func spawn_power_up():
 	var random_y = rng.randi_range(-160, 160)
 	var power_up_pos=Vector2(random_x,random_y)
 	
-	var index=rng.randi_range(0,power_up_scenes.size()-1)
-	var power_up=power_up_scenes[index].instantiate()
+	var index=rng.randi_range(0,GlobalVars.power_up_scenes.size()-1)
+	#var power_up=power_up_scenes[index].instantiate()
+	var path=GlobalVars.power_up_scenes[index]
+	#var power_up=preload(GlobalVars.power_up_scenes[index]).instantiate()
+	if index!=-1:
+		var power_up_resource:PackedScene=load(path)
+		var power_up=power_up_resource.instantiate()
 	
-	if power_up.has_signal("speed_power_up_collected"):
-		power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
+		if power_up.has_signal("speed_power_up_collected"):
+			power_up.connect("speed_power_up_collected", Callable(self, "_on_speed_power_up_collected"))
 
-	if power_up.has_signal("direction_power_up_collected"):
-		power_up.connect("direction_power_up_collected", Callable(self, "_on_direction_power_up_collected"))
+		if power_up.has_signal("direction_power_up_collected"):
+			power_up.connect("direction_power_up_collected", Callable(self, "_on_direction_power_up_collected"))
 		
-	if power_up.has_signal("shrink_power_up_collected"):
-		power_up.connect("shrink_power_up_collected",Callable(self,"_on_shrink_power_up_collected"))
+		if power_up.has_signal("shrink_power_up_collected"):
+			power_up.connect("shrink_power_up_collected",Callable(self,"_on_shrink_power_up_collected"))
 		
-	if power_up.has_signal("reverse_dir_for_paddle_collected"):
-		power_up.connect("reverse_dir_for_paddle_collected",Callable(self,"_on_reverse_dir_for_paddle_collected"))
+		if power_up.has_signal("reverse_dir_for_paddle_collected"):
+			power_up.connect("reverse_dir_for_paddle_collected",Callable(self,"_on_reverse_dir_for_paddle_collected"))
 
-	if power_up.has_signal("slow_power_up_collected"):
-		power_up.connect("slow_power_up_collected",Callable(self,"_on_slow_power_up_collected"))				
+		if power_up.has_signal("slow_power_up_collected"):
+			power_up.connect("slow_power_up_collected",Callable(self,"_on_slow_power_up_collected"))				
 
-	if power_up.has_signal("speed_paddle_power_up_collected"):
-		power_up.connect("speed_paddle_power_up_collected",Callable(self,"_on_speed_paddle_power_up_collected"))
+		if power_up.has_signal("speed_paddle_power_up_collected"):
+			power_up.connect("speed_paddle_power_up_collected",Callable(self,"_on_speed_paddle_power_up_collected"))
 	
-	if power_up.has_signal("multiball_power_up_collected"):
-		power_up.connect("multiball_power_up_collected",Callable(self,"_on_multiball_power_up_collected"))
+		if power_up.has_signal("multiball_power_up_collected"):
+			power_up.connect("multiball_power_up_collected",Callable(self,"_on_multiball_power_up_collected"))
 	
-	if power_up.has_signal("two_x_point_collected"):
-		power_up.connect("two_x_point_collected",Callable(self,"_on_two_x_point_collected"))
+		if power_up.has_signal("two_x_point_collected"):
+			power_up.connect("two_x_point_collected",Callable(self,"_on_two_x_point_collected"))
 	
-	if power_up.has_signal("giant_ball_power_up_collected"):
-		power_up.connect("giant_ball_power_up_collected",Callable(ball,"_on_giant_ball_power_up_collected"))
+		if power_up.has_signal("giant_ball_power_up_collected"):
+			power_up.connect("giant_ball_power_up_collected",Callable(ball,"_on_giant_ball_power_up_collected"))
 		
-	power_up.global_position=power_up_pos
+		power_up.global_position=power_up_pos
 	
-	add_child(power_up)
-	power_up.add_to_group("power_ups")
+		add_child(power_up)
+		power_up.add_to_group("power_ups")
 
 func clean_after_set_taken(): 
 	
