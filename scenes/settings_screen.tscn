@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=11 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
 [ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://uabkod21rvkx" path="res://assets/reverse_dir_power_up.png" id="4_pt01f"]
 [ext_resource type="Texture2D" uid="uid://h1ipkfdt0iiq" path="res://assets/slow_power_up.png" id="5_n20dh"]
 [ext_resource type="Texture2D" uid="uid://dqpivy33xmwxj" path="res://assets/speed_paddle_power_up.png" id="6_7q1qo"]
+[ext_resource type="Texture2D" uid="uid://cbw182v0mt3nt" path="res://assets/2x_power_up.png" id="8_2k6ht"]
+[ext_resource type="Texture2D" uid="uid://c885ncg7pp5ho" path="res://assets/giant_ball.png" id="8_hbblf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
 bg_color = Color(0.593824, 0.718042, 0.780537, 1)
@@ -223,11 +225,14 @@ offset_left = 5.0
 offset_top = 105.0
 offset_right = 45.0
 offset_bottom = 145.0
+icon = ExtResource("8_2k6ht")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Button7"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("3_t5s44")
 
 [node name="Button8" type="Button" parent="Panel"]
 layout_mode = 0
@@ -235,11 +240,14 @@ offset_left = 55.0
 offset_top = 105.0
 offset_right = 95.0
 offset_bottom = 145.0
+icon = ExtResource("8_hbblf")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Button8"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("3_t5s44")
 
 [node name="Button9" type="Button" parent="Panel"]
 layout_mode = 0
@@ -270,3 +278,9 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="Panel/Button5" to="." method="_on_button_5_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button5" to="." method="_on_button_5_mouse_exited"]
 [connection signal="pressed" from="Panel/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="mouse_entered" from="Panel/Button7" to="." method="_on_button_7_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Button7" to="." method="_on_button_7_mouse_exited"]
+[connection signal="pressed" from="Panel/Button7" to="." method="_on_button_7_pressed"]
+[connection signal="mouse_entered" from="Panel/Button8" to="." method="_on_button_8_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Button8" to="." method="_on_button_8_mouse_exited"]
+[connection signal="pressed" from="Panel/Button8" to="." method="_on_button_8_pressed"]

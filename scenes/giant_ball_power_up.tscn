@@ -10,6 +10,7 @@ size = Vector2(32, 32)
 script = ExtResource("1_yssm2")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(16, -16)
 texture = ExtResource("1_wknbu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

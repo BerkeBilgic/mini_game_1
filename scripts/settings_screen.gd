@@ -5,6 +5,8 @@ const COLOR_ACTIVE=Color("#DCDCDC")
 const COLOR_PASSIVE=Color("#293133")
 const STYLEBOX_TYPE="normal"
 
+
+
 @onready var score_for_set: SpinBox = $VBoxContainer/HBoxContainer/score_for_set
 @onready var set_score_for_win: SpinBox = $VBoxContainer/HBoxContainer2/set_score_for_win
 @onready var time_setter: SpinBox = $VBoxContainer/HBoxContainer3/time_setter
@@ -16,6 +18,8 @@ const STYLEBOX_TYPE="normal"
 @onready var button_4: Button = $Panel/Button4
 @onready var button_5: Button = $Panel/Button5
 @onready var button_6: Button = $Panel/Button6
+@onready var button_7: Button = $Panel/Button7
+@onready var button_8: Button = $Panel/Button8
 
 @onready var panel: Panel = $Panel
 
@@ -24,14 +28,7 @@ const STYLEBOX_TYPE="normal"
 
 @onready var saved_label: Label = $saved_label
 
-#var speed_power_up_active=false
-#var direction_power_up_active=false
-#var slow_power_up_active=false
-#var reverse_dir_power_up_active=false
-#var speed_paddle_power_up_active=false
-#var two_x_power_up_active=false
-#var multiball_power_up_active=false
-#var big_ball_power_up_active=false
+
 
 #@onready var button_arrays=Array[button,button_2,button_3,button_4,button_5,button_6,button_7,button_8,button_9]
 var describer_panel
@@ -240,9 +237,54 @@ func _on_button_5_pressed() -> void:
 		
 
 
+
+func _on_button_7_pressed()->void:
+	#2x puan
+	GlobalVars.two_x_power_up_active=!GlobalVars.two_x_power_up_active
+	
+	if GlobalVars.two_x_power_up_active:
+		update_button_style(button_7,COLOR_ACTIVE)
+		GlobalVars.power_up_scenes.append("res://scenes/2x_point_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button7/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		update_button_style(button_7,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/2x_point_power_up.tscn")
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+
+
+
+
+
+func _on_button_8_pressed() -> void:
+	#big ball power up
+	GlobalVars.big_ball_power_up_active=!GlobalVars.big_ball_power_up_active
+	
+	if GlobalVars.big_ball_power_up_active:
+		update_button_style(button_8,COLOR_ACTIVE)
+		GlobalVars.power_up_scenes.append("res://scenes/giant_ball_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button8/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		update_button_style(button_8,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/giant_ball_power_up.tscn")
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+	
+	
+
 func _on_button_mouse_entered() -> void:
 	 # speed power up için
-	power_up_describer(button,"ball gets faster for a short time")
+	power_up_describer(button,"Ball gets faster for a short time")
 
 
 func _on_button_mouse_exited() -> void:
@@ -251,7 +293,7 @@ func _on_button_mouse_exited() -> void:
 
 func _on_button_2_mouse_entered() -> void:
 	# direction power up için
-	power_up_describer(button_2,"direction of ball suddenly changes!")
+	power_up_describer(button_2,"Direction of ball suddenly changes!")
 
 
 func _on_button_2_mouse_exited() -> void:
@@ -260,7 +302,7 @@ func _on_button_2_mouse_exited() -> void:
 
 func _on_button_3_mouse_entered() -> void:
 	 #reverse direction power up için
-	power_up_describer(button_3,"something is wrong, I can feel it!")
+	power_up_describer(button_3,"Something is wrong, I can feel it!")
 
 
 func _on_button_3_mouse_exited() -> void:
@@ -269,7 +311,7 @@ func _on_button_3_mouse_exited() -> void:
 
 func _on_button_4_mouse_entered() -> void:
 	#slow power up
-	power_up_describer(button_4,"opponent's paddle will be slow down!")
+	power_up_describer(button_4,"Opponent's paddle will be slow down!")
 	
 
 
@@ -279,8 +321,25 @@ func _on_button_4_mouse_exited() -> void:
 
 func _on_button_5_mouse_entered() -> void:
 	 # speed paddle power up
-	power_up_describer(button_5,"your paddle is now way too fast!")
+	power_up_describer(button_5,"Your paddle is now way too fast!")
 
 
 func _on_button_5_mouse_exited() -> void:
+	describer_panel.visible=false
+	
+	
+	
+func _on_button_7_mouse_entered()->void:	
+	power_up_describer(button_7,"Every point you score is now worth two. Make it count!")
+	
+	
+func _on_button_7_mouse_exited()->void:	
+	describer_panel.visible=false
+	
+	
+func _on_button_8_mouse_entered()->void:
+	power_up_describer(button_8,"You can make the ball HUGEE!")	
+	
+
+func _on_button_8_mouse_exited() -> void:
 	describer_panel.visible=false
