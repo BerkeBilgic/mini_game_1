@@ -29,7 +29,6 @@ func _on_set_pressed() -> void:
 	GameConfig.mode=GameConfig.MODE.Set_mode
 	SceneRouter.goto("Game_node")
 	
-	
 
 
 func _on_back_pressed() -> void:

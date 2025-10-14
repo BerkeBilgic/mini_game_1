@@ -176,6 +176,7 @@ func spawn_power_up():
 		
 		if power_up.has_signal("time_increaser_power_up_collected"):
 			power_up.connect("time_increaser_power_up_collected",Callable(self,"_on_time_increaser_power_up_collected"))
+		
 		power_up.global_position=power_up_pos
 	
 		add_child(power_up)
@@ -407,8 +408,10 @@ func effect_three_row():
 	var text=Label.new()
 	
 	if streak>=3 and !GlobalVars.game_over:
-		MusicManager.play_three_in_a_row_sfx()
-	
+		#MusicManager.play_three_in_a_row_sfx()
+		if streak>=5:
+			MusicManager.unstoppable_sfx()
+			
 		text.text=str(streak)+" in a row"	
 		text.add_theme_font_size_override("font_size",40)
 		text.add_theme_color_override("font_color",Color.DARK_RED)
@@ -674,9 +677,12 @@ func _process(delta: float) -> void:
 func _on_powerup_timer_timeout() -> void:
 	if GlobalVars.game_over:
 		pass
-		
-	else:	
-		spawn_power_up()
+			
+	elif GlobalVars.is_power_up_selected:	
+		if GlobalVars.is_only_time_power_up_selected:
+			pass
+		else:	
+			spawn_power_up()
 	
 
 func _on_direction_power_up_collected():
