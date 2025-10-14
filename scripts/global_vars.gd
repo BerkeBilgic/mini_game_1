@@ -34,3 +34,4 @@ var speed_paddle_power_up_active=false
 var two_x_power_up_active=false
 var multiball_power_up_active=false
 var big_ball_power_up_active=false
+var time_increaser_power_up_active=false

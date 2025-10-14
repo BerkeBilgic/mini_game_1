@@ -74,6 +74,8 @@ var score_array:Array[int]=[]
 
 var score_multiplier=1 #2xscore power up'ı alınca 2 olacak
 
+
+
 signal scored_in_classic(to_player:int)
 signal scored_in_set(to_player:int)
 signal scored_in_time(to_player:int)
@@ -163,6 +165,8 @@ func spawn_power_up():
 		if power_up.has_signal("giant_ball_power_up_collected"):
 			power_up.connect("giant_ball_power_up_collected",Callable(ball,"_on_giant_ball_power_up_collected"))
 		
+		if power_up.has_signal("time_increaser_power_up_collected"):
+			power_up.connect("time_increaser_power_up_collected",Callable(self,"_on_time_increaser_power_up_collected"))
 		power_up.global_position=power_up_pos
 	
 		add_child(power_up)
@@ -798,6 +802,10 @@ func _on_two_x_point_collected(ball:CharacterBody2D):
 	score_multiplier=2
 	print("_on_two_x_collected çalıştı-------------------")
 	two_x_score_text(ball.position)
+
+
+func _on_time_increaser_power_up_collected():
+	time_left+=5
 
 func spawn_ball(position:Vector2,direction:Vector2,speed:float,immune_frame=1):
 	var b=ball_scene.instantiate()

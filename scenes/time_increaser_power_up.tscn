@@ -1,7 +1,18 @@
-[gd_scene format=3 uid="uid://b81msruy2ifd2"]
+[gd_scene load_steps=4 format=3 uid="uid://b81msruy2ifd2"]
+
+[ext_resource type="Texture2D" uid="uid://ckug7lcym7o2j" path="res://assets/+5second_power_up.png" id="1_j6k46"]
+[ext_resource type="Script" uid="uid://py22cfknj23n" path="res://scripts/time_increaser_power_up.gd" id="1_sx7fa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sx7fa"]
+radius = 16.0
 
 [node name="time_increaser_power_up" type="Area2D"]
+script = ExtResource("1_sx7fa")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_j6k46")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sx7fa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

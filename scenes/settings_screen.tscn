@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=12 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
 [ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dqpivy33xmwxj" path="res://assets/speed_paddle_power_up.png" id="6_7q1qo"]
 [ext_resource type="Texture2D" uid="uid://cbw182v0mt3nt" path="res://assets/2x_power_up.png" id="8_2k6ht"]
 [ext_resource type="Texture2D" uid="uid://c885ncg7pp5ho" path="res://assets/giant_ball.png" id="8_hbblf"]
+[ext_resource type="Texture2D" uid="uid://ckug7lcym7o2j" path="res://assets/+5second_power_up.png" id="10_huheb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
 bg_color = Color(0.593824, 0.718042, 0.780537, 1)
@@ -255,11 +256,14 @@ offset_left = 105.0
 offset_top = 105.0
 offset_right = 145.0
 offset_bottom = 145.0
+icon = ExtResource("10_huheb")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Button9"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("3_t5s44")
 
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]
@@ -284,3 +288,6 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="Panel/Button8" to="." method="_on_button_8_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button8" to="." method="_on_button_8_mouse_exited"]
 [connection signal="pressed" from="Panel/Button8" to="." method="_on_button_8_pressed"]
+[connection signal="mouse_entered" from="Panel/Button9" to="." method="_on_button_9_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Button9" to="." method="_on_button_9_mouse_exited"]
+[connection signal="pressed" from="Panel/Button9" to="." method="_on_button_9_pressed"]

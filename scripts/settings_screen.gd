@@ -20,6 +20,7 @@ const STYLEBOX_TYPE="normal"
 @onready var button_6: Button = $Panel/Button6
 @onready var button_7: Button = $Panel/Button7
 @onready var button_8: Button = $Panel/Button8
+@onready var button_9: Button = $Panel/Button9
 
 @onready var panel: Panel = $Panel
 
@@ -280,7 +281,26 @@ func _on_button_8_pressed() -> void:
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 	
+
+
+func _on_button_9_pressed() -> void:
+	#time increaser için
+	GlobalVars.time_increaser_power_up_active=!GlobalVars.time_increaser_power_up_active
 	
+	if GlobalVars.time_increaser_power_up_active:
+		update_button_style(button_9,COLOR_ACTIVE)
+		GlobalVars.power_up_scenes.append("res://scenes/time_increaser_power_up.tscn")
+		var tick_img:TextureRect=get_node("Panel/Button9/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		update_button_style(button_9,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/time_increaser_power_up.tscn")
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)	
 
 func _on_button_mouse_entered() -> void:
 	 # speed power up için
@@ -342,4 +362,12 @@ func _on_button_8_mouse_entered()->void:
 	
 
 func _on_button_8_mouse_exited() -> void:
+	describer_panel.visible=false
+
+
+func _on_button_9_mouse_entered() -> void:
+	power_up_describer(button_9,"It gives you 5 more seconds to beat your opponent\nOnly usable in time mode")
+
+
+func _on_button_9_mouse_exited() -> void:
 	describer_panel.visible=false
