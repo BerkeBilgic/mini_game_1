@@ -130,10 +130,19 @@ func spawn_power_up():
 	var random_y = rng.randi_range(-160, 160)
 	var power_up_pos=Vector2(random_x,random_y)
 	
-	var index=rng.randi_range(0,GlobalVars.power_up_scenes.size()-1)
-	#var power_up=power_up_scenes[index].instantiate()
-	var path=GlobalVars.power_up_scenes[index]
-	#var power_up=preload(GlobalVars.power_up_scenes[index]).instantiate()
+	var index
+	var path
+	
+	#time increaser için kontrol
+	while true:
+		index=rng.randi_range(0,GlobalVars.power_up_scenes.size()-1)
+		path=GlobalVars.power_up_scenes[index]
+		
+		#eğer power up time increaser değilse veya mod time ise herhangi bir engel yok
+		if path != "res://scenes/time_increaser_power_up.tscn" or GameConfig.mode == GameConfig.MODE.Time_mode:
+			break
+
+	
 	if index!=-1:
 		var power_up_resource:PackedScene=load(path)
 		var power_up=power_up_resource.instantiate()
