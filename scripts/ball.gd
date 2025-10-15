@@ -17,7 +17,12 @@ var previous_speed = SPEED
 var base_radius
 var base_scale
 var is_giant_active=false
-
+var is_small_active=false
+var multiplier
+var new_scale
+var new_radius
+var giant_ball_num=0 #eğer birden çok alındıysa giant_ball_num sayısı kadar büyütülecek
+var last_score_local
 func apply_direction_power_up():
 	var random_x_direction=randf_range(-0.8,0.8)
 	var random_y_direction=randf_range(-0.8,0.8)
@@ -64,7 +69,7 @@ func _ready() -> void:
 	#Giant_power_up.connect("giant_ball_power_up_collected",Callable(self,"_on_giant_ball_power_up_collected"))
 	
 func _physics_process(delta: float) -> void:
-	
+	GlobalVars.last_scorer=last_score_local
 	if velocity.length() < 20:
 		velocity = velocity.normalized() * 300  # top sıkışınca hız sıfırlanmasın diye
 		position += Vector2(randf_range(-2, 2), randf_range(-2, 2)) # hafif oynat
@@ -141,41 +146,64 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıksın
+	
+	if giant_ball_num<5:
+		giant_ball_num+=1
+		
 	print("giant_power_up_collected çalıştı------ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ----")
-	var multiplier=1.5
+	multiplier=1.5
 	is_giant_active=true
 	
-	var new_scale=base_scale*multiplier
-	var new_radius=base_radius*multiplier
+	new_scale=base_scale
+	new_radius=base_radius
 	
-	#ÖNEMLİ
-	var tw=create_tween() # Tween.new()'dan farkı ağaca otomatik eklenir, işi bitince otomatik silinir
-	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #ease_out hızlı başlar yavaş biter
-	tw.tween_property(ball,"scale",new_scale,0.25)
-	
+	for i in range(giant_ball_num):
+		
+		new_radius*=multiplier
+		new_scale*=multiplier
+		#ÖNEMLİ
+		var tw=create_tween() # Tween.new()'dan farkı ağaca otomatik eklenir, işi bitince otomatik silinir
+		tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #ease_out hızlı başlar yavaş biter
+		tw.tween_property(ball,"scale",new_scale,0.25)
 	
 	#tw parallel bir önceki tw ile senkronize çalışır
 	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius=r,
 	#base_radius,new_radius,0.25)
 	
-	if not has_node("Giant_ball_timer"):
-		var t=Timer.new()
-		t.name="Giant_ball_timer"
-		t.one_shot=true
-		add_child(t)
+		if not has_node("Giant_ball_timer"):
+			var t=Timer.new()
+			t.name="Giant_ball_timer"
+			t.one_shot=true
+			add_child(t)
 		
-		t.timeout.connect(_on_giant_timer_timeout)
+			t.timeout.connect(_on_giant_timer_timeout)
 	
-	$Giant_ball_timer.start(5.0)	
-
+		$Giant_ball_timer.start(5.0)	
 
 
 func _on_giant_timer_timeout():
 	#var current_radius=(collision_shape_2d.shape as CircleShape2D).radius
+	var previous_scale=new_scale/multiplier
+	var tw=create_tween()
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(ball,"scale",previous_scale,0.25)
+	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
+	#current_radius,base_radius,0.25)
+	giant_ball_num-=1
+	tw.finished.connect(func(): is_giant_active=false)
+	
+
+func _on_small_ball_power_up_collected(): #5 saniye sürsün yarılansın
+	print("small power up çalışıyor -----------WWWWWWWWW")
+	var multiplier=0.5
+	is_small_active=true
+	var new_scale=base_scale*multiplier
+	var new_radius=base_radius*multiplier
+
+
+func _on_scored_in_classic(last_score_local):
+	giant_ball_num=0
 	var tw=create_tween()
 	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tw.tween_property(ball,"scale",base_scale,0.25)
-	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
-	#current_radius,base_radius,0.25)
-	tw.finished.connect(func(): is_giant_active=false)
 	

@@ -319,8 +319,15 @@ func countdown_for_next_set():
 		await get_tree().create_timer(1.0).timeout	
 		time_left-=1
 		
-	countdown_label.visible=false		
-
+	countdown_label.visible=false	
+	
+		
+func reset_label():
+	player_1_score.text="player1: "+str(0)
+	player_2_score.text="player2: "+str(0)
+	
+	
+	
 func game_over_func(winner_text:String):
 
 	effect_flawless_win()	
@@ -332,10 +339,13 @@ func game_over_func(winner_text:String):
 	paddle.set_physics_process(false)
 	paddle_2.set_physics_process(false)
 	game_over_ui.show_ui(winner_text) 
+	#reset_label()
 	player1_score=0
 	player2_score=0
 	GlobalVars.prev_score=null
 	GlobalVars.streak=0
+	GlobalVars.score=Vector2.ZERO
+	
 	score_array=[]
 	is_flawless=false
 	score_multiplier=1
@@ -436,6 +446,10 @@ func _ready() -> void:
 	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
+	
+	connect("scored_in_classic",Callable(ball,"_on_scored_in_classic"))
+	connect("scored_in_set",Callable(ball,"_on_scored_in_set"))
+	connect("scored_in_time",Callable(ball,"_on_scored_in_time"))
 	
 	add_to_group("game_node")
 	GlobalVars.streak=0
@@ -623,7 +637,7 @@ func count_streak():
 		return 0
 		
 	var last_score=score_array.back()
-	
+	GlobalVars.last_scorer=last_score
 	for i in range(score_array.size() - 1, -1, -1):
 		if score_array[i] == last_score:
 			GlobalVars.streak += 1
@@ -851,6 +865,7 @@ func _on_collision_happened():
 
 
 func _on_scored_in_classic(to_player:int):
+	
 	print("add point klasik çağrıldı")
 	time_counter.reset_time()
 	

@@ -80,7 +80,7 @@ func _ready() -> void:
 	
 	var active_arrays:Array[bool]=[GlobalVars.speed_power_up_active,GlobalVars.direction_power_up_active,
 	GlobalVars.reverse_dir_power_up_active,GlobalVars.slow_power_up_active,GlobalVars.speed_paddle_power_up_active,
-	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false] #sondaki false boyut tutsun diye var
+	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false,false] #sondaki false boyut tutsun diye var
 	
 	for i in range(len(button_arrays)):
 		var color=COLOR_ACTIVE if active_arrays[i] else COLOR_PASSIVE
