@@ -36,11 +36,16 @@ var multiball_power_up_active=false
 var big_ball_power_up_active=false
 var time_increaser_power_up_active=false
 
-var is_active_power_up_list=[speed_power_up_active,direction_power_up_active,slow_power_up_active,
-reverse_dir_power_up_active,speed_paddle_power_up_active,two_x_power_up_active,multiball_power_up_active,
+var is_active_power_up_list=[speed_power_up_active,direction_power_up_active,reverse_dir_power_up_active,
+slow_power_up_active,speed_paddle_power_up_active,two_x_power_up_active,multiball_power_up_active,
 big_ball_power_up_active,time_increaser_power_up_active]
 
-var is_power_up_selected= true if is_active_power_up_list.any(func(x):return x) else false
+#var is_power_up_selected= true if is_active_power_up_list.any(func(x):return x) else false
+#var is_power_up_selected = is_active_power_up_list.any(func(x): return x)
+
+func get_is_power_up_selected() -> bool:
+	return is_active_power_up_list.any(func(x): return x)
+
 
 #eğer sadece time_increaser seçiliyse doğru, time increaser seçili değilse ya da birden çok şey seçiliyse yanlış
 #var is_only_time_power_up_selected=true if time_increaser_power_up_active and len(is_active_power_up_list.filter(func(x):return x))==1 else false

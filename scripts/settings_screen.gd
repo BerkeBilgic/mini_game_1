@@ -150,6 +150,7 @@ func _on_button_pressed() -> void:
 	if GlobalVars.speed_power_up_active:
 		update_button_style(button,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_power_up.tscn")
+		GlobalVars.is_active_power_up_list[0]=true
 		var tik_gorseli: TextureRect = get_node("Panel/Button/TextureRect")
 		tik_gorseli.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -157,6 +158,7 @@ func _on_button_pressed() -> void:
 	else:
 		update_button_style(button,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/speed_power_up.tscn")
+		GlobalVars.is_active_power_up_list[0]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)	
 
 
@@ -167,6 +169,7 @@ func _on_button_2_pressed() -> void:
 	if GlobalVars.direction_power_up_active:
 		update_button_style(button_2,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/direction_power_up.tscn")
+		GlobalVars.is_active_power_up_list[1]=true
 		var tick_img:TextureRect=get_node("Panel/Button2/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -176,6 +179,7 @@ func _on_button_2_pressed() -> void:
 	else:
 		update_button_style(button_2,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/direction_power_up.tscn")	
+		GlobalVars.is_active_power_up_list[1]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 
@@ -185,6 +189,7 @@ func _on_button_3_pressed() -> void:
 	if GlobalVars.reverse_dir_power_up_active:
 		update_button_style(button_3,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/reverse_dir_for_paddle.tscn")
+		GlobalVars.is_active_power_up_list[2]=true
 		var tick_img:TextureRect=get_node("Panel/Button3/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -195,6 +200,7 @@ func _on_button_3_pressed() -> void:
 	else:
 		update_button_style(button_3,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/reverse_dir_for_paddle.tscn")	
+		GlobalVars.is_active_power_up_list[2]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 
@@ -205,6 +211,7 @@ func _on_button_4_pressed() -> void:
 	if GlobalVars.slow_power_up_active:
 		update_button_style(button_4,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/slow_power_up.tscn")
+		GlobalVars.is_active_power_up_list[3]=true
 		var tick_img:TextureRect=get_node("Panel/Button4/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -213,7 +220,8 @@ func _on_button_4_pressed() -> void:
 		
 	else:		
 		update_button_style(button_4,COLOR_PASSIVE)
-		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/slow_power_up.tscn")	
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/slow_power_up.tscn")
+		GlobalVars.is_active_power_up_list[3]=false	
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 
@@ -224,6 +232,7 @@ func _on_button_5_pressed() -> void:
 	if GlobalVars.speed_paddle_power_up_active:
 		update_button_style(button_5,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/speed_paddle_power_up.tscn")
+		GlobalVars.is_active_power_up_list[4]=true
 		var tick_img:TextureRect=get_node("Panel/Button5/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -233,6 +242,7 @@ func _on_button_5_pressed() -> void:
 	else:
 		update_button_style(button_5,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/speed_paddle_power_up.tscn")
+		GlobalVars.is_active_power_up_list[4]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)
 		
@@ -246,6 +256,7 @@ func _on_button_7_pressed()->void:
 	if GlobalVars.two_x_power_up_active:
 		update_button_style(button_7,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/2x_point_power_up.tscn")
+		GlobalVars.is_active_power_up_list[6]=true
 		var tick_img:TextureRect=get_node("Panel/Button7/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -256,6 +267,7 @@ func _on_button_7_pressed()->void:
 		update_button_style(button_7,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/2x_point_power_up.tscn")
 		GlobalVars.power_up_scenes.remove_at(idx_num)
+		GlobalVars.is_active_power_up_list[6]=false
 		print(GlobalVars.power_up_scenes)
 
 
@@ -269,6 +281,7 @@ func _on_button_8_pressed() -> void:
 	if GlobalVars.big_ball_power_up_active:
 		update_button_style(button_8,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/giant_ball_power_up.tscn")
+		GlobalVars.is_active_power_up_list[7]=true
 		var tick_img:TextureRect=get_node("Panel/Button8/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -279,6 +292,7 @@ func _on_button_8_pressed() -> void:
 		update_button_style(button_8,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/giant_ball_power_up.tscn")
 		GlobalVars.power_up_scenes.remove_at(idx_num)
+		GlobalVars.is_active_power_up_list[7]=false
 		print(GlobalVars.power_up_scenes)
 	
 
@@ -290,6 +304,7 @@ func _on_button_9_pressed() -> void:
 	if GlobalVars.time_increaser_power_up_active:
 		update_button_style(button_9,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/time_increaser_power_up.tscn")
+		GlobalVars.is_active_power_up_list[8]=true
 		var tick_img:TextureRect=get_node("Panel/Button9/TextureRect")
 		tick_img.visible=true
 		await get_tree().create_timer(1.5).timeout
@@ -299,6 +314,7 @@ func _on_button_9_pressed() -> void:
 	else:
 		update_button_style(button_9,COLOR_PASSIVE)
 		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/time_increaser_power_up.tscn")
+		GlobalVars.is_active_power_up_list[8]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)	
 

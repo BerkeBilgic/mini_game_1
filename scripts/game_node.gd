@@ -659,7 +659,7 @@ func count_streak():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var max_collision_per_turn=0
-	
+	print("power up seçildi mi: ",GlobalVars.get_is_power_up_selected())
 	check_score()
 	
 	if GlobalVars.is_set_taken:
@@ -692,7 +692,7 @@ func _on_powerup_timer_timeout() -> void:
 	if GlobalVars.game_over:
 		pass
 			
-	elif GlobalVars.is_power_up_selected:	
+	elif GlobalVars.get_is_power_up_selected():	
 		if GlobalVars.is_only_time_power_up_selected:
 			pass
 		else:	

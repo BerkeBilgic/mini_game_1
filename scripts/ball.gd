@@ -158,7 +158,6 @@ func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıks�
 	new_radius=base_radius
 	
 	for i in range(giant_ball_num):
-		
 		new_radius*=multiplier
 		new_scale*=multiplier
 		#ÖNEMLİ
@@ -166,19 +165,33 @@ func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıks�
 		tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #ease_out hızlı başlar yavaş biter
 		tw.tween_property(ball,"scale",new_scale,0.25)
 	
-	#tw parallel bir önceki tw ile senkronize çalışır
-	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius=r,
-	#base_radius,new_radius,0.25)
-	
 		if not has_node("Giant_ball_timer"):
 			var t=Timer.new()
 			t.name="Giant_ball_timer"
 			t.one_shot=true
 			add_child(t)
+			t.timeout.connect(Callable(self,"giant_ball_shrinker"))
+			#t.timeout.connect(_on_giant_timer_timeout)
+		$Giant_ball_timer.start(5.0)
 		
-			t.timeout.connect(_on_giant_timer_timeout)
-	
-		$Giant_ball_timer.start(5.0)	
+			
+		#tw parallel bir önceki tw ile senkronize çalışır
+	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius=r,
+	#base_radius,new_radius,0.25)
+
+
+func giant_ball_shrinker():
+	#var current_radius=(collision_shape_2d.shape as CircleShape2D).radius
+	var previous_scale=new_scale/multiplier
+	var tw=create_tween()
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_property(ball,"scale",previous_scale,0.25)
+	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
+	#current_radius,base_radius,0.25)
+	#giant_ball_num-=1
+	tw.finished.connect(func(): is_giant_active=false)
+
+
 
 
 func _on_giant_timer_timeout():
