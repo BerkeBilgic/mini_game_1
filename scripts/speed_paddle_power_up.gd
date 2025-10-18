@@ -9,6 +9,6 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Ball"):
+	if body.name=="Ball":
 		emit_signal("speed_paddle_power_up_collected")
 		queue_free()

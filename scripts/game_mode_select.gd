@@ -2,6 +2,7 @@ extends Control
 @onready var classic_mode: Button = $VBoxContainer/classic
 @onready var time_mode: Button = $VBoxContainer/time
 @onready var set_mode: Button = $VBoxContainer/set
+@onready var mods: Button = $VBoxContainer/mods
 
 
 # Called when the node enters the scene tree for the first time.
@@ -34,3 +35,8 @@ func _on_set_pressed() -> void:
 func _on_back_pressed() -> void:
 	MusicManager.button_click_sound()
 	SceneRouter.goto("1_player_2_player")
+
+
+func _on_mods_pressed() -> void:
+	MusicManager.button_click_sound()
+	SceneRouter.goto("Mods")
