@@ -18,11 +18,15 @@ var base_radius
 var base_scale
 var is_giant_active=false
 var is_small_active=false
-var multiplier
+var multiplier=1.5
 var new_scale
 var new_radius
-var giant_ball_num=0 #eğer birden çok alındıysa giant_ball_num sayısı kadar büyütülecek
+var giant_ball_stack=0 #eğer birden çok alındıysa giant_ball_stack sayısı kadar büyütülecek
 var last_score_local
+
+var active_timers:Array[Timer]=[] #her bir giant ball için ayrı timer depolanacak
+var _scale_tween: Tween
+
 func apply_direction_power_up():
 	var random_x_direction=randf_range(-0.8,0.8)
 	var random_y_direction=randf_range(-0.8,0.8)
@@ -91,8 +95,7 @@ func _physics_process(delta: float) -> void:
 		GlobalVars.global_counter+=1
 		
 		var collider = collision.get_collider()
-		print(collider.name)
-		
+		print(collider.name)	
 		
 		#var relative_x=(position.x-collider.position.x)/(collider.width/2.0)
 		#var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
@@ -147,17 +150,22 @@ func _physics_process(delta: float) -> void:
 
 func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıksın
 	
-	if giant_ball_num<5:
-		giant_ball_num+=1
+	if giant_ball_stack<5:
+		giant_ball_stack+=1
 		
 	print("giant_power_up_collected çalıştı------ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ----")
-	multiplier=1.5
-	is_giant_active=true
 	
-	new_scale=base_scale
-	new_radius=base_radius
 	
-	for i in range(giant_ball_num):
+	var t=Timer.new()
+	t.one_shot=true
+	t.wait_time=5.0
+	add_child(t)
+	active_timers.append(t)
+	t.timeout.connect(_on_stack_expired.bind(t))
+	t.start()
+	apply_scale_for_giant_ball(giant_ball_stack)
+	"""
+	for i in range(giant_ball_stack):
 		new_radius*=multiplier
 		new_scale*=multiplier
 		#ÖNEMLİ
@@ -178,33 +186,29 @@ func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıks�
 		#tw parallel bir önceki tw ile senkronize çalışır
 	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius=r,
 	#base_radius,new_radius,0.25)
+"""
 
 
-func giant_ball_shrinker():
-	#var current_radius=(collision_shape_2d.shape as CircleShape2D).radius
-	var previous_scale=new_scale/multiplier
-	var tw=create_tween()
-	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tw.tween_property(ball,"scale",previous_scale,0.25)
-	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
-	#current_radius,base_radius,0.25)
-	#giant_ball_num-=1
-	tw.finished.connect(func(): is_giant_active=false)
-
-
-
-
-func _on_giant_timer_timeout():
-	#var current_radius=(collision_shape_2d.shape as CircleShape2D).radius
-	var previous_scale=new_scale/multiplier
-	var tw=create_tween()
-	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tw.tween_property(ball,"scale",previous_scale,0.25)
-	#tw.parallel().tween_method(func(r):(collision_shape_2d.shape as CircleShape2D).radius = r,
-	#current_radius,base_radius,0.25)
-	giant_ball_num-=1
-	tw.finished.connect(func(): is_giant_active=false)
+func _on_stack_expired(expired_timer:Timer): #işi biten timerı arrayden çıkarmalıyız
+	if expired_timer in active_timers:
+		active_timers.erase(expired_timer)
+	expired_timer.queue_free()
 	
+	giant_ball_stack-=1
+	apply_scale_for_giant_ball(giant_ball_stack)
+
+
+func apply_scale_for_giant_ball(stack_num:int):
+	var target_scale= base_scale * pow(multiplier,stack_num)
+	
+	if is_instance_valid(_scale_tween):
+		_scale_tween.kill()
+		
+	_scale_tween=create_tween()
+	_scale_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
+	_scale_tween.tween_property(ball,"scale",target_scale,0.25)
+	
+
 
 func _on_small_ball_power_up_collected(): #5 saniye sürsün yarılansın
 	print("small power up çalışıyor -----------WWWWWWWWW")
@@ -214,9 +218,14 @@ func _on_small_ball_power_up_collected(): #5 saniye sürsün yarılansın
 	var new_radius=base_radius*multiplier
 
 
-func _on_scored_in_classic(last_score_local):
-	giant_ball_num=0
-	var tw=create_tween()
-	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tw.tween_property(ball,"scale",base_scale,0.25)
+func _on_scored(last_score_local):
+	giant_ball_stack=0
+	
+	for t in active_timers:
+		if is_instance_valid(t):
+			t.stop()
+			t.queue_free()
+	active_timers.clear()
+	
+	apply_scale_for_giant_ball(giant_ball_stack)
 	

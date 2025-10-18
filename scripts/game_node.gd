@@ -447,9 +447,9 @@ func _ready() -> void:
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
 	
-	connect("scored_in_classic",Callable(ball,"_on_scored_in_classic"))
-	connect("scored_in_set",Callable(ball,"_on_scored_in_set"))
-	connect("scored_in_time",Callable(ball,"_on_scored_in_time"))
+	connect("scored_in_classic",Callable(ball,"_on_scored"))
+	connect("scored_in_set",Callable(ball,"_on_scored"))
+	connect("scored_in_time",Callable(ball,"_on_scored"))
 	
 	add_to_group("game_node")
 	GlobalVars.streak=0
@@ -659,7 +659,6 @@ func count_streak():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var max_collision_per_turn=0
-	print("power up seçildi mi: ",GlobalVars.get_is_power_up_selected())
 	check_score()
 	
 	if GlobalVars.is_set_taken:
