@@ -443,6 +443,7 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_5times(Vector2(360,420))	
 			
 func _ready() -> void:
+	GameModeManager.mode_changed.connect(on_mode_changed)
 	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
@@ -1070,3 +1071,7 @@ func two_x_score_text(pos:Vector2):
 	l.visible=true
 	await get_tree().create_timer(1.0).timeout
 	l.queue_free()
+
+
+func on_mode_changed(mode:GameConfig.MODE):
+	print("güncel oyun mode: ",mode)

@@ -18,16 +18,19 @@ func _process(delta: float) -> void:
 func _on_classic_pressed() -> void:
 	MusicManager.button_click_sound()
 	GameConfig.mode=GameConfig.MODE.Classic_mode
+	GameModeManager.set_mode(GameConfig.MODE.Classic_mode)
 	SceneRouter.goto("Game_node")
 
 func _on_time_pressed() -> void:
 	MusicManager.button_click_sound()
 	GameConfig.mode=GameConfig.MODE.Time_mode
+	GameModeManager.set_mode(GameConfig.MODE.Time_mode)
 	SceneRouter.goto("Game_node")
 
 func _on_set_pressed() -> void:
 	MusicManager.button_click_sound()
 	GameConfig.mode=GameConfig.MODE.Set_mode
+	GameModeManager.set_mode(GameConfig.MODE.Set_mode)
 	SceneRouter.goto("Game_node")
 	
 

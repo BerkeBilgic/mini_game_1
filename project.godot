@@ -21,6 +21,7 @@ GlobalVars="*res://scripts/global_vars.gd"
 MusicManager="*res://scripts/music_manager.gd"
 GameConfig="*res://scripts/game_config.gd"
 SceneRouter="*res://scripts/scene_router.gd"
+GameModeManager="*res://scripts/game_mode_manager.gd"
 
 [display]
 
