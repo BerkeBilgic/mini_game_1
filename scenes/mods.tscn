@@ -29,12 +29,12 @@ text = "Choose a game mode"
 custom_minimum_size = Vector2(0, 500)
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="sudden_death" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "Sudden Death"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
+[node name="speed_mode" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "Speed Mode"
@@ -54,4 +54,5 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "back"
 
+[connection signal="pressed" from="VBoxContainer/sudden_death" to="." method="_on_sudden_death_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_button_pressed"]

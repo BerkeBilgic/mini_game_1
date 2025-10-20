@@ -11,3 +11,10 @@ func _ready() -> void:
 func _on_back_button_pressed() -> void:
 	MusicManager.button_click_sound()
 	SceneRouter.goto("Mode_select")
+
+
+func _on_sudden_death_pressed() -> void:
+	print("on_sudden_death_pressed çalıştı")
+	GameModeManager.set_mode(GameConfig.MODE.Sudden_death_mode)
+	SceneRouter.goto("Game_node")
+	

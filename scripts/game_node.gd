@@ -11,6 +11,7 @@ extends Node2D
 
 @onready var win_sound: AudioStreamPlayer2D = $win_sound
 @onready var score_sound: AudioStreamPlayer2D = $score_sound
+@onready var mode_controller: Node = $mode_controller
 
 
 @onready var timer: Timer = $Timer
@@ -74,7 +75,7 @@ var score_array:Array[int]=[]
 
 var score_multiplier=1 #2xscore power up'ı alınca 2 olacak
 
-
+var active_mode:BaseMode
 
 signal scored_in_classic(to_player:int)
 signal scored_in_set(to_player:int)
@@ -443,7 +444,17 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_5times(Vector2(360,420))	
 			
 func _ready() -> void:
-	GameModeManager.mode_changed.connect(on_mode_changed)
+	set_score_1.visible=false
+	set_score_2.visible=false
+	timer_for_time_mode.visible=false
+	
+	if GameModeManager.mode_changed.is_connected(Callable(self, "_on_mode_changed")):
+		GameModeManager.mode_changed.disconnect(Callable(self, "_on_mode_changed"))
+	
+	GameModeManager.mode_changed.connect(_on_mode_changed)
+	#connect("mode_changed",Callable(self,"on_mode_changed"))
+	var ok := GameModeManager.is_connected("mode_changed", Callable(self, "_on_mode_changed"))
+	print("on_mmode_changed bağlandı mı? ",ok)
 	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
@@ -453,12 +464,16 @@ func _ready() -> void:
 	connect("scored_in_time",Callable(ball,"_on_scored"))
 	
 	add_to_group("game_node")
+	
+	_on_mode_changed(GameModeManager.default_mode)
+	
 	GlobalVars.streak=0
 	GlobalVars.prev_score=null
 	GlobalVars.game_over=false
 	player1_score=0
 	player2_score=0
 	
+	"""
 	match GameConfig.mode:
 		GameConfig.MODE.Classic_mode:
 			_init_classic_mode()
@@ -468,7 +483,7 @@ func _ready() -> void:
 		
 		GameConfig.MODE.Time_mode:
 			_init_time_mode()	
-	
+	"""
 	GlobalVars.game_over=false
 	GlobalVars.global_counter=0
 	
@@ -659,6 +674,7 @@ func count_streak():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#print("oyun modu: ",GameModeManager.show_current_mode())
 	var max_collision_per_turn=0
 	check_score()
 	
@@ -1073,5 +1089,26 @@ func two_x_score_text(pos:Vector2):
 	l.queue_free()
 
 
-func on_mode_changed(mode:GameConfig.MODE):
-	print("güncel oyun mode: ",mode)
+func _on_mode_changed(mode:GameConfig.MODE):
+	print("yeni oyun modu: ",mode)
+	if active_mode:
+		active_mode.exit()
+		active_mode.queue_free()
+		active_mode=null
+		
+	match mode:
+		GameConfig.MODE.Sudden_death_mode:
+			active_mode=preload("res://scenes/sudden_death_mode.tscn").instantiate()	
+			
+		GameConfig.MODE.Classic_mode:
+			_init_classic_mode()
+			
+		GameConfig.MODE.Set_mode:	
+			_init_set_mode()
+		
+		GameConfig.MODE.Time_mode:
+			_init_time_mode()	
+	
+	mode_controller.add_child(active_mode)
+	print(">> calling enter()")		
+	active_mode.enter(self)
