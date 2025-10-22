@@ -9,7 +9,7 @@ const flawless_victory=preload("res://assets/create_flawless_vict_small.mp3")
 const three_in_a_row=preload("res://assets/say_3_in_a_row_with_-#3-1757262001993.wav")
 const pop_effect=preload("res://assets/create_mini_pop_soun-1757260319931.wav")
 const unstoppable=preload("res://assets/[Energetic_and_hyped_#2.wav")
-
+const bouncing_sound=preload("res://assets/gameboy-pluck-41265.mp3")
 var sfx_player:AudioStreamPlayer
 
 
@@ -125,3 +125,7 @@ func play_three_in_a_row_sfx():
 	
 func unstoppable_sfx():
 	play_sfx(unstoppable,randf_range(0.98,1.02))
+
+
+func bouncing_sound_thick():
+	play_sfx(bouncing_sound,0.7)

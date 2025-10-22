@@ -89,9 +89,9 @@ func add_confeti(pos:Vector2):
 	
 	
 
-func add_confeti_5times(pos:Vector2):
+func add_confeti_15times(pos:Vector2):
 	var counter=0
-	while counter<5:
+	while counter<15:
 		add_confeti(pos)
 		counter+=1	
 	

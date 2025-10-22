@@ -256,6 +256,9 @@ libraries = {
 
 [node name="mode_controller" type="Node" parent="."]
 
+[node name="Control" type="CanvasLayer" parent="." groups=["ui_root"]]
+metadata/_edit_use_anchors_ = true
+
 [connection signal="retry_pressed" from="GameOver_UI" to="." method="_on_game_over_ui_retry_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

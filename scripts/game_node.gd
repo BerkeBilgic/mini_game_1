@@ -439,7 +439,7 @@ func effect_three_row():
 		text.visible=true
 		text.visibility_layer=100
 		add_child(text)
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1.5+streak/20).timeout
 	text.queue_free()	
 	
 func effect_flawless_win():	

@@ -7,6 +7,5 @@ func _ready() -> void:
 
 func _on_body_entered(body):
 	if body.is_in_group("Ball"):
-		print("body girdi--------------------------")
 		emit_signal("two_x_point_collected",body)
 		queue_free()

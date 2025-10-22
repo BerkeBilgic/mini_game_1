@@ -27,6 +27,8 @@ var last_score_local
 var active_timers:Array[Timer]=[] #her bir giant ball için ayrı timer depolanacak
 var _scale_tween: Tween
 
+var is_currently_giant=false
+
 func apply_direction_power_up():
 	var random_x_direction=randf_range(-0.8,0.8)
 	var random_y_direction=randf_range(-0.8,0.8)
@@ -90,7 +92,12 @@ func _physics_process(delta: float) -> void:
 		emit_signal("collision_happened")
 		
 		velocity = velocity.normalized() * SPEED
-		bouncing_sound.play()
+		
+		if is_currently_giant:
+			MusicManager.bouncing_sound_thick()
+			
+		else:	
+			bouncing_sound.play()
 		
 		GlobalVars.global_counter+=1
 		
@@ -149,7 +156,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıksın
-	
+	is_currently_giant=true
 	if giant_ball_stack<5:
 		giant_ball_stack+=1
 		
@@ -195,6 +202,8 @@ func _on_stack_expired(expired_timer:Timer): #işi biten timerı arrayden çıka
 	expired_timer.queue_free()
 	
 	giant_ball_stack-=1
+	if giant_ball_stack==0:
+		is_currently_giant=false
 	apply_scale_for_giant_ball(giant_ball_stack)
 
 
@@ -220,6 +229,7 @@ func _on_small_ball_power_up_collected(): #5 saniye sürsün yarılansın
 
 func _on_scored(last_score_local):
 	giant_ball_stack=0
+	is_currently_giant=false
 	
 	for t in active_timers:
 		if is_instance_valid(t):
