@@ -373,7 +373,8 @@ func reset_ball(to_player:int):
 			b.queue_free()
 	ball_list.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
 	
-	if GameConfig.MODE.Speed_mode:
+	if GameConfig.mode==GameConfig.MODE.Speed_mode:
+		print("reset ball if girdi(speed mod ayarlarına göre reset)")
 		paddle.speed=720
 		paddle_2.speed=720
 		ball.SPEED=1000
@@ -682,6 +683,7 @@ func count_streak():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	print("oyun modu:::: ",GameConfig.mode)
 	#print("oyun modu: ",GameModeManager.show_current_mode())
 	var max_collision_per_turn=0
 	check_score()
@@ -1114,7 +1116,7 @@ func _on_mode_changed(mode:GameConfig.MODE):
 			
 		GameConfig.MODE.Classic_mode:
 			_init_classic_mode()
-			
+			active_mode=preload("res://scenes/classic_mode.tscn").instantiate()
 		GameConfig.MODE.Set_mode:	
 			_init_set_mode()
 		

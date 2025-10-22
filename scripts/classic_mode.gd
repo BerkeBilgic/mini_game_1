@@ -1,6 +1,12 @@
 extends BaseMode
 
 
+func enter(game:Node2D):
+	super.enter(game)
+	
+func exit():
+	pass	
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
