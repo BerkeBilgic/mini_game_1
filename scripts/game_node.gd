@@ -372,10 +372,18 @@ func reset_ball(to_player:int):
 		if is_instance_valid(b):
 			b.queue_free()
 	ball_list.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
-			
-	paddle.speed=360
-	paddle_2.speed=360
-	ball.SPEED=500
+	
+	if GameConfig.MODE.Speed_mode:
+		paddle.speed=720
+		paddle_2.speed=720
+		ball.SPEED=1000
+		
+	else:			
+		paddle.speed=360
+		paddle_2.speed=360
+		ball.SPEED=500
+		
+		
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
 	score_locked=false
@@ -1097,6 +1105,10 @@ func _on_mode_changed(mode:GameConfig.MODE):
 		active_mode=null
 		
 	match mode:
+		
+		GameConfig.MODE.Speed_mode:
+			active_mode=preload("res://scenes/speed_mode.tscn").instantiate()
+		
 		GameConfig.MODE.Sudden_death_mode:
 			active_mode=preload("res://scenes/sudden_death_mode.tscn").instantiate()	
 			

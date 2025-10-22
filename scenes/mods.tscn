@@ -55,4 +55,5 @@ grow_vertical = 0
 text = "back"
 
 [connection signal="pressed" from="VBoxContainer/sudden_death" to="." method="_on_sudden_death_pressed"]
+[connection signal="pressed" from="VBoxContainer/speed_mode" to="." method="_on_speed_mode_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_button_pressed"]

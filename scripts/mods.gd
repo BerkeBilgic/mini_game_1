@@ -18,3 +18,9 @@ func _on_sudden_death_pressed() -> void:
 	GameModeManager.set_mode(GameConfig.MODE.Sudden_death_mode)
 	SceneRouter.goto("Game_node")
 	
+
+
+func _on_speed_mode_pressed() -> void:
+	print("_on_speed_mode_pressed_çalıştıı")
+	GameModeManager.set_mode(GameConfig.MODE.Speed_mode)
+	SceneRouter.goto("Game_node")
