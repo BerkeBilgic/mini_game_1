@@ -19,6 +19,7 @@ func exit():
 	GameConfig.score_for_set=settings_node.score_for_set.value
 	
 func sudden_death_effect():
+	MusicManager.sudden_death_sfx()
 	print("sudden death efekt çağrıldı")
 	var sudden_death_label=Label.new()
 	var hud = get_tree().get_first_node_in_group("ui_root")

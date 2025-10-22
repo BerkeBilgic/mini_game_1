@@ -10,10 +10,25 @@ const three_in_a_row=preload("res://assets/say_3_in_a_row_with_-#3-1757262001993
 const pop_effect=preload("res://assets/create_mini_pop_soun-1757260319931.wav")
 const unstoppable=preload("res://assets/[Energetic_and_hyped_#2.wav")
 const bouncing_sound=preload("res://assets/gameboy-pluck-41265.mp3")
+const sudden_death_sound=preload("res://assets/Deep,_commanding_mal_#1-1761164123764.wav")
 var sfx_player:AudioStreamPlayer
 
 
 func _ready():
+	var new_bus = "Yeni_Bus"
+	var new_bus_index = AudioServer.get_bus_index(new_bus)
+
+# 2. "SpikerSesi" adında bir bus (kanal) yoksa oluştur
+	if new_bus_index == -1:
+		AudioServer.add_bus()
+	# Yeni eklenen bus her zaman en sondadır, indeksini alalım
+		new_bus_index = AudioServer.get_bus_count() - 1
+		AudioServer.set_bus_name(new_bus_index,new_bus)
+	
+	var eq = AudioEffectEQ6.new()
+	AudioServer.add_bus_effect(new_bus_index, eq, 0)
+	eq.set_band_gain_db(1, 6.0)  # 1. Bant (100 Hz) sesini 6 dB yükselt (Dolgunluk)
+	eq.set_band_gain_db(2, 4.0)  # 2. Bant (320 Hz) sesini 4 dB yükselt (Tokluk/Gövde)
 	
 	var bus_index=AudioServer.get_bus_index("Master")
 	var current_db=AudioServer.get_bus_volume_db(bus_index)
@@ -89,7 +104,7 @@ fade_in:float=0.0,fade_out:float=0.0):
 
 
 #buton tıklaması, uyarı, tekli adım sesi gibi sesler için	
-func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0):
+func play_sfx(stream:AudioStream,pitch:float=1.0,vol_db:float=0.0,bus="Master"):
 	if sfx_player.playing:
 		sfx_one_shot(stream,pitch,vol_db)
 	
@@ -129,3 +144,8 @@ func unstoppable_sfx():
 
 func bouncing_sound_thick():
 	play_sfx(bouncing_sound,0.7)
+	
+	
+func sudden_death_sfx():
+	
+	play_sfx(sudden_death_sound,0.7,0,"Yeni_bus")	
