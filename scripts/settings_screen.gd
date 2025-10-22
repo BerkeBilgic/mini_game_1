@@ -248,6 +248,28 @@ func _on_button_5_pressed() -> void:
 		
 
 
+func _on_button_6_pressed() -> void:
+	# multiball power up
+	GlobalVars.multiball_power_up_active=!GlobalVars.multiball_power_up_active
+	
+	if GlobalVars.multiball_power_up_active:
+		update_button_style(button_6,COLOR_ACTIVE)
+		GlobalVars.power_up_scenes.append("res://scenes/ball_spawner_power_up.tscn")
+		GlobalVars.is_active_power_up_list[5]=true
+		var tick_img:TextureRect=get_node("Panel/Button6/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		update_button_style(button_6,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/ball_spawner_power_up.tscn")
+		GlobalVars.is_active_power_up_list[5]=false
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+
+
 
 func _on_button_7_pressed()->void:
 	#2x puan
@@ -363,7 +385,11 @@ func _on_button_5_mouse_entered() -> void:
 func _on_button_5_mouse_exited() -> void:
 	describer_panel.visible=false
 	
+func _on_button_6_mouse_entered() -> void:
+	power_up_describer(button_6,"Double the chaos, triple the fun\nunleash more balls!")	
 	
+func _on_button_6_mouse_exited() -> void:
+	describer_panel.visible=false	
 	
 func _on_button_7_mouse_entered()->void:	
 	power_up_describer(button_7,"Every point you score is now worth two. Make it count!")
@@ -382,7 +408,7 @@ func _on_button_8_mouse_exited() -> void:
 
 
 func _on_button_9_mouse_entered() -> void:
-	power_up_describer(button_9,"It gives you 5 more seconds to beat your opponent\nOnly usable in time mode")
+	power_up_describer(button_9,"It gives you 5 more seconds to beat\nyour opponent.Only usable in time mode")
 
 
 func _on_button_9_mouse_exited() -> void:

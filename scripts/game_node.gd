@@ -683,8 +683,7 @@ func count_streak():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print("oyun modu:::: ",GameConfig.mode)
-	#print("oyun modu: ",GameModeManager.show_current_mode())
+
 	var max_collision_per_turn=0
 	check_score()
 	

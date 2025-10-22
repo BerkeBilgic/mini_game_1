@@ -3,15 +3,14 @@
 [ext_resource type="Script" uid="uid://c21ob2vr6wr5t" path="res://scripts/ball_spawner_power_up.gd" id="1_6iju8"]
 [ext_resource type="Texture2D" uid="uid://ppgamutphigs" path="res://assets/multi_ball_power_up.png" id="2_qauhq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfb0e"]
-size = Vector2(26, 26)
+[sub_resource type="CircleShape2D" id="CircleShape2D_qauhq"]
+radius = 16.0
 
 [node name="Area2D" type="Area2D"]
 script = ExtResource("1_6iju8")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.04, 0.04)
 texture = ExtResource("2_qauhq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_yfb0e")
+shape = SubResource("CircleShape2D_qauhq")

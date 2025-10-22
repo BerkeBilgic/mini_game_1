@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=13 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
 [ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dqpivy33xmwxj" path="res://assets/speed_paddle_power_up.png" id="6_7q1qo"]
 [ext_resource type="Texture2D" uid="uid://cbw182v0mt3nt" path="res://assets/2x_power_up.png" id="8_2k6ht"]
 [ext_resource type="Texture2D" uid="uid://c885ncg7pp5ho" path="res://assets/giant_ball.png" id="8_hbblf"]
+[ext_resource type="Texture2D" uid="uid://ppgamutphigs" path="res://assets/multi_ball_power_up.png" id="8_netge"]
 [ext_resource type="Texture2D" uid="uid://ckug7lcym7o2j" path="res://assets/+5second_power_up.png" id="10_huheb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
@@ -214,11 +215,14 @@ offset_left = 105.0
 offset_top = 55.0
 offset_right = 145.0
 offset_bottom = 95.0
+icon = ExtResource("8_netge")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Button6"]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("3_t5s44")
 
 [node name="Button7" type="Button" parent="Panel"]
 layout_mode = 0
@@ -295,6 +299,9 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="Panel/Button5" to="." method="_on_button_5_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button5" to="." method="_on_button_5_mouse_exited"]
 [connection signal="pressed" from="Panel/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="mouse_entered" from="Panel/Button6" to="." method="_on_button_6_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Button6" to="." method="_on_button_6_mouse_exited"]
+[connection signal="pressed" from="Panel/Button6" to="." method="_on_button_6_pressed"]
 [connection signal="mouse_entered" from="Panel/Button7" to="." method="_on_button_7_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button7" to="." method="_on_button_7_mouse_exited"]
 [connection signal="pressed" from="Panel/Button7" to="." method="_on_button_7_pressed"]
