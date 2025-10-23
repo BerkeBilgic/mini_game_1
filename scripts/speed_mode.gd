@@ -11,6 +11,7 @@ func _ready() -> void:
 func enter(game:Node2D):
 	_game=game
 	
+	GameModeManager
 	for i in range(len(GlobalVars.is_active_power_up_list)):
 		GlobalVars.is_active_power_up_list[i]=false
 		

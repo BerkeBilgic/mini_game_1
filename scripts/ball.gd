@@ -83,10 +83,7 @@ func _physics_process(delta: float) -> void:
 		
 	ensure_valid_angle()
 		
-		
 	var collision = move_and_collide(velocity * delta)
-	
-	
 	if collision:
 		speed_booster()
 		emit_signal("collision_happened")
@@ -239,3 +236,7 @@ func _on_scored(last_score_local):
 	
 	apply_scale_for_giant_ball(giant_ball_stack)
 	
+
+func _on_scored_in_multiball(last_score_local,scored_ball):
+	#push_error("on scored multiball signal is not built in ball scene GO TO BALL SCENE")
+	pass

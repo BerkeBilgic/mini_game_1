@@ -39,21 +39,21 @@ custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "Speed Mode"
 
+[node name="multiball_mode" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Ball Frenzy"
+
 [node name="back" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -430.0
-offset_right = 50.0
-offset_bottom = -380.0
+layout_mode = 2
+offset_top = 973.0
+offset_right = 720.0
+offset_bottom = 1004.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "back"
 
 [connection signal="pressed" from="VBoxContainer/sudden_death" to="." method="_on_sudden_death_pressed"]
 [connection signal="pressed" from="VBoxContainer/speed_mode" to="." method="_on_speed_mode_pressed"]
+[connection signal="pressed" from="VBoxContainer/multiball_mode" to="." method="_on_multiball_mode_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_button_pressed"]

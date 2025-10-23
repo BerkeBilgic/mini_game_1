@@ -5,6 +5,8 @@ signal mode_changed(mode:GameConfig.MODE)
 
 func set_mode(mode_name:GameConfig.MODE):
 	print("set mode'a girildi")
+	GameConfig.mode=mode_name
+	
 	if default_mode==mode_name:
 		return
 	else:	

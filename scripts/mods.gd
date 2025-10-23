@@ -24,3 +24,9 @@ func _on_speed_mode_pressed() -> void:
 	print("_on_speed_mode_pressed_çalıştıı")
 	GameModeManager.set_mode(GameConfig.MODE.Speed_mode)
 	SceneRouter.goto("Game_node")
+
+
+func _on_multiball_mode_pressed() -> void:
+	print("_on_multiball_pressed çalıştı")
+	GameModeManager.set_mode(GameConfig.MODE.Multi_balls)
+	SceneRouter.goto("Game_node")
