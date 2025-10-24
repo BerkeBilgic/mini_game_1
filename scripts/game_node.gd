@@ -77,7 +77,7 @@ var score_multiplier=1 #2xscore power up'ı alınca 2 olacak
 
 var active_mode:BaseMode
 
-var can_emit
+var can_emit=true
 
 var ball_list_include_all:Array
 
@@ -196,6 +196,11 @@ func clean_after_set_taken():
 	for child in get_tree().get_nodes_in_group("barriers"):
 		child.queue_free()
 		
+
+func clean_power_ups():
+	for child in get_tree().get_nodes_in_group("power_ups"): 
+		child.queue_free()
+	
 		
 func _init_classic_mode() -> void:
 	print("klasik mod çalışıyor")
@@ -343,9 +348,11 @@ func game_over_func(winner_text:String):
 		audio_play()
 		
 	GlobalVars.game_over=true
+	
+	ball.position=initial_pos_ball
 	ball.set_physics_process(false)
-	paddle.set_physics_process(false)
-	paddle_2.set_physics_process(false)
+	#paddle.set_physics_process(false)
+	#paddle_2.set_physics_process(false)
 	game_over_ui.show_ui(winner_text) 
 
 	player1_score=0
@@ -531,6 +538,25 @@ func _ready() -> void:
 	
 
 
+func check_score_sudden_death():
+	if score_locked:
+		return
+	
+	if ball.position.y>400:
+		score_array.append(2)
+		emit_signal("scored_in_sudden_death_mode",2) # on_scored_in_sudden_deathte game over func olmalı
+		GlobalVars.prev_score=2
+		score_locked=true
+		return
+			
+	elif ball.position.y<-830:
+		score_array.append(1)		
+		emit_signal("scored_in_sudden_death_mode",1)	
+		GlobalVars.prev_score=1
+		score_locked=true
+		return
+			
+		
 func check_score():
 	
 	if GameConfig.mode==GameConfig.MODE.Classic_mode:
@@ -728,7 +754,6 @@ func check_score():
 		
 									
 	elif GameConfig.mode==GameConfig.MODE.Multi_balls:
-		can_emit=true
 		# bu modda sayı olunca halen top varsa oyun devam edecek, sıfırlanmayacak
 		if score_locked:
 			return
@@ -743,7 +768,8 @@ func check_score():
 				GlobalVars.prev_score=2
 				score_array.append(2)
 				#ball_list_include_all.erase(b) #iterationın yapıldığı arrayden eleman silme riskli
-				emit_signal("scored_in_multiball",2,b)
+				#emit_signal("scored_in_multiball",2,b)
+				call_deferred("emit_signal", "scored_in_multiball", 2, b)
 				start_emit_cooldown()
 				if score_multiplier==2:
 					score_array.append(2)
@@ -756,7 +782,9 @@ func check_score():
 				GlobalVars.prev_score=1
 				score_array.append(1)
 				#ball_list_include_all.erase(b)
-				emit_signal("scored_in_multiball",1,b)
+				#emit_signal("scored_in_multiball",1,b)
+				call_deferred("emit_signal", "scored_in_multiball", 2, b)
+
 				if score_multiplier==2:
 					score_array.append(1)
 				
@@ -765,50 +793,7 @@ func check_score():
 					return
 				
 	elif GameConfig.mode==GameConfig.MODE.Sudden_death_mode:
-		if score_locked:
-			return
-			
-		if ball.position.y>400:
-			score_array.append(2)
-			if score_multiplier==2:
-				score_array.append(2)
-				
-			emit_signal("scored_in_sudden_death_mode",2)
-			GlobalVars.prev_score=2
-			score_locked=true	
-			return
-			
-		elif ball.position.y<-830:
-			score_array.append(1)
-			if score_multiplier==2:
-				score_array.append(1)
-				
-			emit_signal("scored_in_sudden_death_mode",1)	
-			GlobalVars.prev_score=1
-			score_locked=true
-			return
-			
-		for b in ball_list:
-			if b.position.y>400:
-				score_array.append(2)
-				if score_multiplier==2:
-					score_array.append(2)
-					
-				emit_signal("scored_in_sudden_death_mode",2)
-				GlobalVars.prev_score=2
-				score_locked=true
-				return
-				
-			elif b.position.y<-830:
-				score_array.append(1)
-				
-				if score_multiplier==2:
-					score_array.append(1)
-					
-				emit_signal("scored_in_sudden_death_mode",1)
-				GlobalVars.prev_score=1
-				score_locked=true
-				return		
+		check_score_sudden_death()		
 
 
 func start_emit_cooldown():
@@ -1048,8 +1033,8 @@ func _on_scored_in_classic(to_player:int):
 			b.queue_free()
 	ball_list.clear()
 		
-	for child in get_tree().get_nodes_in_group("power_ups"): 
-		child.queue_free()	 #sayı alındıktan sonra power upları siler
+	clean_power_ups()
+	
 		
 	if to_player==1:
 		player1_score+=1*score_multiplier
@@ -1234,8 +1219,30 @@ func _on_scored_in_time(to_player:int):
 	effect_three_row()	
 	
 
-
-
+func _on_scored_in_sudden_death_mode(to_player:int):
+	print("add point klasik çağrıldı, dikkat burada top silme var")
+	time_counter.reset_time()
+	clean_power_ups()
+	
+	if to_player==1:
+		player1_score+=1
+		GlobalVars.p1_score+=1
+		GlobalVars.score[0]+=1
+		player_1_score.text="player1: "+str(player1_score)
+		game_over_func("Player 1 wins")
+		GlobalVars.winner="Player 1"
+		
+	elif to_player==2:
+		player2_score+=1
+		GlobalVars.p2_score+=1
+		GlobalVars.score[1]+=1
+		player_2_score.text="player2: "+str(player2_score)
+		game_over_func("Player 2 wins")
+		GlobalVars.winner="Player 2"
+		
+	ball.position=initial_pos_ball	
+	
+	
 	
 func _on_scored_in_multiball(to_player:int,scored_ball:CharacterBody2D):
 	
