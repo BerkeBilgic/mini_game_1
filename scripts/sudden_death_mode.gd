@@ -50,12 +50,6 @@ func sudden_death_effect():
 	sudden_death_label.offset_right=0
 	sudden_death_label.offset_top=20
 	
-	"""
-	sudden_death_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	await get_tree().process_frame        # size hesaplansın
-	sudden_death_label.pivot_offset = sudden_death_label.size * 0.5     # gerçek ortadan hizala
-	sudden_death_label.position = Vector2(get_viewport_rect().size.x * 0.5, 24)
-	"""
 	
 	sudden_death_label.modulate.a=0
 	var tw=create_tween()

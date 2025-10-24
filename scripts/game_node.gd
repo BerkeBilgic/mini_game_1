@@ -373,15 +373,10 @@ func audio_play():
 		win_sound.play()
 
 func restart_game():
-	#var current_scene_path = get_tree().current_scene.filename
 	GlobalVars.game_over=false
 	SceneRouter.goto("Game_node")
-	#get_tree().change_scene_to_file("res://scenes/game_node.tscn")
 	
 	
-#func restart_game():
-	#get_tree().call_deferred("reload_current_scene") #deferred ile biraz geciktirerek parantez içi çalışır
-
 
 func reset_ball(to_player:int):
 	for b in ball_list:
@@ -485,8 +480,7 @@ func _ready() -> void:
 		GameModeManager.mode_changed.disconnect(Callable(self, "_on_mode_changed"))
 	
 	GameModeManager.mode_changed.connect(_on_mode_changed)
-	
-	#connect("mode_changed",Callable(self,"on_mode_changed"))
+
 	var ok := GameModeManager.is_connected("mode_changed", Callable(self, "_on_mode_changed"))
 	print("on_mmode_changed bağlandı mı? ",ok)
 	
@@ -498,14 +492,10 @@ func _ready() -> void:
 	connect("scored_in_speed_mode",Callable(self,"_on_scored_in_speed_mode"))
 	
 	
-	#connect("scored_in_sudden_death_mode",Callable(self,"_on_scored_in_sudden_death_mode"))
-	
-	
 	connect("scored_in_classic",Callable(ball,"_on_scored"))
 	connect("scored_in_set",Callable(ball,"_on_scored"))
 	connect("scored_in_time",Callable(ball,"_on_scored"))
 	connect("scored_in_speed_mode",Callable(ball,"_on_scored"))
-	#connect("scored_in_sudden_death_mode",Callable(ball,"_on_scored"))
 	connect("scored_in_multiball",Callable(ball,"_on_scored_in_multiball"))
 	
 	add_to_group("game_node")
@@ -518,17 +508,6 @@ func _ready() -> void:
 	player1_score=0
 	player2_score=0
 	
-	"""
-	match GameConfig.mode:
-		GameConfig.MODE.Classic_mode:
-			_init_classic_mode()
-			
-		GameConfig.MODE.Set_mode:	
-			_init_set_mode()
-		
-		GameConfig.MODE.Time_mode:
-			_init_time_mode()	
-	"""
 	GlobalVars.game_over=false
 	GlobalVars.global_counter=0
 	
@@ -599,25 +578,31 @@ func check_score_classic():
 		return
 			
 	
-"""
-func check_score_sudden_death():
+func check_score_set():
 	if score_locked:
 		return
 	
+	check_score_for_ball_list()
+		
 	if ball.position.y>400:
-		score_array.append(2)
-		emit_signal("scored_in_sudden_death_mode",2) # on_scored_in_sudden_deathte game over func olmalı
+		emit_signal("scored_in_set",2)
 		GlobalVars.prev_score=2
 		score_locked=true
+		score_array.append(2)
+		if score_multiplier==2:
+			score_array.append(2)
 		return
 			
 	elif ball.position.y<-830:
-		score_array.append(1)		
-		emit_signal("scored_in_sudden_death_mode",1)	
+		emit_signal("scored_in_set",1)
 		GlobalVars.prev_score=1
 		score_locked=true
-		return
-"""			
+		score_array.append(1)
+		if score_multiplier==2:
+			score_array.append(1)
+		
+		return	
+				
 		
 func check_score():
 	
@@ -625,50 +610,7 @@ func check_score():
 		check_score_classic()
 				
 	elif GameConfig.mode==GameConfig.MODE.Set_mode:
-		print("check skordaki 2. if'e girildi. ")
-		if score_locked:
-			return
-		
-		if ball.position.y>400:
-			emit_signal("scored_in_set",2)
-			GlobalVars.prev_score=2
-			score_locked=true
-			score_array.append(2)
-			if score_multiplier==2:
-				score_array.append(2)
-			
-			return
-			
-		elif ball.position.y<-830:
-			emit_signal("scored_in_set",1)
-			GlobalVars.prev_score=1
-			score_locked=true
-			score_array.append(1)
-			if score_multiplier==2:
-				score_array.append(1)
-		
-			return	
-				
-		for b in ball_list:
-			if b.position.y>400:
-				emit_signal("scored_in_set",2)
-				GlobalVars.prev_score=2
-				score_locked=true
-				score_array.append(2)
-				if score_multiplier==2:
-					score_array.append(2)
-				
-				return
-				
-			elif b.position.y<-830:
-				emit_signal("scored_in_set",1)
-				GlobalVars.prev_score=1
-				score_locked=true
-				score_array.append(1)
-				if score_multiplier==2:
-					score_array.append(1)
-				
-				return
+		check_score_set()
 	
 	
 	elif GameConfig.mode==GameConfig.MODE.Time_mode:
@@ -717,50 +659,7 @@ func check_score():
 		
 		
 	elif GameConfig.mode==GameConfig.MODE.Speed_mode:
-		if score_locked:
-			return
-				
-		if ball.position.y>400:
-			score_array.append(2)
-			if score_multiplier==2:
-				score_array.append(2)
-				
-			emit_signal("scored_in_speed_mode",2)
-			GlobalVars.prev_score=2
-			score_locked=true		
-			return
-			
-		elif ball.position.y<-830:
-			score_array.append(1)
-			if score_multiplier==2:
-				score_array.append(1)
-				
-			emit_signal("scored_in_speed_mode",1)	
-			GlobalVars.prev_score=1
-			score_locked=true
-			return
-			
-		for b in ball_list:
-			if b.position.y>400:
-				score_array.append(2)
-				if score_multiplier==2:
-					score_array.append(2)
-					
-				emit_signal("scored_in_speed_mode",2)
-				GlobalVars.prev_score=2
-				score_locked=true	
-				return
-				
-			elif b.position.y<-830:
-				score_array.append(1)
-				
-				if score_multiplier==2:
-					score_array.append(1)
-					
-				emit_signal("scored_in_speed_mode",1)
-				GlobalVars.prev_score=1
-				score_locked=true
-				return
+		check_score_classic()
 		
 									
 	elif GameConfig.mode==GameConfig.MODE.Multi_balls:
@@ -826,17 +725,8 @@ func count_streak():
 			break	
 	print(score_array,GlobalVars.streak)		
 	return GlobalVars.streak				
-	"""	
-	var i=0	
-	if len(score_array)>1:	
-		while score_array[i]!=score_array[i+1] or i<=nth_score-2:
-		
-			GlobalVars.streak+=1
-			i+=1
-		"""
-			
 	
-
+			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 
@@ -848,7 +738,8 @@ func _process(delta: float) -> void:
 		
 		
 	if Input.is_action_just_pressed("ui_accept"):
-		spawn_power_up()
+		if GlobalVars.power_up_scenes.size()!=0:
+			spawn_power_up()
 		
 		
 	hit_count.text="ball collides "+str(GlobalVars.global_counter)+" times"
@@ -936,6 +827,10 @@ func _on_reverse_dir_for_paddle_collected():
 		await t.timeout
 		paddle.reverse_controls=false
 
+
+func stop_reverse_effect():
+	paddle.reverse_controls=false
+	paddle_2.reverse_controls=false
 
 func _on_slow_power_up_collected():
 	GlobalVars.power_ups_taken+=1
@@ -1038,6 +933,7 @@ func _on_scored_in_classic(to_player:int):
 	
 	clean_ball_list()	
 	clean_power_ups()
+	stop_reverse_effect()
 	
 	if to_player==1:
 		player1_score+=1*score_multiplier
@@ -1082,25 +978,69 @@ func _on_scored_in_classic(to_player:int):
 	effect_three_row()
 	ball.position=initial_pos_ball
 	
+	
+
+func set_finished(to_player:int):
+	GlobalVars.score[0]=0
+	GlobalVars.score[1]=0
+	GlobalVars.streak=0
+	score_multiplier=1
+	ball.set_physics_process(false)
+	GlobalVars.is_set_taken=true
+	player1_score=0
+	player2_score=0
+	score_array.clear()
+	
+	player_1_score.text="player1: "+str(player1_score)
+	player_2_score.text="player2: "+str(player2_score)
+	
+	
+	if to_player==1:
+		set_taken_by_p1+=1
+		set_score_1.text="Set score:" +str(set_taken_by_p1)
+		if set_taken_by_p1<GameConfig.sets_to_win: #1.oyuncu henüz oyunu kazanmadıysa
+			await countdown_for_next_set()
+			reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
+				
+		elif set_taken_by_p1==GameConfig.sets_to_win: #1.oyuncu oyunu kazandıysa
+			game_over_func("Player 1 wins")
+			GlobalVars.winner="Player 1"
+			audio_play()
+				
+		ball.position=initial_pos_ball
+	
+	elif to_player==2:
+		set_taken_by_p2+=1
+		set_score_2.text="Set score:" +str(set_taken_by_p2)
+		if set_taken_by_p2<GameConfig.sets_to_win: #oyun bitmediyse
+			await countdown_for_next_set()
+			reset_ball(1)
+		
+		elif set_taken_by_p2==GameConfig.sets_to_win: #oyun bittiyse
+			game_over_func("Player 2 wins")
+			GlobalVars.winner="Player 2"
+			audio_play()
+				
+		ball.position=initial_pos_ball
+		
+		
+	
 func _on_scored_in_set(to_player:int):
+	stop_reverse_effect()
+	ball.position=initial_pos_ball
 	print("on_scored_set çalışıyor")
 	
 	time_counter.reset_time()
 	
-	for b in ball_list:
-		if is_instance_valid(b):
-			b.queue_free()
-	ball_list.clear()
-	
-	for child in get_tree().get_nodes_in_group("power_ups"): 
-		child.queue_free()	 #sayı alındıktan sonra power upları siler
+	clean_ball_list()
+	clean_power_ups()
 		
 	if to_player==1:
 		player1_score+=1*score_multiplier
 		GlobalVars.p1_score+=1*score_multiplier
 		GlobalVars.score[0]+=1*score_multiplier
 		
-		if player1_score<GameConfig.score_for_set:#GlobalVars.score_for_set: #set alınmadı
+		if player1_score<GameConfig.score_for_set: #set alınmadı
 			GlobalVars.is_set_taken=false
 			score_sound.play()
 			spawn_random_barrier()
@@ -1109,26 +1049,7 @@ func _on_scored_in_set(to_player:int):
 			
 		
 		elif player1_score==GameConfig.score_for_set:#GlobalVars.score_for_set: #set alındıysa
-			ball.set_physics_process(false)
-			GlobalVars.is_set_taken=true
-			set_taken_by_p1+=1
-			player1_score=0
-			player2_score=0
-			player_1_score.text="player1: "+str(player1_score)
-			player_2_score.text="player2: "+str(player2_score)
-			set_score_1.text="Set score:" +str(set_taken_by_p1)
-			
-			if set_taken_by_p1<GameConfig.sets_to_win: #1.oyuncu henüz oyunu kazanmadıysa
-				
-				await countdown_for_next_set()
-				reset_ball(2) #reset_ball_delay kullanmıyorum çünkü set sonrası zaten 3 saniye bekleme var
-				
-			elif set_taken_by_p1==GameConfig.sets_to_win: #1.oyuncu oyunu kazandıysa
-				game_over_func("Player 1 wins")
-				GlobalVars.winner="Player 1"
-				audio_play()
-				
-		ball.position=initial_pos_ball
+			set_finished(1)
 		
 		
 	elif to_player==2:
@@ -1143,33 +1064,12 @@ func _on_scored_in_set(to_player:int):
 			player_2_score.text="player2: "+str(player2_score)
 			reset_ball_delay(to_player,1)
 			
-			
-		
 		elif player2_score==GameConfig.score_for_set: #set alındıysa
-			ball.set_physics_process(false)
-			GlobalVars.is_set_taken=true
-			set_taken_by_p2+=1	
-			set_score_2.text="Set score:" +str(set_taken_by_p2)
-			player1_score=0
-			player2_score=0
-			player_1_score.text="player1: "+str(player1_score)
-			player_2_score.text="player2: "+str(player2_score)
-		
-			if set_taken_by_p2<GameConfig.sets_to_win: #oyun bitmediyse
-				await countdown_for_next_set()
-				reset_ball(1)
-	
-		
-			elif set_taken_by_p2==GameConfig.sets_to_win: #oyun bittiyse
-				game_over_func("Player 2 wins")
-				GlobalVars.winner="Player 2"
-				audio_play()
-				
-		ball.position=initial_pos_ball
+			set_finished(2)
 	effect_three_row()
 	
 func _on_scored_in_time(to_player:int):
-	
+	stop_reverse_effect()
 	print("add point time çağrıldı")
 	time_counter.reset_time()
 	
@@ -1233,7 +1133,7 @@ func _on_scored_in_sudden_death_mode(to_player:int):
 	
 	
 func _on_scored_in_multiball(to_player:int,scored_ball:CharacterBody2D):
-	
+	stop_reverse_effect()
 	print(" on scored in multiball çağrıldı")
 	
 	ball_list.erase(scored_ball)
@@ -1302,6 +1202,7 @@ func _on_mode_changed(mode:GameConfig.MODE):
 		
 		GameConfig.MODE.Speed_mode:
 			active_mode=preload("res://scenes/speed_mode.tscn").instantiate()
+			
 		
 		GameConfig.MODE.Sudden_death_mode:
 			active_mode=preload("res://scenes/sudden_death_mode.tscn").instantiate()
@@ -1313,6 +1214,7 @@ func _on_mode_changed(mode:GameConfig.MODE):
 			
 		GameConfig.MODE.Set_mode:	
 			_init_set_mode()
+			active_mode=preload("res://scenes/set_mode.tscn").instantiate()
 		
 		GameConfig.MODE.Time_mode:
 			_init_time_mode()	
