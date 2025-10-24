@@ -1,13 +1,14 @@
 extends BaseMode
 
 var settings_node="res://scenes/settings_screen.tscn"
-
+signal scored_in_sudden_death_mode(to_player:int)
 
 func _ready() -> void:
 	print("SuddenDeath _ready")
 	sudden_death_effect()
 
 func enter(game:Node2D):
+	check_score_sudden_death(game,game.ball)
 	print("sudden death enter başı")
 	super.enter(game) #BaseMode'dan miras almak için kullanılır
 	sudden_death_effect()
@@ -67,4 +68,22 @@ func sudden_death_effect():
 	sudden_death_label.queue_free()
 	#sudden_death_label.queue_free()
 	
-		
+func check_score_sudden_death(game_node,ball):
+	if game_node.score_locked:
+		return
+	
+	if ball.position.y>400:
+		print("check score sudden death if else girildi")
+		game_node.score_array.append(2)
+		emit_signal("scored_in_sudden_death_mode",2) # on_scored_in_sudden_deathte game over func olmalı
+		GlobalVars.prev_score=2
+		game_node.score_locked=true
+		return
+			
+	elif ball.position.y<-830:
+		print("check score sudden death if else girildi")
+		game_node.score_array.append(1)		
+		emit_signal("scored_in_sudden_death_mode",1)	
+		GlobalVars.prev_score=1
+		game_node.score_locked=true
+		return		

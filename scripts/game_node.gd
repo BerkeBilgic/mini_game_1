@@ -76,7 +76,6 @@ var score_array:Array[int]=[]
 var score_multiplier=1 #2xscore power up'ı alınca 2 olacak
 
 var active_mode:BaseMode
-
 var can_emit=true
 
 var ball_list_include_all:Array
@@ -86,7 +85,7 @@ signal scored_in_set(to_player:int)
 signal scored_in_time(to_player:int)
 signal scored_in_multiball(to_player:int,scored_ball:CharacterBody2D)
 signal scored_in_speed_mode(to_player:int)
-signal scored_in_sudden_death_mode(to_player:int)
+#signal scored_in_sudden_death_mode(to_player:int)
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
 	
@@ -144,9 +143,7 @@ func spawn_power_up():
 	#time increaser için kontrol
 	while true:
 		index=rng.randi_range(0,GlobalVars.power_up_scenes.size()-1)
-
 		path=GlobalVars.power_up_scenes[index]
-		
 		#eğer power up time increaser değilse veya mod time ise herhangi bir engel yok
 		if path != "res://scenes/time_increaser_power_up.tscn" or GameConfig.mode == GameConfig.MODE.Time_mode:
 			break
@@ -479,6 +476,7 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_15times(Vector2(360,420))	
 			
 func _ready() -> void:
+	
 	set_score_1.visible=false
 	set_score_2.visible=false
 	timer_for_time_mode.visible=false
@@ -487,23 +485,27 @@ func _ready() -> void:
 		GameModeManager.mode_changed.disconnect(Callable(self, "_on_mode_changed"))
 	
 	GameModeManager.mode_changed.connect(_on_mode_changed)
+	
 	#connect("mode_changed",Callable(self,"on_mode_changed"))
 	var ok := GameModeManager.is_connected("mode_changed", Callable(self, "_on_mode_changed"))
 	print("on_mmode_changed bağlandı mı? ",ok)
+	
 	
 	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
 	connect("scored_in_multiball",Callable(self,"_on_scored_in_multiball"))
 	connect("scored_in_speed_mode",Callable(self,"_on_scored_in_speed_mode"))
-	connect("scored_in_sudden_death_mode",Callable(self,"_on_scored_in_sudden_death_mode"))
+	
+	
+	#connect("scored_in_sudden_death_mode",Callable(self,"_on_scored_in_sudden_death_mode"))
 	
 	
 	connect("scored_in_classic",Callable(ball,"_on_scored"))
 	connect("scored_in_set",Callable(ball,"_on_scored"))
 	connect("scored_in_time",Callable(ball,"_on_scored"))
 	connect("scored_in_speed_mode",Callable(ball,"_on_scored"))
-	connect("scored_in_sudden_death_mode",Callable(ball,"_on_scored"))
+	#connect("scored_in_sudden_death_mode",Callable(ball,"_on_scored"))
 	connect("scored_in_multiball",Callable(ball,"_on_scored_in_multiball"))
 	
 	add_to_group("game_node")
@@ -597,7 +599,7 @@ func check_score_classic():
 		return
 			
 	
-
+"""
 func check_score_sudden_death():
 	if score_locked:
 		return
@@ -615,7 +617,7 @@ func check_score_sudden_death():
 		GlobalVars.prev_score=1
 		score_locked=true
 		return
-			
+"""			
 		
 func check_score():
 	
@@ -801,7 +803,7 @@ func check_score():
 					return
 				
 	elif GameConfig.mode==GameConfig.MODE.Sudden_death_mode:
-		check_score_sudden_death()		
+		active_mode.check_score_sudden_death(self,ball)		
 
 
 func start_emit_cooldown():
@@ -1302,7 +1304,8 @@ func _on_mode_changed(mode:GameConfig.MODE):
 			active_mode=preload("res://scenes/speed_mode.tscn").instantiate()
 		
 		GameConfig.MODE.Sudden_death_mode:
-			active_mode=preload("res://scenes/sudden_death_mode.tscn").instantiate()	
+			active_mode=preload("res://scenes/sudden_death_mode.tscn").instantiate()
+			active_mode.connect("scored_in_sudden_death_mode",Callable(self,"_on_scored_in_sudden_death_mode"))	
 			
 		GameConfig.MODE.Classic_mode:
 			_init_classic_mode()
