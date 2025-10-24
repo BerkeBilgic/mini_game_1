@@ -200,7 +200,12 @@ func clean_after_set_taken():
 func clean_power_ups():
 	for child in get_tree().get_nodes_in_group("power_ups"): 
 		child.queue_free()
-	
+
+func clean_ball_list():
+	for b in ball_list:
+		if is_instance_valid(b):
+			b.queue_free()
+	ball_list.clear()	
 		
 func _init_classic_mode() -> void:
 	print("klasik mod çalışıyor")
@@ -538,6 +543,61 @@ func _ready() -> void:
 	
 
 
+func check_score_for_ball_list():
+	
+	if score_locked:
+		return
+	
+	for b in ball_list:
+		if b.position.y>400:
+			score_array.append(2)
+			if score_multiplier==2:
+				score_array.append(2)
+					
+			emit_signal("scored_in_classic",2)
+			GlobalVars.prev_score=2
+			score_locked=true
+			return
+				
+		elif b.position.y<-830:
+			score_array.append(1)
+				
+			if score_multiplier==2:
+				score_array.append(1)
+					
+			emit_signal("scored_in_classic",1)
+			GlobalVars.prev_score=1
+			score_locked=true
+			return
+	
+
+func check_score_classic():
+	check_score_for_ball_list()
+	if score_locked:
+		return
+			
+	if ball.position.y>400:
+		score_array.append(2)
+		if score_multiplier==2:
+			score_array.append(2)	
+			
+		emit_signal("scored_in_classic",2)
+		GlobalVars.prev_score=2
+		score_locked=true		
+		return
+			
+	elif ball.position.y<-830:
+		score_array.append(1)
+		if score_multiplier==2:
+			score_array.append(1)
+				
+		emit_signal("scored_in_classic",1)	
+		GlobalVars.prev_score=1
+		score_locked=true
+		return
+			
+	
+
 func check_score_sudden_death():
 	if score_locked:
 		return
@@ -560,59 +620,7 @@ func check_score_sudden_death():
 func check_score():
 	
 	if GameConfig.mode==GameConfig.MODE.Classic_mode:
-		#print("check skordaki ilk if'e girildi")
-		if score_locked:
-			return
-			
-		if ball.position.y>400:
-			score_array.append(2)
-			if score_multiplier==2:
-				score_array.append(2)
-				
-			emit_signal("scored_in_classic",2)
-			GlobalVars.prev_score=2
-			score_locked=true
-			
-					
-			return
-			
-		elif ball.position.y<-830:
-			score_array.append(1)
-			if score_multiplier==2:
-				score_array.append(1)
-				
-			emit_signal("scored_in_classic",1)	
-			GlobalVars.prev_score=1
-			score_locked=true
-			
-				
-			return
-			
-		for b in ball_list:
-			if b.position.y>400:
-				score_array.append(2)
-				if score_multiplier==2:
-					score_array.append(2)
-					
-				emit_signal("scored_in_classic",2)
-				GlobalVars.prev_score=2
-				score_locked=true
-				
-					
-				return
-				
-			elif b.position.y<-830:
-				score_array.append(1)
-				
-				if score_multiplier==2:
-					score_array.append(1)
-					
-				emit_signal("scored_in_classic",1)
-				GlobalVars.prev_score=1
-				score_locked=true
-				
-				
-				return
+		check_score_classic()
 				
 	elif GameConfig.mode==GameConfig.MODE.Set_mode:
 		print("check skordaki 2. if'e girildi. ")
@@ -1024,31 +1032,22 @@ func _on_collision_happened():
 
 
 func _on_scored_in_classic(to_player:int):
-	
-	print("add point klasik çağrıldı, dikkat burada top silme var")
 	time_counter.reset_time()
 	
-	for b in ball_list:
-		if is_instance_valid(b):
-			b.queue_free()
-	ball_list.clear()
-		
+	clean_ball_list()	
 	clean_power_ups()
 	
-		
 	if to_player==1:
 		player1_score+=1*score_multiplier
 		GlobalVars.p1_score+=1*score_multiplier
 		GlobalVars.score[0]+=1*score_multiplier
 		
 		if player1_score<GameConfig.score_for_set: #oyun bitmedi
-			
 			score_sound.play()
 			spawn_random_barrier()
 			player_1_score.text="player1: "+str(player1_score)
 			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
 			
-		
 		elif player1_score==GameConfig.score_for_set: #oyun bitti
 			
 			player_1_score.text="player1: "+str(player1_score)
@@ -1056,10 +1055,7 @@ func _on_scored_in_classic(to_player:int):
 			
 			game_over_func("Player 1 wins")
 			GlobalVars.winner="Player 1"
-			
-				
-		ball.position=initial_pos_ball
-		
+
 		
 	elif to_player==2:
 		player2_score+=1*score_multiplier
@@ -1067,7 +1063,6 @@ func _on_scored_in_classic(to_player:int):
 		GlobalVars.score[1]+=1*score_multiplier
 		
 		if player2_score<GameConfig.score_for_set: #oyun bitmediyse
-			
 			spawn_random_barrier()
 			score_sound.play()
 			player_2_score.text="player2: "+str(player2_score)
@@ -1076,22 +1071,14 @@ func _on_scored_in_classic(to_player:int):
 		
 		elif player2_score==GameConfig.score_for_set: #oyun bittiyse
 			
-			ball.set_physics_process(false)
-			GlobalVars.game_over=true
-			set_taken_by_p2+=1	
-			
-			player1_score=0
-			player2_score=0
 			player_1_score.text="player1: "+str(player1_score)
 			player_2_score.text="player2: "+str(player2_score)
 			
 			game_over_func("Player 2 wins")
 			GlobalVars.winner="Player 2"
-			audio_play()
-		
-				
-		ball.position=initial_pos_ball
+
 	effect_three_row()
+	ball.position=initial_pos_ball
 	
 func _on_scored_in_set(to_player:int):
 	print("on_scored_set çalışıyor")
@@ -1240,7 +1227,6 @@ func _on_scored_in_sudden_death_mode(to_player:int):
 		game_over_func("Player 2 wins")
 		GlobalVars.winner="Player 2"
 		
-	ball.position=initial_pos_ball	
 	
 	
 	
