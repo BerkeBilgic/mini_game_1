@@ -33,17 +33,17 @@ script = ExtResource("1_srqes")
 [node name="save_button" type="Button" parent="."]
 layout_mode = 0
 offset_left = 292.0
-offset_top = 425.0
+offset_top = 465.0
 offset_right = 335.0
-offset_bottom = 456.0
+offset_bottom = 496.0
 text = "save"
 
 [node name="back_button" type="Button" parent="."]
 layout_mode = 0
 offset_left = 371.0
-offset_top = 426.0
+offset_top = 465.0
 offset_right = 416.0
-offset_bottom = 457.0
+offset_bottom = 496.0
 text = "back"
 
 [node name="saved_label" type="Label" parent="."]
@@ -130,7 +130,7 @@ layout_mode = 0
 offset_left = 275.0
 offset_top = 180.0
 offset_right = 425.0
-offset_bottom = 380.0
+offset_bottom = 440.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srqes")
 
 [node name="Button" type="Button" parent="Panel"]
@@ -282,6 +282,14 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="random_button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 210.0
+offset_right = 110.0
+offset_bottom = 241.0
+text = "random"
+
 [connection signal="pressed" from="save_button" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="back_button" to="." method="_on_back_button_pressed"]
 [connection signal="mouse_entered" from="Panel/Button" to="." method="_on_button_mouse_entered"]
@@ -311,3 +319,4 @@ offset_bottom = 40.0
 [connection signal="mouse_entered" from="Panel/Button9" to="." method="_on_button_9_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button9" to="." method="_on_button_9_mouse_exited"]
 [connection signal="pressed" from="Panel/Button9" to="." method="_on_button_9_pressed"]
+[connection signal="pressed" from="Panel/random_button" to="." method="_on_random_button_pressed"]

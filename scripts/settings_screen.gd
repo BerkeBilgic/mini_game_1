@@ -21,6 +21,9 @@ const STYLEBOX_TYPE="normal"
 @onready var button_7: Button = $Panel/Button7
 @onready var button_8: Button = $Panel/Button8
 @onready var button_9: Button = $Panel/Button9
+@onready var button_10: Button = $Panel/Button10
+@onready var random_button: Button = $Panel/random_button
+
 
 @onready var panel: Panel = $Panel
 
@@ -34,6 +37,7 @@ const STYLEBOX_TYPE="normal"
 #@onready var button_arrays=Array[button,button_2,button_3,button_4,button_5,button_6,button_7,button_8,button_9]
 var describer_panel
 var bus_index=AudioServer.get_bus_index("Master")
+var is_random_pressed=false
 # Called when the node enters the scene tree for the first time.
 
 func update_button_style(target_button:Button, color: Color):
@@ -76,11 +80,14 @@ func power_up_describer(button_node:Button,description:String):
 
 
 func _ready() -> void:
+	random_button.custom_minimum_size=Vector2(30,15)
+	random_button.text="random"
+	
 	var button_arrays:Array[Node]=panel.get_children().filter(func(child): return child is Button)
 	
 	var active_arrays:Array[bool]=[GlobalVars.speed_power_up_active,GlobalVars.direction_power_up_active,
 	GlobalVars.reverse_dir_power_up_active,GlobalVars.slow_power_up_active,GlobalVars.speed_paddle_power_up_active,
-	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false,false] #sondaki false boyut tutsun diye var
+	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false,false,false] #sondaki false boyut tutsun diye var
 	
 	for i in range(len(button_arrays)):
 		var color=COLOR_ACTIVE if active_arrays[i] else COLOR_PASSIVE
@@ -96,7 +103,7 @@ func _ready() -> void:
 	h_slider_for_sound.connect("value_changed",Callable(self,"_on_slider_changed"))
 	MusicManager.scene_changed(self)
 
-
+	
 
 
 func _apply_changes():
@@ -141,6 +148,24 @@ func _on_slider_changed(value):
 	#log0 döner ki bu tanımsızdır, bunu önlemek için ekleniyor
 	var db=linear_to_db(linear)
 	AudioServer.set_bus_volume_db(bus_index,db)
+
+
+
+func _on_random_button_pressed() -> void:
+	
+	var button_array:Array=[button,button_2,button_3,button_4,button_5,
+button_6,button_7,button_8,button_9,button_10]
+	
+	for btn in button_array:
+		if is_random_pressed: #daha önce random seçildiyse ilk hepsini temizle sonra tekrar seç
+			update_button_style(btn,COLOR_PASSIVE)
+			GlobalVars.power_up_scenes.clear()
+			GlobalVars.is_active_power_up_list.fill(false)
+		var random=randi_range(0,1)
+		if random==1:
+			btn.emit_signal("pressed")
+			
+
 
 
 func _on_button_pressed() -> void:
@@ -339,6 +364,8 @@ func _on_button_9_pressed() -> void:
 		GlobalVars.is_active_power_up_list[8]=false
 		GlobalVars.power_up_scenes.remove_at(idx_num)
 		print(GlobalVars.power_up_scenes)	
+
+
 
 func _on_button_mouse_entered() -> void:
 	 # speed power up için
