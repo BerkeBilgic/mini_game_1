@@ -153,6 +153,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıksın
+	GlobalVars.power_ups_taken+=1
 	is_currently_giant=true
 	if giant_ball_stack<5:
 		giant_ball_stack+=1

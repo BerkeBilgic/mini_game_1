@@ -80,6 +80,16 @@ var can_emit=true
 
 var ball_list_include_all:Array
 
+var is_paddle_1_shrinked=false
+var is_paddle_2_shrinked=false
+
+var paddle_1_scale
+var paddle_2_scale
+var p1_tween:Tween
+var p2_tween:Tween
+
+
+
 signal scored_in_classic(to_player:int)
 signal scored_in_set(to_player:int)
 signal scored_in_time(to_player:int)
@@ -471,10 +481,14 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_15times(Vector2(360,420))	
 			
 func _ready() -> void:
-	
+	paddle_1_scale = paddle.scale  # Vector2(x, y)
+	paddle_2_scale=paddle_2.scale	
 	set_score_1.visible=false
 	set_score_2.visible=false
 	timer_for_time_mode.visible=false
+	
+	var p1_tween:Tween
+	var p2_tween:Tween
 	
 	if GameModeManager.mode_changed.is_connected(Callable(self, "_on_mode_changed")):
 		GameModeManager.mode_changed.disconnect(Callable(self, "_on_mode_changed"))
@@ -767,7 +781,7 @@ func _on_direction_power_up_collected():
 	power_up_timer.start()
 	
 func _on_speed_power_up_collected() -> void:
-	
+	GlobalVars.power_ups_taken+=1
 	ball.apply_speed_boost(2.0,1.0)
 	print("speed power up collected! speed: ",ball.SPEED)
 	power_up_timer.start()
@@ -775,41 +789,83 @@ func _on_speed_power_up_collected() -> void:
 
 func _on_shrink_power_up_collected():
 	GlobalVars.power_ups_taken+=1
-	var original_scale = paddle.scale  # Vector2(x, y)
-	var sprite_1=paddle.get_node("paddle_sprite")
-	var sprite_2=paddle_2.get_node("paddle2_sprite")
 	
-	var width_before=sprite_1.texture.get_width()*original_scale.x
-	
+	var multiplier=0.5
+	var tween_duration=0.5
+	var shrink_timer=5.0
+	var target_node: Node2D
+	var target_flag_ref:bool
+	var target_flag_name:String
+	var target_tween: Tween
+	var original_scale:Vector2
+	var target_scale
+	var _scale_tween:Tween
 	
 	if GlobalVars.last_touch==0:
-		paddle_2.scale.x*=0.8
-		
-		var width_after=sprite_1.texture.get_width()*original_scale.x
-		paddle_2.position.x+=(width_before-width_after)/2.0
-		
-		await get_tree().create_timer(3).timeout
-		
-		var width_now=sprite_2.texture.get_width()*paddle_2.scale.x
-		paddle_2.scale.x*=10/8.0
-		
-		var width_after_expand=sprite_2.texture.get_width()*paddle_2.scale.x
-		#paddle_2.scale=original_scale
+		target_node=paddle_2
+		target_flag_ref=is_paddle_2_shrinked
+		target_flag_name="is_paddle_2_shrinked"
+		target_tween=p2_tween
+		original_scale=paddle_2_scale
 		
 	elif GlobalVars.last_touch==1:
-		paddle.scale.x*=0.8
+		target_node=paddle
+		target_flag_ref=is_paddle_1_shrinked
+		target_flag_name="is_paddle_1_shrinked"
+		target_tween=p1_tween
+		original_scale=paddle_1_scale
 		
-		var width_after=sprite_2.texture.get_width()*original_scale.x
-		paddle.position.x+=(width_before-width_after)/2.0
+	if target_flag_ref:
+		#shrink_timer+=5 	
+		return
+	
+	target_scale= original_scale * multiplier	
+	if is_instance_valid(target_tween):
+		target_tween.kill()	
 		
-		await get_tree().create_timer(3).timeout
+	set(target_flag_name,true) #target flag ref=true ile aynı şey farklı bir kullamım olsun diye ekledim
+	
+	var tw=create_tween()
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
+	tw.tween_property(target_node,"scale",target_scale,tween_duration)
+	
+	if target_node==paddle:
+		p1_tween=tw
+	else:
+		p2_tween=tw	
 		
-		var width_now=sprite_2.texture.get_width()*paddle_2.scale.x
-		paddle.scale.x*=10/8.0
+	await get_tree().create_timer(shrink_timer).timeout
+	
+	var tw_back=create_tween()
+	tw_back.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw_back.tween_property(target_node,"scale",original_scale,tween_duration)
+	await tw_back.finished
+	set(target_flag_name,false)		
+	
+	
+	"""
+	elif not is_paddle_1_shrinked:	
+		if GlobalVars.last_touch==1:
+			is_paddle_1_shrinked=true
+			if is_instance_valid(_scale_tween):
+				_scale_tween.kill()
 		
-		var width_after_expand=sprite_2.texture.get_width()*paddle_2.scale.x
-		#paddle_2.scale=original_scale
+			_scale_tween=create_tween()
+			_scale_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
+			_scale_tween.tween_property(paddle,"scale",target_scale,0.5)
+
+			var t=get_tree().create_timer(5.0)
+			await t.timeout
 		
+			_scale_tween.kill()
+		
+			_scale_tween=create_tween()
+			_scale_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
+			_scale_tween.tween_property(paddle,"scale",original_scale,0.5)
+			is_paddle_1_shrinked=false
+			"""
+			
+			
 
 func _on_reverse_dir_for_paddle_collected():
 	GlobalVars.power_ups_taken+=1
@@ -875,6 +931,7 @@ func _on_speed_paddle_power_up_collected():
 
 
 func _on_multiball_power_up_collected(source_ball:CharacterBody2D): 
+	GlobalVars.power_ups_taken+=1
 	print("GameNodeda multiball çalıştı---------------------------------", source_ball)
 	#if GlobalVars.num_of_ball<GlobalVars.max_multiballs:
 	GlobalVars.num_of_ball+=1
@@ -891,7 +948,7 @@ func _on_multiball_power_up_collected(source_ball:CharacterBody2D):
 		
 
 func _on_two_x_point_collected(ball:CharacterBody2D):
-	
+	GlobalVars.power_ups_taken+=1
 	score_multiplier=2
 	print("_on_two_x_collected çalıştı-------------------")
 	two_x_score_text(ball.position)

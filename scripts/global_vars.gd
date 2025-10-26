@@ -60,3 +60,7 @@ func count_active_power_ups(power_ups: Array) -> int:
 #eğer sadece time_increaser seçiliyse doğru, time increaser seçili değilse ya da birden çok şey seçiliyse yanlış
 var active_count = count_active_power_ups(is_active_power_up_list)
 var is_only_time_power_up_selected = time_increaser_power_up_active and active_count == 1
+
+
+func _ready() -> void:
+	power_up_scenes.append("res://scenes/shrink_power_up.tscn")
