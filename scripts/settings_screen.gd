@@ -152,7 +152,7 @@ func _on_slider_changed(value):
 
 
 func _on_random_button_pressed() -> void:
-	
+	var any_activated=false
 	var button_array:Array=[button,button_2,button_3,button_4,button_5,
 button_6,button_7,button_8,button_9,button_10]
 	
@@ -163,10 +163,13 @@ button_6,button_7,button_8,button_9,button_10]
 			GlobalVars.is_active_power_up_list.fill(false)
 		var random=randi_range(0,1)
 		if random==1:
+			any_activated=true
 			btn.emit_signal("pressed")
-			
-
-
+	
+	if not any_activated: #hiçbirinin seçilmediği durum	için bir tane seçelim	
+		var random_idx=randi_range(0,len(button_array)-1)
+		var new_random_selected_btn=button_array[random_idx]
+		new_random_selected_btn.emit_signal("pressed")
 
 func _on_button_pressed() -> void:
  	# speed power up

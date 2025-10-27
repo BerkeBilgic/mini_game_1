@@ -787,6 +787,24 @@ func _on_speed_power_up_collected() -> void:
 	power_up_timer.start()
 
 
+
+
+func squash_effect(target_node:Node2D):
+	print("squash efekt çağrıldı")
+	
+	if target_node.has_meta("squash_tween"):
+		var prev:Tween=target_node.get_meta("squash_tween")
+		if is_instance_valid(prev):
+			prev.kill()
+		
+	var original_scale=target_node.scale
+	var squash_tween=create_tween()
+	squash_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	squash_tween.tween_property(target_node,"scale",Vector2(original_scale.x*1.5,original_scale.y*0.8),0.5)
+	print("ebatlar: ",original_scale.x," ve ",original_scale.y)
+	
+	target_node.set_meta("squash_tween", squash_tween)
+	
 func _on_shrink_power_up_collected():
 	GlobalVars.power_ups_taken+=1
 	
@@ -842,30 +860,13 @@ func _on_shrink_power_up_collected():
 	await tw_back.finished
 	set(target_flag_name,false)		
 	
-	
-	"""
-	elif not is_paddle_1_shrinked:	
-		if GlobalVars.last_touch==1:
-			is_paddle_1_shrinked=true
-			if is_instance_valid(_scale_tween):
-				_scale_tween.kill()
-		
-			_scale_tween=create_tween()
-			_scale_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
-			_scale_tween.tween_property(paddle,"scale",target_scale,0.5)
-
-			var t=get_tree().create_timer(5.0)
-			await t.timeout
-		
-			_scale_tween.kill()
-		
-			_scale_tween=create_tween()
-			_scale_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)	
-			_scale_tween.tween_property(paddle,"scale",original_scale,0.5)
-			is_paddle_1_shrinked=false
-			"""
 			
-			
+func convert_actual_size(target_node:Node2D):
+	var original_scale=paddle_1_scale
+	var tw_back=create_tween()
+	tw_back.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw_back.tween_property(target_node,"scale",original_scale,0.1)
+		
 
 func _on_reverse_dir_for_paddle_collected():
 	GlobalVars.power_ups_taken+=1
@@ -987,7 +988,8 @@ func _on_collision_happened():
 
 func _on_scored_in_classic(to_player:int):
 	time_counter.reset_time()
-	
+	convert_actual_size(paddle)
+	convert_actual_size(paddle_2)
 	clean_ball_list()	
 	clean_power_ups()
 	stop_reverse_effect()
