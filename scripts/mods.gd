@@ -30,3 +30,9 @@ func _on_multiball_mode_pressed() -> void:
 	print("_on_multiball_pressed çalıştı")
 	GameModeManager.set_mode(GameConfig.MODE.Multi_balls)
 	SceneRouter.goto("Game_node")
+
+
+func _on_giant_ball_mode_pressed() -> void:
+	print("giant ball pressed çalıştı")
+	GameModeManager.set_mode(GameConfig.MODE.Giant_ball)
+	SceneRouter.goto("Game_node")

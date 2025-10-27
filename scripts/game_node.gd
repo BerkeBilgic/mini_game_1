@@ -473,6 +473,7 @@ func _ready() -> void:
 	
 	ball.connect("collision_happened", Callable(self, "_on_collision_happened"))
 	pause_menu.visible=false
+	power_up_timer.wait_time=GlobalVars.power_up_spawn_duration
 	power_up_timer.start()
 	#powerup_timer.timeout(connect(signal(spawn_power_up)))
 	
@@ -661,7 +662,9 @@ func check_score():
 				
 	elif GameConfig.mode==GameConfig.MODE.Sudden_death_mode:
 		active_mode.check_score_sudden_death(self,ball)		
-
+	
+	elif GameConfig.mode==GameConfig.MODE.Giant_ball:
+		check_score_classic()
 
 func start_emit_cooldown():
 	var t=get_tree().create_timer(0.2)
@@ -1227,6 +1230,10 @@ func _on_mode_changed(mode:GameConfig.MODE):
 			
 		GameConfig.MODE.Multi_balls:
 			active_mode=preload("res://scenes/multi_ball_mode.tscn").instantiate()	
+	
+		GameConfig.MODE.Giant_ball:
+			active_mode=preload("res://scenes/giant_ball_mode.tscn").instantiate()
+			
 	
 	mode_controller.add_child(active_mode)
 	print(">> calling enter()")		

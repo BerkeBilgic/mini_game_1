@@ -25,6 +25,7 @@ var num_of_ball=1
 var obstacle_scenes:Array
 var power_up_scenes:Array
 
+var power_up_spawn_duration=5.0
 
 var speed_power_up_active=false
 var direction_power_up_active=false
@@ -42,6 +43,8 @@ big_ball_power_up_active,time_increaser_power_up_active]
 
 #var is_power_up_selected= true if is_active_power_up_list.any(func(x):return x) else false
 #var is_power_up_selected = is_active_power_up_list.any(func(x): return x)
+
+var giant_ball_wait_time=5.0
 
 func get_is_power_up_selected() -> bool:
 	return is_active_power_up_list.any(func(x): return x)

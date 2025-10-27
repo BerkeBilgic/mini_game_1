@@ -1,7 +1,7 @@
 extends Node
 
 enum MODE {Classic_mode,Time_mode,Set_mode,Sudden_death_mode,
-Speed_mode,Multi_balls} #set modu sonrasındakiler mod
+Speed_mode,Multi_balls,Giant_ball} #set modu sonrasındakiler mod
 #sekmesinde olacak
 
 

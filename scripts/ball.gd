@@ -29,6 +29,7 @@ var _scale_tween: Tween
 
 var is_currently_giant=false
 
+
 func apply_direction_power_up():
 	var random_x_direction=randf_range(-0.8,0.8)
 	var random_y_direction=randf_range(-0.8,0.8)
@@ -163,7 +164,7 @@ func _on_giant_ball_power_up_collected(): #5 saniye sürsün 1.5 katına çıks�
 	
 	var t=Timer.new()
 	t.one_shot=true
-	t.wait_time=5.0
+	t.wait_time=GlobalVars.giant_ball_wait_time
 	add_child(t)
 	active_timers.append(t)
 	t.timeout.connect(_on_stack_expired.bind(t))
@@ -226,6 +227,7 @@ func _on_small_ball_power_up_collected(): #5 saniye sürsün yarılansın
 
 
 func _on_scored(last_score_local):
+	print("denemeeeee")
 	giant_ball_stack=0
 	is_currently_giant=false
 	
