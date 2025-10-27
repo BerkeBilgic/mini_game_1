@@ -69,7 +69,7 @@ var last3_s:bool=false
 
 var is_flawless:bool=false
 
-var beep_sound
+var beep_sound:AudioStreamPlayer
 var score_locked=false
 var score_array:Array[int]=[]
 
@@ -213,67 +213,8 @@ func clean_ball_list():
 		if is_instance_valid(b):
 			b.queue_free()
 	ball_list.clear()	
-		
-func _init_classic_mode() -> void:
-	print("klasik mod çalışıyor")
-	set_score_1.visible=false
-	set_score_2.visible=false
-	timer_for_time_mode.visible=false
+			
 	
-	
-	
-func _init_set_mode()->void:
-	print("Set modu çalışıyor")
-	set_score_1.visible=true
-	set_score_2.visible=true
-	timer_for_time_mode.visible=false
-	
-func _init_time_mode() -> void:	
-	print("Time modu çalışıyor")
-	
-	set_score_1.visible=false
-	set_score_2.visible=false			
-	timer_for_time_mode.visible=true
-	last10_s=false
-	last3_s=false
-	timer_for_time_mode.scale=5*Vector2.ONE
-	timer_for_time_mode.modulate=Color.WHITE
-	anim_for_countdown.stop(true)
-	
-	if not GlobalVars.game_over:
-		var t=Timer.new()
-		time_left=GameConfig.time_s
-		t.wait_time=1.0 #her saniye sayaç güncellenmeli
-		t.one_shot=false #otomatik tekrar etsin
-		t.autostart=true
-		add_child(t)
-		t.timeout.connect(Callable(self,"_on_time_mode_timer_timeout"))
-		
-		timer_for_time_mode.text=str(time_left)+"s"	
-
-func _on_time_mode_timer_timeout():
-	print("t süresi doldu")
-	time_left-=1
-	timer_for_time_mode.text=str(time_left)+"s"
-	
-	
-	if time_left<=10 and time_left>0 and not last10_s:
-		last10_s=true
-		anim_for_countdown.play("new_animation") #new animation denilen son 10saniyedeki animasyon
-	
-	if time_left<=3 and time_left>0:
-		#last3_s=true sanırım gerek yok
-		beep_sound=AudioStreamPlayer.new()
-		beep_sound.stream=preload("res://assets/beep_sound.wav")
-		add_child(beep_sound)
-		beep_sound.play()
-		anim_for_countdown.play("last_3seconds")
-		anim_for_countdown.queue("new_animation") #üstteki bir kere çalışacak ardından bu devam
-		
-	if time_left==0:
-		print("süre doldu")
-		end_game_by_time()
-		time_left-=1 #bu kod bloğu bir daha çalışmasın diye
 			
 func end_game_by_time():
 	ball.set_physics_process(false)
@@ -490,6 +431,9 @@ func _ready() -> void:
 	var p1_tween:Tween
 	var p2_tween:Tween
 	
+	beep_sound=AudioStreamPlayer.new()
+	beep_sound.stream=preload("res://assets/beep_sound.wav")
+	add_child(beep_sound)
 	if GameModeManager.mode_changed.is_connected(Callable(self, "_on_mode_changed")):
 		GameModeManager.mode_changed.disconnect(Callable(self, "_on_mode_changed"))
 	
@@ -1268,15 +1212,18 @@ func _on_mode_changed(mode:GameConfig.MODE):
 			active_mode.connect("scored_in_sudden_death_mode",Callable(self,"_on_scored_in_sudden_death_mode"))	
 			
 		GameConfig.MODE.Classic_mode:
-			_init_classic_mode()
 			active_mode=preload("res://scenes/classic_mode.tscn").instantiate()
 			
 		GameConfig.MODE.Set_mode:	
-			_init_set_mode()
 			active_mode=preload("res://scenes/set_mode.tscn").instantiate()
 		
 		GameConfig.MODE.Time_mode:
-			_init_time_mode()	
+
+			active_mode=preload("res://scenes/time_mode.tscn").instantiate()
+			active_mode.connect("time_mode_finished_by_time",Callable(self,"end_game_by_time"))
+			var is_signal_connected=active_mode.is_connected("time_mode_finished_by_time",Callable(self,"end_game_by_time"))
+			print("end game fonksiyonu bağlandı mı---> ",is_signal_connected)
+			
 			
 		GameConfig.MODE.Multi_balls:
 			active_mode=preload("res://scenes/multi_ball_mode.tscn").instantiate()	
