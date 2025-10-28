@@ -25,10 +25,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Select mode"
 
-[node name="Label2" type="Label" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 300)
-layout_mode = 2
-
 [node name="classic" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
@@ -47,14 +43,14 @@ text = "set"
 [node name="mods" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-text = "Mods"
+text = "Other Modes"
 
 [node name="back" type="Button" parent="."]
 layout_mode = 0
 offset_left = 336.0
-offset_top = 1096.0
+offset_top = 900.0
 offset_right = 381.0
-offset_bottom = 1127.0
+offset_bottom = 931.0
 text = "back"
 
 [connection signal="pressed" from="VBoxContainer/classic" to="." method="_on_classic_pressed"]

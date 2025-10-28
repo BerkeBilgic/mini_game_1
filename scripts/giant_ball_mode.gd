@@ -18,7 +18,7 @@ func enter(game:Node2D):
 		
 	GlobalVars.is_active_power_up_list[7]=true
 	
-	power_up_files=GlobalVars.power_up_scenes
+	power_up_files=GlobalVars.power_up_scenes.duplicate(true)
 	GlobalVars.power_up_scenes.clear()
 	GlobalVars.power_up_scenes.append("res://scenes/giant_ball_power_up.tscn")	
 	

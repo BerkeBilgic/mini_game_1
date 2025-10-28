@@ -78,7 +78,7 @@ var score_multiplier=1 #2xscore power up'ı alınca 2 olacak
 var active_mode:BaseMode
 var can_emit=true
 
-var ball_list_include_all:Array
+var ball_list_include_all:Array[CharacterBody2D]
 
 var is_paddle_1_shrinked=false
 var is_paddle_2_shrinked=false
@@ -95,6 +95,7 @@ signal scored_in_set(to_player:int)
 signal scored_in_time(to_player:int)
 signal scored_in_multiball(to_player:int,scored_ball:CharacterBody2D)
 signal scored_in_speed_mode(to_player:int)
+signal game_over
 #signal scored_in_sudden_death_mode(to_player:int)
 
 func spawn_random_barrier(): #şimdilik içine position argümanı vermiyorum, direkt (0,0) kullanacağım
@@ -295,7 +296,7 @@ func reset_label():
 	
 	
 func game_over_func(winner_text:String):
-
+	emit_signal("game_over")
 	effect_flawless_win()	
 	if not is_flawless:
 		audio_play()
@@ -330,11 +331,13 @@ func restart_game():
 	
 
 func reset_ball(to_player:int):
-	for b in ball_list:
+	for b in ball_list_include_all:
 		if is_instance_valid(b):
 			b.queue_free()
-	ball_list.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
-		
+	ball_list_include_all.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
+	
+	if not ball:
+		ball=preload("res://scenes/ball.tscn").instantiate()	
 		
 	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
@@ -422,6 +425,7 @@ func effect_flawless_win():
 		flawless_effect.add_confeti_15times(Vector2(360,420))	
 			
 func _ready() -> void:
+	ball_list_include_all.append(ball)
 	paddle_1_scale = paddle.scale  # Vector2(x, y)
 	paddle_2_scale=paddle_2.scale	
 	set_score_1.visible=false
@@ -623,42 +627,7 @@ func check_score():
 									
 	elif GameConfig.mode==GameConfig.MODE.Multi_balls:
 		# bu modda sayı olunca halen top varsa oyun devam edecek, sıfırlanmayacak
-		if score_locked:
-			return
-		
-		ball_list_include_all.append(ball)
-		for b in ball_list:
-			ball_list_include_all.append(b)
-		
-		for b in ball_list_include_all:
-			if b.position.y>400 and can_emit:
-				can_emit=false
-				GlobalVars.prev_score=2
-				score_array.append(2)
-				#ball_list_include_all.erase(b) #iterationın yapıldığı arrayden eleman silme riskli
-				#emit_signal("scored_in_multiball",2,b)
-				call_deferred("emit_signal", "scored_in_multiball", 2, b)
-				start_emit_cooldown()
-				if score_multiplier==2:
-					score_array.append(2)
-					
-				if ball_list_include_all.size()==0:	
-					score_locked=true
-					return
-				
-			elif b.position.y<-830:
-				GlobalVars.prev_score=1
-				score_array.append(1)
-				#ball_list_include_all.erase(b)
-				#emit_signal("scored_in_multiball",1,b)
-				call_deferred("emit_signal", "scored_in_multiball", 2, b)
-
-				if score_multiplier==2:
-					score_array.append(1)
-				
-				if ball_list_include_all.size()==0:
-					score_locked=true
-					return
+		active_mode.check_score_multiball(self,ball_list_include_all)
 				
 	elif GameConfig.mode==GameConfig.MODE.Sudden_death_mode:
 		active_mode.check_score_sudden_death(self,ball)		
@@ -913,12 +882,10 @@ func spawn_ball(position:Vector2,direction:Vector2,speed:float,immune_frame=1):
 	ball_list.append(b)
 	b.add_to_group("Ball")
 	print("yeni top: ",b," ",b.get_groups())
-"""
-func register_ball(new_ball): #bu fonksiyon daha düzenli bir kullanım sağlıyor
-	ball_list.append(new_ball)
-	new_ball.connect("scored",Callable(self,"_on_scored"))
-	new_ball.connect("ball_died",Callable(self,"_on_ball_died"))
-"""	
+	ball_list_include_all.append(b)
+
+
+
 func _on_menu_button_pressed() -> void:
 	MusicManager.button_click_sound()
 	
