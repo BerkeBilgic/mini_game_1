@@ -210,10 +210,10 @@ func clean_power_ups():
 		child.queue_free()
 
 func clean_ball_list():
-	for b in ball_list:
+	for b in ball_list_include_all:
 		if is_instance_valid(b):
 			b.queue_free()
-	ball_list.clear()	
+	ball_list_include_all.clear()	
 			
 	
 			
@@ -331,16 +331,19 @@ func restart_game():
 	
 
 func reset_ball(to_player:int):
-	for b in ball_list_include_all:
-		if is_instance_valid(b):
-			b.queue_free()
-	ball_list_include_all.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
+	#for b in ball_list_include_all:
+	#	if is_instance_valid(b):
+	#		b.queue_free()
+	#ball_list_include_all.clear() #yukarıdaki döngü ekstra ball nodelarını siler ama clear yapmazsak liste içinde null değerler kalır
 	
 	if not ball:
-		ball=preload("res://scenes/ball.tscn").instantiate()	
+		print("reset ballda top instansiate ediliyor")
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)	
 		
-	ball.position=initial_pos_ball
 	ball.set_physics_process(true)
+	ball.visible=true	
+	ball.position=initial_pos_ball
 	score_locked=false
 	
 	var angle_x=randf_range(-0.65,0.65)
@@ -358,7 +361,23 @@ func reset_ball(to_player:int):
 	if GlobalVars.game_over:
 		ball.set_physics_process(false)
 
+
+
 func reset_ball_delay(player:int,wait_time:float):
+	print("reset ball delaydayızzz")
+	
+	if GameConfig.mode!=GameConfig.MODE.Multi_balls:
+		print("reset balldeki top silme çalıştı")
+		for b in ball_list_include_all:
+			if is_instance_valid(b):
+				b.queue_free()
+		ball_list_include_all.clear()
+	
+	
+	if not ball:
+		print("ball yeniden yükleniyor")
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)
 	
 	if GameConfig.mode==GameConfig.MODE.Speed_mode:
 		print("reset ball if girdi(speed mod ayarlarına göre reset)")
@@ -371,12 +390,6 @@ func reset_ball_delay(player:int,wait_time:float):
 		paddle_2.speed=360
 		ball.SPEED=500
 	
-	if GameConfig.mode!=GameConfig.MODE.Multi_balls:
-		print("reset balldeki top silme çalıştı")
-		for b in ball_list:
-			if is_instance_valid(b):
-				b.queue_free()
-		ball_list.clear()
 		
 		
 		
@@ -386,7 +399,7 @@ func reset_ball_delay(player:int,wait_time:float):
 	score_locked=false
 	
 	ball.set_physics_process(false)  # bekleme sırasında durdur
-
+	ball.visible=true
 	
 
 func _on_timer_timeout() -> void:
@@ -492,7 +505,7 @@ func check_score_for_ball_list():
 	if score_locked:
 		return
 	
-	for b in ball_list:
+	for b in ball_list_include_all:
 		if b.position.y>400:
 			score_array.append(2)
 			if score_multiplier==2:
@@ -600,7 +613,7 @@ func check_score():
 			
 			return
 					
-		for b in ball_list:
+		for b in ball_list_include_all:
 			if b.position.y>400:
 				emit_signal("scored_in_time",2)
 				GlobalVars.prev_score=2
@@ -875,11 +888,12 @@ func _on_time_increaser_power_up_collected():
 	time_left+=5
 
 func spawn_ball(position:Vector2,direction:Vector2,speed:float,immune_frame=1):
-	var b=ball_scene.instantiate()
+	#var b=ball_scene.instantiate()
+	var b=preload("res://scenes/ball.tscn").instantiate()
 	add_child(b)
 	b.global_position=position
 	b.velocity=direction.normalized()*speed
-	ball_list.append(b)
+	#ball_list.append(b)
 	b.add_to_group("Ball")
 	print("yeni top: ",b," ",b.get_groups())
 	ball_list_include_all.append(b)
@@ -908,6 +922,11 @@ func _on_scored_in_classic(to_player:int):
 	clean_power_ups()
 	stop_reverse_effect()
 	
+	if not ball:
+		print("on scored in classicte top instantiate edildi.")
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)
+		
 	if to_player==1:
 		player1_score+=1*score_multiplier
 		GlobalVars.p1_score+=1*score_multiplier
@@ -918,6 +937,7 @@ func _on_scored_in_classic(to_player:int):
 			spawn_random_barrier()
 			player_1_score.text="player1: "+str(player1_score)
 			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
+			print("klasik modda reset ball delay çalıştı")
 			
 		elif player1_score==GameConfig.score_for_set: #oyun bitti
 			
@@ -1049,10 +1069,10 @@ func _on_scored_in_time(to_player:int):
 	var t=Timer.new()
 	var time_counter=GameConfig.time_s
 	
-	for b in ball_list:
+	for b in ball_list_include_all:
 		if is_instance_valid(b):
 			b.queue_free()
-	ball_list.clear()
+	ball_list_include_all.clear()
 	
 	for child in get_tree().get_nodes_in_group("power_ups"): 
 		child.queue_free()	 #sayı alındıktan sonra power upları siler
@@ -1104,7 +1124,7 @@ func _on_scored_in_sudden_death_mode(to_player:int):
 		
 	
 	
-	
+"""	
 func _on_scored_in_multiball(to_player:int,scored_ball:CharacterBody2D):
 	stop_reverse_effect()
 	print(" on scored in multiball çağrıldı")
@@ -1146,7 +1166,7 @@ func _on_scored_in_multiball(to_player:int,scored_ball:CharacterBody2D):
 			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
 			ball.position=initial_pos_ball
 			effect_three_row()
-					
+			"""		
 		
 		
 func two_x_score_text(pos:Vector2):
