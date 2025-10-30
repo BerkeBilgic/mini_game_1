@@ -340,10 +340,10 @@ func reset_ball(to_player:int):
 		print("reset ballda top instansiate ediliyor")
 		ball=preload("res://scenes/ball.tscn").instantiate()
 		add_child(ball)	
-		
-	ball.set_physics_process(true)
-	ball.visible=true	
-	ball.position=initial_pos_ball
+	
+	ball.visible=true
+	ball.position=initial_pos_ball	
+	ball.set_physics_process(true)	
 	score_locked=false
 	
 	var angle_x=randf_range(-0.65,0.65)
@@ -372,12 +372,21 @@ func reset_ball_delay(player:int,wait_time:float):
 			if is_instance_valid(b):
 				b.queue_free()
 		ball_list_include_all.clear()
-	
+		
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)
+		ball_list_include_all.append(ball)
 	
 	if not ball:
 		print("ball yeniden yükleniyor")
 		ball=preload("res://scenes/ball.tscn").instantiate()
 		add_child(ball)
+		ball_list_include_all.append(ball)
+	
+	ball.visible=true
+	ball.position=initial_pos_ball
+	ball.set_physics_process(false)  # bekleme sırasında durdur
+	
 	
 	if GameConfig.mode==GameConfig.MODE.Speed_mode:
 		print("reset ball if girdi(speed mod ayarlarına göre reset)")
@@ -391,15 +400,10 @@ func reset_ball_delay(player:int,wait_time:float):
 		ball.SPEED=500
 	
 		
-		
-		
 	score_multiplier=1
 	pending_player=player
 	timer.start(wait_time)
 	score_locked=false
-	
-	ball.set_physics_process(false)  # bekleme sırasında durdur
-	ball.visible=true
 	
 
 func _on_timer_timeout() -> void:
@@ -439,6 +443,7 @@ func effect_flawless_win():
 			
 func _ready() -> void:
 	ball_list_include_all.append(ball)
+	ball.visible=true
 	paddle_1_scale = paddle.scale  # Vector2(x, y)
 	paddle_2_scale=paddle_2.scale	
 	set_score_1.visible=false
@@ -672,7 +677,7 @@ func count_streak():
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-
+	where_is_ball(ball)
 	var max_collision_per_turn=0
 	check_score()
 	
@@ -691,6 +696,16 @@ func _process(delta: float) -> void:
 		return
 				
 
+
+func where_is_ball(ball):
+	get_tree().create_timer(1).timeout
+	if ball:
+		print("ball: ",ball," pos: ",ball.position," visible? ",true if ball.visible else false," mod: ",GameConfig.mode)
+	else:
+		print("top şuan mevcut değil")
+		
+		
+		
 func _on_powerup_timer_timeout() -> void:
 	if GlobalVars.game_over:
 		pass
@@ -926,6 +941,7 @@ func _on_scored_in_classic(to_player:int):
 		print("on scored in classicte top instantiate edildi.")
 		ball=preload("res://scenes/ball.tscn").instantiate()
 		add_child(ball)
+		ball.visible=true
 		
 	if to_player==1:
 		player1_score+=1*score_multiplier
@@ -969,6 +985,7 @@ func _on_scored_in_classic(to_player:int):
 			GlobalVars.winner="Player 2"
 
 	effect_three_row()
+	ball.visible=true
 	ball.position=initial_pos_ball
 	
 	
@@ -999,7 +1016,8 @@ func set_finished(to_player:int):
 			game_over_func("Player 1 wins")
 			GlobalVars.winner="Player 1"
 			audio_play()
-				
+		
+		ball.visible=true		
 		ball.position=initial_pos_ball
 	
 	elif to_player==2:
@@ -1013,20 +1031,28 @@ func set_finished(to_player:int):
 			game_over_func("Player 2 wins")
 			GlobalVars.winner="Player 2"
 			audio_play()
-				
+		
+		ball.visible=true		
 		ball.position=initial_pos_ball
 		
 		
 	
 func _on_scored_in_set(to_player:int):
+	time_counter.reset_time()
+	convert_actual_size(paddle)
+	convert_actual_size(paddle_2)
+	clean_ball_list()	
+	clean_power_ups()
 	stop_reverse_effect()
-	ball.position=initial_pos_ball
+	
+	if not ball:
+		print("on scored in classicte top instantiate edildi.")
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)
+		ball.visible=true
+		
 	print("on_scored_set çalışıyor")
 	
-	time_counter.reset_time()
-	
-	clean_ball_list()
-	clean_power_ups()
 		
 	if to_player==1:
 		player1_score+=1*score_multiplier
@@ -1061,10 +1087,25 @@ func _on_scored_in_set(to_player:int):
 			set_finished(2)
 	effect_three_row()
 	
+	ball.visible=true
+	ball.position=initial_pos_ball
+	
+	
 func _on_scored_in_time(to_player:int):
-	stop_reverse_effect()
-	print("add point time çağrıldı")
 	time_counter.reset_time()
+	convert_actual_size(paddle)
+	convert_actual_size(paddle_2)
+	clean_ball_list()	
+	clean_power_ups()
+	stop_reverse_effect()
+	
+	if not ball:
+		print("on scored in classicte top instantiate edildi.")
+		ball=preload("res://scenes/ball.tscn").instantiate()
+		add_child(ball)
+		ball.visible=true
+		
+	print("add point time çağrıldı")
 	
 	var t=Timer.new()
 	var time_counter=GameConfig.time_s
