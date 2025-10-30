@@ -304,7 +304,9 @@ func game_over_func(winner_text:String):
 	GlobalVars.game_over=true
 	
 	ball.position=initial_pos_ball
+	ball.visible=true
 	ball.set_physics_process(false)
+	print("ball: ",ball," pos: ",ball.position)
 	#paddle.set_physics_process(false)
 	#paddle_2.set_physics_process(false)
 	game_over_ui.show_ui(winner_text) 
@@ -355,9 +357,10 @@ func reset_ball(to_player:int):
 		direction_y=1
 		
 	var direction=Vector2(angle_x,direction_y).normalized()
-	ball.SPEED=1000 if GameConfig.mode==GameConfig.MODE.Speed_mode else 500	
+	#ball.SPEED=1000 if GameConfig.mode==GameConfig.MODE.Speed_mode else 500	
 	
 	ball.velocity=direction*ball.SPEED
+	
 	if GlobalVars.game_over:
 		ball.set_physics_process(false)
 
@@ -393,11 +396,16 @@ func reset_ball_delay(player:int,wait_time:float):
 		paddle.speed=720
 		paddle_2.speed=720
 		ball.SPEED=1000
+	
+	elif GameConfig.mode==GameConfig.MODE.Multi_balls:
+		GlobalVars.paddle_speed=720
+		GlobalVars.ball_speed=500
 		
-	else:			
-		paddle.speed=360
-		paddle_2.speed=360
-		ball.SPEED=500
+		
+	#else:			
+	#	paddle.speed=360
+	#	paddle_2.speed=360
+	#	ball.SPEED=500
 	
 		
 	score_multiplier=1
@@ -677,6 +685,7 @@ func count_streak():
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	#where_is_ball(ball)
 	var max_collision_per_turn=0
 	check_score()

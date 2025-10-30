@@ -4,15 +4,17 @@ var previous_active_power_up_list:Array
 var power_up_files:Array
 var local_ball_list:Array
 var local_ball:CharacterBody2D
-#var new_ball
 var spawn_check=true
-signal scored_in_multiball(to_player:int)
+var BallScene=preload("res://scenes/ball.tscn").instantiate()
+var new_ball:CharacterBody2D
+signal speed_params_changed
 
 func enter(game:Node2D):
 	previous_active_power_up_list.clear()
-	
-	super.enter(game)
 	GlobalVars.power_up_spawn_duration=2.5 
+	GlobalVars.paddle_speed=720
+	super.enter(game)
+	emit_signal("speed_params_changed")
 	
 	for i in range(len(GlobalVars.is_active_power_up_list)):
 		previous_active_power_up_list.append(GlobalVars.is_active_power_up_list[i])  
@@ -26,7 +28,9 @@ func enter(game:Node2D):
 	GlobalVars.power_up_scenes.append("res://scenes/ball_spawner_power_up.tscn")	
 	#check_score_multiball(game,game.ball_list)
 
+
 func exit():
+	GlobalVars.paddle_speed=360
 	GlobalVars.power_up_spawn_duration=5.0
 	GlobalVars.is_active_power_up_list[5]=false
 	for i in range(len(GlobalVars.is_active_power_up_list)):
@@ -36,6 +40,7 @@ func exit():
 		GlobalVars.power_up_scenes.append(power_up_files[i])	
 	
 	local_ball_list.clear()
+	emit_signal("speed_params_changed")
 
 func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 	
@@ -50,6 +55,7 @@ func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 				game_node.player_2_score.text="player2: "+str(int(GlobalVars.score[1]))
 				local_ball=balls
 				stash_ball(balls,ball_list)
+				GlobalVars.last_scorer=2
 				#emit_signal("scored_in_multiball",2)
 				#local_ball_list.append(balls)
 				#ball_list.erase(balls)
@@ -63,6 +69,7 @@ func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 				GlobalVars.score[0]+=1
 				game_node.player_1_score.text="player1: "+str(int(GlobalVars.score[0]))
 				stash_ball(balls,ball_list)
+				GlobalVars.last_scorer=1
 				#emit_signal("scored_in_multiball",2)
 				#local_ball_list.append(balls)
 				#ball_list.erase(balls)
@@ -90,18 +97,19 @@ func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 		spawn_check=true
 		game_node.spawn_random_barrier()
 		
-		if spawn_check:
-			spawn_new_ball(game_node)		
+		spawn_new_ball(game_node)		
 			
 
 
 
 func spawn_new_ball(game_node):
-	var new_ball: CharacterBody2D
+	
 	if local_ball_list.is_empty():
-		new_ball=preload("res://scenes/ball.tscn").instantiate()
+		new_ball=BallScene
+		add_child(new_ball)
 	else:	
 		new_ball=local_ball_list.pop_front()
+	
 	
 	new_ball.position=Vector2(400,-32)		
 	new_ball.visible=true
@@ -113,7 +121,7 @@ func spawn_new_ball(game_node):
 	game_node.ball=new_ball
 	game_node.ball_list_include_all.append(new_ball)
 	#game_node.reset_ball_delay(GlobalVars.prev_score,1)
-	game_node.reset_ball_delay(randi_range(0,1),1)
+	game_node.reset_ball_delay(GlobalVars.last_scorer,1)
 	spawn_check=false
 	
 func _on_game_over(ball_list):
@@ -121,7 +129,11 @@ func _on_game_over(ball_list):
 	for b in ball_list:
 		b.queue_free()
 	
-	var new_ball=preload("res://scenes/ball.tscn").instantiate()
+	
+	new_ball=BallScene
+	add_child(new_ball)
+	
+	
 	new_ball.position=Vector2(400,-32)
 	new_ball.set_physics_process(false)
 						

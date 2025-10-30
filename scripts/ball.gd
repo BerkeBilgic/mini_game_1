@@ -7,6 +7,9 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var ball: CharacterBody2D = $"."
 
+
+
+
 #var Giant_power_up=preload("res://scenes/giant_ball_power_up.tscn").instantiate()
 
 signal collision_happened
@@ -105,7 +108,7 @@ func _physics_process(delta: float) -> void:
 		#var relative_x=(position.x-collider.position.x)/(collider.width/2.0)
 		#var direction=Vector2(relative_x*0.8,-1).normalized() #normalize ediyoruz çünkü bize sadece yön lazım
 		#velocity=direction*SPEED
-		
+		"""
 		if collider.name== "TileMapLayer":
 			
 			print("duvara çarptı ",SPEED)
@@ -114,7 +117,7 @@ func _physics_process(delta: float) -> void:
 			var tile_pos = tile_map.local_to_map(world_pos)
 			var id = tile_map.get_cell_source_id(tile_pos)
 			print(world_pos,tile_pos,id)
-			
+			"""
 				
 		if collider.name == "Paddle":
 			GlobalVars.last_touch=0
@@ -240,6 +243,5 @@ func _on_scored(last_score_local):
 	apply_scale_for_giant_ball(giant_ball_stack)
 	
 
-func _on_scored_in_multiball(last_score_local,scored_ball):
-	#push_error("on scored multiball signal is not built in ball scene GO TO BALL SCENE")
-	pass
+func _on_speed_params_changed():
+	SPEED=GlobalVars.ball_speed
