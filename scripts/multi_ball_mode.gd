@@ -115,6 +115,11 @@ func spawn_new_ball(game_node):
 	new_ball.visible=true
 	
 	new_ball.velocity = Vector2.ZERO
+	
+	var shape := new_ball.get_node_or_null("CollisionShape2D")
+	if shape:
+		shape.set_deferred("disabled", false)	
+		
 	new_ball.set_physics_process(true)
 	
 	game_node.add_child(new_ball)

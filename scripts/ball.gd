@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 #@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 @onready var bouncing_sound: AudioStreamPlayer2D = $bouncing_sound
-@onready var tile_map: TileMapLayer = $"../TileMapLayer"
+#@onready var tile_map: TileMapLayer = $"../TileMapLayer"
 @onready var sprite_2d: Sprite2D = $ball2
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var ball: CharacterBody2D = $"."
