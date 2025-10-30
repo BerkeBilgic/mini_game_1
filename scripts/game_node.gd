@@ -677,7 +677,7 @@ func count_streak():
 			
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	where_is_ball(ball)
+	#where_is_ball(ball)
 	var max_collision_per_turn=0
 	check_score()
 	

@@ -6,7 +6,7 @@ var local_ball_list:Array
 var local_ball:CharacterBody2D
 #var new_ball
 var spawn_check=true
-signal scored_in_multiball
+signal scored_in_multiball(to_player:int)
 
 func enter(game:Node2D):
 	previous_active_power_up_list.clear()
@@ -35,7 +35,7 @@ func exit():
 	for i in range(len(GlobalVars.power_up_scenes)):
 		GlobalVars.power_up_scenes.append(power_up_files[i])	
 	
-
+	local_ball_list.clear()
 
 func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 	
@@ -49,6 +49,8 @@ func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 				GlobalVars.score[1]+=1
 				game_node.player_2_score.text="player2: "+str(int(GlobalVars.score[1]))
 				local_ball=balls
+				stash_ball(balls,ball_list)
+				#emit_signal("scored_in_multiball",2)
 				#local_ball_list.append(balls)
 				#ball_list.erase(balls)
 				#balls.get_parent().remove_child(balls) #queue_free yaparsak kendi topumuzda silinir yeniden 
@@ -56,13 +58,13 @@ func check_score_multiball(game_node:Node2D,ball_list:Array[CharacterBody2D]):
 			
 			elif balls.position.y<-830:
 				game_node.score_sound.play()
-				game_node.spawn_random_barrier()
 				game_node.score_array.append(1)		
 				GlobalVars.prev_score=1
 				GlobalVars.score[0]+=1
 				game_node.player_1_score.text="player1: "+str(int(GlobalVars.score[0]))
+				stash_ball(balls,ball_list)
+				#emit_signal("scored_in_multiball",2)
 				#local_ball_list.append(balls)
-				
 				#ball_list.erase(balls)
 				#balls.get_parent().remove_child(balls)
 		
@@ -142,4 +144,4 @@ func stash_ball(b:CharacterBody2D,ball_list:Array[CharacterBody2D]):
 	if shape:
 		shape.set_deferred("disabled", true)	
 		
-		
+	local_ball_list.append(b)	

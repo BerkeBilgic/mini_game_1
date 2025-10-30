@@ -12,7 +12,7 @@ extends CharacterBody2D
 signal collision_happened
 #signal scored(to_player) # to_player=1 ise 1. oyuncu (aşağıdaki)
 
-var SPEED = 500.0
+var SPEED = GlobalVars.ball_speed
 var previous_speed = SPEED
 var base_radius
 var base_scale
