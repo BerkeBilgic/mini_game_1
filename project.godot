@@ -22,6 +22,7 @@ MusicManager="*res://scripts/music_manager.gd"
 GameConfig="*res://scripts/game_config.gd"
 SceneRouter="*res://scripts/scene_router.gd"
 GameModeManager="*res://scripts/game_mode_manager.gd"
+GlobalSignals="*res://scripts/global_signals.gd"
 
 [display]
 

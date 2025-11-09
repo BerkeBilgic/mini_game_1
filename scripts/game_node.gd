@@ -48,6 +48,7 @@ var loc_of_barriers=Vector2(0,0)
 var initial_pos_ball=Vector2(400,-32)
 var p2_pos=Vector2(400,-600)
 var p1_pos=Vector2(400,256)
+var to_player
 
 var player1_score=0
 var player2_score=0
@@ -473,7 +474,8 @@ func _ready() -> void:
 	print("on_mmode_changed bağlandı mı? ",ok)
 	
 	
-	connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
+	#connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
+	GlobalSignals.scored_in_classic.connect(_on_scored_in_classic(to_player))
 	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
 	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
 	connect("scored_in_multiball",Callable(self,"_on_scored_in_multiball"))
@@ -660,7 +662,9 @@ func check_score():
 	
 	elif GameConfig.mode==GameConfig.MODE.Giant_ball:
 		check_score_classic()
-
+	elif GameConfig.mode==GameConfig.MODE.Hot_potato:
+		check_score_classic()
+	
 func start_emit_cooldown():
 	var t=get_tree().create_timer(0.2)
 	await t.timeout
