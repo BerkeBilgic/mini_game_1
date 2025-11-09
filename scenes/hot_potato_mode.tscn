@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://djqwm7dx0m7si"]
+
+[ext_resource type="Script" uid="uid://cdl4wtrqqv2ih" path="res://scripts/hot_potato_mode.gd" id="1_27u1h"]
+
+[node name="hot_potato_mode" type="Node2D"]
+script = ExtResource("1_27u1h")

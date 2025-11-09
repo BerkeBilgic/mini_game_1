@@ -946,6 +946,8 @@ func _on_scored_in_classic(to_player:int):
 	clean_power_ups()
 	stop_reverse_effect()
 	
+	GlobalVars.last_touch=null
+	
 	if not ball:
 		print("on scored in classicte top instantiate edildi.")
 		ball=preload("res://scenes/ball.tscn").instantiate()
@@ -1013,7 +1015,6 @@ func set_finished(to_player:int):
 	player_1_score.text="player1: "+str(player1_score)
 	player_2_score.text="player2: "+str(player2_score)
 	
-	
 	if to_player==1:
 		set_taken_by_p1+=1
 		set_score_1.text="Set score:" +str(set_taken_by_p1)
@@ -1047,6 +1048,8 @@ func set_finished(to_player:int):
 		
 	
 func _on_scored_in_set(to_player:int):
+	GlobalVars.last_touch=null
+	
 	time_counter.reset_time()
 	convert_actual_size(paddle)
 	convert_actual_size(paddle_2)
@@ -1108,6 +1111,7 @@ func _on_scored_in_time(to_player:int):
 	clean_power_ups()
 	stop_reverse_effect()
 	
+	GlobalVars.last_touch=null
 	if not ball:
 		print("on scored in classicte top instantiate edildi.")
 		ball=preload("res://scenes/ball.tscn").instantiate()
@@ -1271,7 +1275,10 @@ func _on_mode_changed(mode:GameConfig.MODE):
 		GameConfig.MODE.Giant_ball:
 			active_mode=preload("res://scenes/giant_ball_mode.tscn").instantiate()
 			
-	
+		GameConfig.MODE.Hot_potato:
+			active_mode=preload("res://scenes/hot_potato_mode.tscn").instantiate()
+		
+		
 	mode_controller.add_child(active_mode)
 	print(">> calling enter()")		
 	active_mode.enter(self)

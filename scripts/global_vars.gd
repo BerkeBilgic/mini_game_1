@@ -19,7 +19,6 @@ var streak=0
 var score=Vector2.ZERO
 var last_scorer
 
-var max_multiballs=3
 var num_of_ball=1
 
 var obstacle_scenes:Array
@@ -49,6 +48,10 @@ big_ball_power_up_active,time_increaser_power_up_active]
 #var is_power_up_selected = is_active_power_up_list.any(func(x): return x)
 
 var giant_ball_wait_time=5.0
+
+var hot_potato_counter=10
+
+
 
 func get_is_power_up_selected() -> bool:
 	return is_active_power_up_list.any(func(x): return x)

@@ -21,5 +21,3 @@ shape = SubResource("CircleShape2D_cxlvu")
 
 [node name="bouncing_sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_f7cbr")
-
-[node name="TileMapLayer" type="TileMapLayer" parent="."]

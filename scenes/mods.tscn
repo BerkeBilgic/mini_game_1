@@ -45,6 +45,11 @@ custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 text = "Huge Ball Mode"
 
+[node name="hot_potato_mode" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "Hot Potato"
+
 [node name="back" type="Button" parent="."]
 layout_mode = 2
 offset_top = 873.0
@@ -58,4 +63,5 @@ text = "back"
 [connection signal="pressed" from="VBoxContainer/speed_mode" to="." method="_on_speed_mode_pressed"]
 [connection signal="pressed" from="VBoxContainer/multiball_mode" to="." method="_on_multiball_mode_pressed"]
 [connection signal="pressed" from="VBoxContainer/giant_ball_mode" to="." method="_on_giant_ball_mode_pressed"]
+[connection signal="pressed" from="VBoxContainer/hot_potato_mode" to="." method="_on_hot_potato_mode_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_button_pressed"]
