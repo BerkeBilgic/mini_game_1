@@ -4,7 +4,7 @@ const red_color=Color(1,0.1,0.1,0.8)
 var _game
 var time_left=GameConfig.time_s
 var prev_time_s=GameConfig.time_s
-var new_time_s=10
+var new_time_s=15
 
 signal hot_potato_time_finished
 
@@ -20,8 +20,8 @@ func enter(game:Node2D):
 	_game=game
 	
 	game.timer_for_time_mode.visible=true
-	var last10_s=false
-	var last3_s=false
+	#var last10_s=false
+	#var last3_s=false
 	game.timer_for_time_mode.scale=5*Vector2.ONE
 	game.timer_for_time_mode.modulate=Color.WHITE
 	game.anim_for_countdown.stop(true)
@@ -89,6 +89,14 @@ func clean_paint(game):
 	
 
 func _on_hot_potato_time_finished():
-	#if GlobalVars.last_touch==0:
-	pass	
+	#new_time_s=10
+	time_left=17
+	_game.time_left=17
+	_game.last10_s=false
+	_game.last3_s
+	if GlobalVars.last_touch==0:
+		GlobalSignals.scored_in_classic.emit(1)
+	elif GlobalVars.last_touch==1:
+		GlobalSignals.scored_in_classic.emit(2)
+				
 	
