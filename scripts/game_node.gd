@@ -297,7 +297,7 @@ func reset_label():
 	
 	
 func game_over_func(winner_text:String):
-	emit_signal("game_over")
+	GlobalSignals.game_over.emit()
 	effect_flawless_win()	
 	if not is_flawless:
 		audio_play()
@@ -474,19 +474,23 @@ func _ready() -> void:
 	print("on_mmode_changed bağlandı mı? ",ok)
 	
 	
-	#connect("scored_in_classic",Callable(self,"_on_scored_in_classic"))
-	GlobalSignals.scored_in_classic.connect(_on_scored_in_classic(to_player))
-	connect("scored_in_set",Callable(self,"_on_scored_in_set"))
-	connect("scored_in_time",Callable(self,"_on_scored_in_time"))
-	connect("scored_in_multiball",Callable(self,"_on_scored_in_multiball"))
+	GlobalSignals.scored_in_classic.connect(Callable(self,"_on_scored_in_classic"))
+	#connect("scored_in_set",Callable(self,"_on_scored_in_set"))
+	GlobalSignals.scored_in_set.connect(Callable(self,"_on_scored_in_set"))
+	#connect("scored_in_time",Callable(self,"_on_scored_in_time"))
+	GlobalSignals.scored_in_time.connect(Callable(self,"_on_scored_in_time"))
+	GlobalSignals.scored_in_multiball.connect(Callable(self,"_on_scored_in_multiball"))
 	connect("scored_in_speed_mode",Callable(self,"_on_scored_in_speed_mode"))
 	
 	
-	connect("scored_in_classic",Callable(ball,"_on_scored"))
-	connect("scored_in_set",Callable(ball,"_on_scored"))
-	connect("scored_in_time",Callable(ball,"_on_scored"))
-	connect("scored_in_speed_mode",Callable(ball,"_on_scored"))
-	connect("scored_in_multiball",Callable(ball,"_on_scored_in_multiball"))
+	#connect("scored_in_classic",Callable(ball,"_on_scored"))
+	GlobalSignals.scored_in_classic.connect(Callable(ball,"_on_scored"))
+	GlobalSignals.scored_in_set.connect(Callable(ball,"_on_scored"))
+	GlobalSignals.scored_in_time.connect(Callable(ball,"_on_scored"))
+	#connect("scored_in_set",Callable(ball,"_on_scored"))
+	#connect("scored_in_time",Callable(ball,"_on_scored"))
+	#connect("scored_in_speed_mode",Callable(ball,"_on_scored"))
+	#connect("scored_in_multiball",Callable(ball,"_on_scored_in_multiball"))
 	
 	add_to_group("game_node")
 	
@@ -526,7 +530,7 @@ func check_score_for_ball_list():
 			if score_multiplier==2:
 				score_array.append(2)
 					
-			emit_signal("scored_in_classic",2)
+			GlobalSignals.scored_in_classic.emit(2)
 			GlobalVars.prev_score=2
 			score_locked=true
 			return
@@ -537,7 +541,7 @@ func check_score_for_ball_list():
 			if score_multiplier==2:
 				score_array.append(1)
 					
-			emit_signal("scored_in_classic",1)
+			GlobalSignals.scored_in_classic.emit(1)
 			GlobalVars.prev_score=1
 			score_locked=true
 			return
@@ -553,7 +557,7 @@ func check_score_classic():
 		if score_multiplier==2:
 			score_array.append(2)	
 			
-		emit_signal("scored_in_classic",2)
+		GlobalSignals.scored_in_classic.emit(2)
 		GlobalVars.prev_score=2
 		score_locked=true		
 		return
@@ -563,7 +567,7 @@ func check_score_classic():
 		if score_multiplier==2:
 			score_array.append(1)
 				
-		emit_signal("scored_in_classic",1)	
+		GlobalSignals.scored_in_classic.emit(1)
 		GlobalVars.prev_score=1
 		score_locked=true
 		return
@@ -576,7 +580,7 @@ func check_score_set():
 	check_score_for_ball_list()
 		
 	if ball.position.y>400:
-		emit_signal("scored_in_set",2)
+		GlobalSignals.scored_in_set.emit(2)
 		GlobalVars.prev_score=2
 		score_locked=true
 		score_array.append(2)
@@ -585,7 +589,7 @@ func check_score_set():
 		return
 			
 	elif ball.position.y<-830:
-		emit_signal("scored_in_set",1)
+		GlobalSignals.scored_in_set.emit(1)
 		GlobalVars.prev_score=1
 		score_locked=true
 		score_array.append(1)
@@ -609,7 +613,7 @@ func check_score():
 			return
 			
 		if ball.position.y>400:
-			emit_signal("scored_in_time",2)
+			GlobalSignals.scored_in_time.emit(2)
 			GlobalVars.prev_score=2
 			score_locked=true
 			score_array.append(2)
@@ -619,7 +623,8 @@ func check_score():
 			return
 			
 		elif ball.position.y<-830:
-			emit_signal("scored_in_time",1)
+			
+			GlobalSignals.scored_in_time.emit(1)
 			GlobalVars.prev_score=1
 			score_array.append(1)
 			if score_multiplier==2:
@@ -630,7 +635,8 @@ func check_score():
 					
 		for b in ball_list_include_all:
 			if b.position.y>400:
-				emit_signal("scored_in_time",2)
+				
+				GlobalSignals.scored_in_time.emit(2)
 				GlobalVars.prev_score=2
 				score_array.append(2)
 				if score_multiplier==2:
@@ -639,7 +645,8 @@ func check_score():
 				return
 				
 			elif b.position.y<-830:
-				emit_signal("scored_in_time",1)
+				
+				GlobalSignals.scored_in_time.emit(1)
 				GlobalVars.prev_score=1
 				score_array.append(1)
 				if score_multiplier==2:
