@@ -6,47 +6,43 @@
 [node name="Main_Menu" type="CanvasLayer" groups=["menu"]]
 script = ExtResource("1_yqeox")
 
-[node name="Play_game" type="Button" parent="."]
-z_index = 1
-offset_left = 330.0
-offset_top = 123.0
-offset_right = 420.0
-offset_bottom = 154.0
-text = "Play Game"
-
 [node name="pixel_song" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_vjb58")
-
-[node name="settings" type="Button" parent="."]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -31.0
-offset_top = -479.0
-offset_right = 59.0
-offset_bottom = -448.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Settings"
-
-[node name="exit" type="Button" parent="."]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -31.0
-offset_top = 199.0
-offset_right = 59.0
-offset_bottom = 230.0
-grow_horizontal = 2
-text = "Exit "
 
 [node name="ConfirmationDialog" type="ConfirmationDialog" parent="."]
 size = Vector2i(329, 100)
 dialog_text = "Are you sure you want to quit the game?"
 
-[connection signal="pressed" from="Play_game" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(216, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_right = 90.0
+offset_bottom = 355.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Play_game" type="Button" parent="VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Play Game"
+
+[node name="settings" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+
+[node name="exit" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Exit "
+
 [connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
+[connection signal="pressed" from="VBoxContainer/Play_game" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/exit" to="." method="_on_exit_pressed"]

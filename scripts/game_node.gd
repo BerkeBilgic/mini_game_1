@@ -221,6 +221,7 @@ func clean_ball_list():
 func end_game_by_time():
 	ball.set_physics_process(false)
 	GlobalVars.game_over=true
+	
 	timer_for_time_mode.visible=false
 	timer_for_time_mode.modulate=Color.WHITE
 	timer_for_time_mode.scale=5*Vector2.ONE #biz bu labelı 5le scale ederek kullanıyoruz

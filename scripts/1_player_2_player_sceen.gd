@@ -1,7 +1,9 @@
 extends Control
-@onready var _1_player: Button = $"1 player"
-@onready var _2_player: Button = $"2 player"
-@onready var back: Button = $back
+
+
+@onready var _1_player: Button = $"VBoxContainer/1 player"
+@onready var _2_player: Button = $"VBoxContainer/2 player"
+@onready var back: Button = $VBoxContainer/back
 
 
 func _ready() -> void:

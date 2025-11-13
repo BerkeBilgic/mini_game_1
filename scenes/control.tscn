@@ -36,10 +36,44 @@ offset_right = 123.0
 offset_bottom = 481.0
 text = "exit"
 
-[node name="statistics" type="Label" parent="."]
-offset_left = 77.0
-offset_top = 168.0
-offset_right = 117.0
-offset_bottom = 191.0
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = -120.0
+offset_right = 201.0
+offset_bottom = 80.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="winner_label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "winner:"
+
+[node name="score_label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "total score:"
+
+[node name="hit_label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "total hit:"
+
+[node name="longest_turn_label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "longest turn:"
+
+[node name="power_up_label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "power ups taken:"
 
 [connection signal="pressed" from="exit_button" to="." method="_on_exit_button_pressed"]

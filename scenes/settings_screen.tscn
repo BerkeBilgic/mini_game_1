@@ -32,18 +32,18 @@ script = ExtResource("1_srqes")
 
 [node name="save_button" type="Button" parent="."]
 layout_mode = 0
-offset_left = 292.0
-offset_top = 465.0
-offset_right = 335.0
-offset_bottom = 496.0
+offset_left = 510.0
+offset_top = 464.0
+offset_right = 553.0
+offset_bottom = 495.0
 text = "save"
 
 [node name="back_button" type="Button" parent="."]
 layout_mode = 0
-offset_left = 371.0
-offset_top = 465.0
-offset_right = 416.0
-offset_bottom = 496.0
+offset_left = 590.0
+offset_top = 464.0
+offset_right = 635.0
+offset_bottom = 495.0
 text = "back"
 
 [node name="saved_label" type="Label" parent="."]
@@ -57,10 +57,14 @@ scale = Vector2(1.5, 1.5)
 text = "saved!"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 182.0
-offset_right = 542.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_right = 180.0
 offset_bottom = 400.0
+grow_horizontal = 2
 theme_override_constants/separation = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
@@ -101,17 +105,17 @@ value = 1.0
 
 [node name="sound_label" type="Label" parent="."]
 layout_mode = 2
-offset_left = 182.0
-offset_top = 123.0
-offset_right = 310.0
-offset_bottom = 146.0
+offset_left = 398.0
+offset_top = 120.0
+offset_right = 758.0
+offset_bottom = 143.0
 text = " sound:                 "
 
 [node name="HSlider_for_sound" type="HSlider" parent="."]
 layout_mode = 2
-offset_left = 310.0
+offset_left = 510.0
 offset_top = 128.0
-offset_right = 406.0
+offset_right = 606.0
 offset_bottom = 144.0
 max_value = 1.0
 step = 0.01
@@ -119,18 +123,18 @@ value = 1.0
 
 [node name="power_up_label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 182.0
-offset_top = 183.0
-offset_right = 272.0
-offset_bottom = 206.0
+offset_left = 406.0
+offset_top = 160.0
+offset_right = 496.0
+offset_bottom = 183.0
 text = "power ups: "
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 0
-offset_left = 275.0
-offset_top = 180.0
-offset_right = 425.0
-offset_bottom = 440.0
+offset_left = 502.0
+offset_top = 168.0
+offset_right = 652.0
+offset_bottom = 428.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_srqes")
 
 [node name="Button" type="Button" parent="Panel"]
