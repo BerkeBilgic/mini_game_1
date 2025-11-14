@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis(left_key,right_key)
 	
 	if direction:
-		velocity.x = direction *speed #GlobalVars.paddle_speed
+		velocity.x = direction *speed
 	else:
 		velocity.x = move_toward(velocity.x, 0,speed)
 

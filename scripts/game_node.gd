@@ -90,6 +90,11 @@ var p1_tween:Tween
 var p2_tween:Tween
 
 
+var prev_speed_1=GlobalVars.paddle_speed
+var prev_speed_2=GlobalVars.paddle_speed
+
+var paddle_pos
+var paddle_2_pos
 
 signal scored_in_classic(to_player:int)
 signal scored_in_set(to_player:int)
@@ -463,6 +468,9 @@ func _ready() -> void:
 	var p1_tween:Tween
 	var p2_tween:Tween
 	
+	paddle_pos=paddle.global_position
+	paddle_2_pos=paddle_2.global_position
+	
 	beep_sound=AudioStreamPlayer.new()
 	beep_sound.stream=preload("res://assets/beep_sound.wav")
 	add_child(beep_sound)
@@ -536,7 +544,7 @@ func check_score_for_ball_list():
 			score_locked=true
 			return
 				
-		elif b.position.y<-830:
+		elif b.position.y<-650:
 			score_array.append(1)
 				
 			if score_multiplier==2:
@@ -563,7 +571,7 @@ func check_score_classic():
 		score_locked=true		
 		return
 			
-	elif ball.position.y<-700:
+	elif ball.position.y<-650:
 		score_array.append(1)
 		if score_multiplier==2:
 			score_array.append(1)
@@ -589,7 +597,7 @@ func check_score_set():
 			score_array.append(2)
 		return
 			
-	elif ball.position.y<-700:
+	elif ball.position.y<650:
 		GlobalSignals.scored_in_set.emit(1)
 		GlobalVars.prev_score=1
 		score_locked=true
@@ -623,7 +631,7 @@ func check_score():
 			
 			return
 			
-		elif ball.position.y<-700:
+		elif ball.position.y<-650:
 			
 			GlobalSignals.scored_in_time.emit(1)
 			GlobalVars.prev_score=1
@@ -645,7 +653,7 @@ func check_score():
 				score_locked=true
 				return
 				
-			elif b.position.y<-830:
+			elif b.position.y<-650:
 				
 				GlobalSignals.scored_in_time.emit(1)
 				GlobalVars.prev_score=1
@@ -855,47 +863,55 @@ func stop_reverse_effect():
 	paddle_2.reverse_controls=false
 
 func _on_slow_power_up_collected():
+	print("slow power up başı: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 	GlobalVars.power_ups_taken+=1
 	print("slow power up çalışıyor")
 	var prev_hit_count=GlobalVars.global_counter
 	
 	if GlobalVars.last_touch==0:
 		
-		var prev_speed=paddle_2.speed
-		paddle_2.speed*=0.5
+		paddle_2.velocity.x*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle_2.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
+		paddle_2.velocity.x*=2
+		
 	
 	elif GlobalVars.last_touch==1:
-		
-		var prev_speed=paddle.speed
-		paddle.speed*=0.5
+		prev_speed_1=paddle.velocity.length() #length=magnitude
+		paddle.velocity.x*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
-			
+		paddle.velocity.x*=2
+	
+	print("slow power up sonu: ",paddle.velocity.length()," - ",paddle_2.velocity.length())		
 			
 			
 func _on_speed_paddle_power_up_collected():
 	GlobalVars.power_ups_taken+=1
 	print("speed paddle power up çalışıyor")
 	var prev_hit_count=GlobalVars.global_counter
-	
+	print("speed paddle başı: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 	if GlobalVars.last_touch==1:
-		
-		var prev_speed=paddle_2.speed
-		paddle_2.speed*=1.5
+
+		paddle_2.velocity.x*=1.5
 		await get_tree().create_timer(3.0).timeout
-		paddle_2.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
+		paddle_2.velocity.x*=2/3
+		
 	
 	elif GlobalVars.last_touch==0:
 		
-		var prev_speed=paddle.speed
-		paddle.speed*=1.5
+		paddle.velocity.x*=1.5
 		await get_tree().create_timer(3.0).timeout
-		paddle.speed=prev_speed+GlobalVars.global_counter-prev_hit_count
+		paddle.velocity.x*=2/3
+		
 						
+	print("speed paddle sonu: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 
-
+func reset_paddle():
+	paddle.velocity.x=GlobalVars.paddle_speed
+	paddle_2.velocity.x=GlobalVars.paddle_speed
+	paddle.position=paddle_pos
+	paddle_2.position=paddle_2_pos
+	print("skor sonrası hızlar: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
+	
 func _on_multiball_power_up_collected(source_ball:CharacterBody2D): 
 	GlobalVars.power_ups_taken+=1
 	print("GameNodeda multiball çalıştı---------------------------------", source_ball)
@@ -957,6 +973,7 @@ func _on_scored_in_classic(to_player:int):
 	clean_ball_list()	
 	clean_power_ups()
 	stop_reverse_effect()
+	reset_paddle()
 	
 	GlobalVars.last_touch=null
 	
@@ -1068,6 +1085,7 @@ func _on_scored_in_set(to_player:int):
 	clean_ball_list()	
 	clean_power_ups()
 	stop_reverse_effect()
+	reset_paddle()
 	
 	if not ball:
 		print("on scored in classicte top instantiate edildi.")
@@ -1122,6 +1140,8 @@ func _on_scored_in_time(to_player:int):
 	clean_ball_list()	
 	clean_power_ups()
 	stop_reverse_effect()
+	reset_paddle()
+	
 	
 	GlobalVars.last_touch=null
 	if not ball:
