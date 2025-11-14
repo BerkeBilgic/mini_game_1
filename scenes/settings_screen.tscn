@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://d0rt8w8vxiwra"]
+[gd_scene load_steps=14 format=3 uid="uid://d0rt8w8vxiwra"]
 
 [ext_resource type="Script" uid="uid://h2qmxltrq3e" path="res://scripts/settings_screen.gd" id="1_srqes"]
 [ext_resource type="Texture2D" uid="uid://cmoxh3g376m65" path="res://assets/new_speed_power_up_shrinked.png" id="2_assm4"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c885ncg7pp5ho" path="res://assets/giant_ball.png" id="8_hbblf"]
 [ext_resource type="Texture2D" uid="uid://ppgamutphigs" path="res://assets/multi_ball_power_up.png" id="8_netge"]
 [ext_resource type="Texture2D" uid="uid://ckug7lcym7o2j" path="res://assets/+5second_power_up.png" id="10_huheb"]
+[ext_resource type="Texture2D" uid="uid://daiwkb83blcdm" path="res://assets/paddle_shrinker.png" id="12_l42ic"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srqes"]
 bg_color = Color(0.593824, 0.718042, 0.780537, 1)
@@ -279,6 +280,7 @@ offset_left = 5.0
 offset_top = 155.0
 offset_right = 45.0
 offset_bottom = 195.0
+icon = ExtResource("12_l42ic")
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Button10"]
 visible = false
@@ -323,4 +325,7 @@ text = "random"
 [connection signal="mouse_entered" from="Panel/Button9" to="." method="_on_button_9_mouse_entered"]
 [connection signal="mouse_exited" from="Panel/Button9" to="." method="_on_button_9_mouse_exited"]
 [connection signal="pressed" from="Panel/Button9" to="." method="_on_button_9_pressed"]
+[connection signal="mouse_entered" from="Panel/Button10" to="." method="_on_button_10_mouse_entered"]
+[connection signal="mouse_exited" from="Panel/Button10" to="." method="_on_button_10_mouse_exited"]
+[connection signal="pressed" from="Panel/Button10" to="." method="_on_button_10_pressed"]
 [connection signal="pressed" from="Panel/random_button" to="." method="_on_random_button_pressed"]

@@ -87,7 +87,8 @@ func _ready() -> void:
 	
 	var active_arrays:Array[bool]=[GlobalVars.speed_power_up_active,GlobalVars.direction_power_up_active,
 	GlobalVars.reverse_dir_power_up_active,GlobalVars.slow_power_up_active,GlobalVars.speed_paddle_power_up_active,
-	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,GlobalVars.multiball_power_up_active,false,false,false] #sondaki false boyut tutsun diye var
+	GlobalVars.big_ball_power_up_active,GlobalVars.two_x_power_up_active,
+	GlobalVars.multiball_power_up_active,GlobalVars.shrink_power_up_active,false,false] #sondaki false boyut tutsun diye var
 	
 	for i in range(len(button_arrays)):
 		var color=COLOR_ACTIVE if active_arrays[i] else COLOR_PASSIVE
@@ -370,6 +371,29 @@ func _on_button_9_pressed() -> void:
 
 
 
+func _on_button_10_pressed() -> void:
+	GlobalVars.shrink_power_up_active=!GlobalVars.shrink_power_up_active
+	
+	if GlobalVars.time_increaser_power_up_active:
+		update_button_style(button_10,COLOR_ACTIVE)
+		GlobalVars.power_up_scenes.append("res://scenes/shrink_power_up.tscn")
+		GlobalVars.is_active_power_up_list[9]=true
+		var tick_img:TextureRect=get_node("Panel/Button10/TextureRect")
+		tick_img.visible=true
+		await get_tree().create_timer(1.5).timeout
+		tick_img.visible=false
+		print(GlobalVars.power_up_scenes)
+		
+	else:
+		update_button_style(button_10,COLOR_PASSIVE)
+		var idx_num=GlobalVars.power_up_scenes.find("res://scenes/shrink_power_up.tscn")
+		GlobalVars.is_active_power_up_list[9]=false
+		GlobalVars.power_up_scenes.remove_at(idx_num)
+		print(GlobalVars.power_up_scenes)
+	
+	
+	
+
 func _on_button_mouse_entered() -> void:
 	 # speed power up için
 	power_up_describer(button,"Ball gets faster for a short time")
@@ -442,4 +466,13 @@ func _on_button_9_mouse_entered() -> void:
 
 
 func _on_button_9_mouse_exited() -> void:
+	describer_panel.visible=false
+	
+	
+
+func _on_button_10_mouse_entered() -> void:
+	power_up_describer(button_10,"Oops, opponent has a huge(?) problem")
+
+
+func _on_button_10_mouse_exited() -> void:
 	describer_panel.visible=false
