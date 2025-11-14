@@ -154,8 +154,10 @@ light_mask = 2
 position = Vector2(408, 224)
 
 [node name="GameOver_UI" parent="." instance=ExtResource("5_ld4m0")]
-offset = Vector2(300, -300)
-transform = Transform2D(1, 0, 0, 1, 300, -300)
+offset_left = 272.0
+offset_top = -144.0
+offset_right = 272.0
+offset_bottom = -144.0
 
 [node name="paddle2" parent="." instance=ExtResource("6_02hjv")]
 light_mask = 2

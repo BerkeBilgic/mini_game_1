@@ -4,7 +4,7 @@ extends Node2D
 @onready var paddle: CharacterBody2D = $Paddle
 @onready var paddle_2:CharacterBody2D=$paddle2
 
-@onready var game_over_ui: CanvasLayer = $GameOver_UI
+@onready var game_over_ui: Control = $GameOver_UI
 @onready var player_1_score: Label = $player1_score
 @onready var player_2_score: Label = $player2_score
 @onready var hit_count: Label = $hit_count
@@ -563,7 +563,7 @@ func check_score_classic():
 		score_locked=true		
 		return
 			
-	elif ball.position.y<-830:
+	elif ball.position.y<-700:
 		score_array.append(1)
 		if score_multiplier==2:
 			score_array.append(1)
@@ -589,7 +589,7 @@ func check_score_set():
 			score_array.append(2)
 		return
 			
-	elif ball.position.y<-830:
+	elif ball.position.y<-700:
 		GlobalSignals.scored_in_set.emit(1)
 		GlobalVars.prev_score=1
 		score_locked=true
@@ -623,7 +623,7 @@ func check_score():
 			
 			return
 			
-		elif ball.position.y<-830:
+		elif ball.position.y<-700:
 			
 			GlobalSignals.scored_in_time.emit(1)
 			GlobalVars.prev_score=1
