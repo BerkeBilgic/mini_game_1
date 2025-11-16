@@ -26,8 +26,8 @@ var power_up_scenes:Array
 
 var power_up_spawn_duration=5.0
 
-var ball_speed=500
-var paddle_speed=360
+var ball_speed=450
+var paddle_speed=400
 
 
 var speed_power_up_active=false

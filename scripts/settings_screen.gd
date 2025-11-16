@@ -374,7 +374,7 @@ func _on_button_9_pressed() -> void:
 func _on_button_10_pressed() -> void:
 	GlobalVars.shrink_power_up_active=!GlobalVars.shrink_power_up_active
 	
-	if GlobalVars.time_increaser_power_up_active:
+	if GlobalVars.shrink_power_up_active:
 		update_button_style(button_10,COLOR_ACTIVE)
 		GlobalVars.power_up_scenes.append("res://scenes/shrink_power_up.tscn")
 		GlobalVars.is_active_power_up_list[9]=true

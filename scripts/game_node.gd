@@ -761,22 +761,6 @@ func _on_speed_power_up_collected() -> void:
 
 
 
-
-func squash_effect(target_node:Node2D):
-	print("squash efekt çağrıldı")
-	
-	if target_node.has_meta("squash_tween"):
-		var prev:Tween=target_node.get_meta("squash_tween")
-		if is_instance_valid(prev):
-			prev.kill()
-		
-	var original_scale=target_node.scale
-	var squash_tween=create_tween()
-	squash_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	squash_tween.tween_property(target_node,"scale",Vector2(original_scale.x*1.5,original_scale.y*0.8),0.5)
-	print("ebatlar: ",original_scale.x," ve ",original_scale.y)
-	
-	target_node.set_meta("squash_tween", squash_tween)
 	
 func _on_shrink_power_up_collected():
 	GlobalVars.power_ups_taken+=1
@@ -798,14 +782,15 @@ func _on_shrink_power_up_collected():
 		target_flag_name="is_paddle_2_shrinked"
 		target_tween=p2_tween
 		original_scale=paddle_2_scale
-		
+			
 	elif GlobalVars.last_touch==1:
 		target_node=paddle
 		target_flag_ref=is_paddle_1_shrinked
 		target_flag_name="is_paddle_1_shrinked"
 		target_tween=p1_tween
 		original_scale=paddle_1_scale
-		
+	
+	
 	if target_flag_ref:
 		#shrink_timer+=5 	
 		return
@@ -862,6 +847,7 @@ func stop_reverse_effect():
 	paddle.reverse_controls=false
 	paddle_2.reverse_controls=false
 
+
 func _on_slow_power_up_collected():
 	print("slow power up başı: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 	GlobalVars.power_ups_taken+=1
@@ -870,17 +856,19 @@ func _on_slow_power_up_collected():
 	
 	if GlobalVars.last_touch==0:
 		
-		paddle_2.velocity.x*=0.5
+		#paddle_2.velocity.x*=0.5
+		paddle_2.speed*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle_2.velocity.x*=2
-		
+		#paddle_2.velocity.x*=2
+		paddle_2.speed*=2
 	
 	elif GlobalVars.last_touch==1:
-		prev_speed_1=paddle.velocity.length() #length=magnitude
-		paddle.velocity.x*=0.5
+		#paddle.velocity.x*=0.5
+		paddle.speed*=0.5
 		await get_tree().create_timer(3.0).timeout
-		paddle.velocity.x*=2
-	
+		#paddle.velocity.x*=2
+		paddle.speed*=2
+		
 	print("slow power up sonu: ",paddle.velocity.length()," - ",paddle_2.velocity.length())		
 			
 			
@@ -891,23 +879,23 @@ func _on_speed_paddle_power_up_collected():
 	print("speed paddle başı: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 	if GlobalVars.last_touch==1:
 
-		paddle_2.velocity.x*=1.5
+		#paddle_2.velocity.x*=1.5
+		paddle_2.speed*=1.2
 		await get_tree().create_timer(3.0).timeout
-		paddle_2.velocity.x*=2/3
-		
+		#paddle_2.velocity.x*=2/3
+		paddle_2.speed*=0.83333
 	
 	elif GlobalVars.last_touch==0:
 		
-		paddle.velocity.x*=1.5
+		paddle.speed*=1.2
 		await get_tree().create_timer(3.0).timeout
-		paddle.velocity.x*=2/3
-		
+		paddle.speed*=0.83333
 						
 	print("speed paddle sonu: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
 
 func reset_paddle():
-	paddle.velocity.x=GlobalVars.paddle_speed
-	paddle_2.velocity.x=GlobalVars.paddle_speed
+	paddle.speed=GlobalVars.paddle_speed
+	paddle_2.speed=GlobalVars.paddle_speed
 	paddle.position=paddle_pos
 	paddle_2.position=paddle_2_pos
 	print("skor sonrası hızlar: ",paddle.velocity.length()," - ",paddle_2.velocity.length())
@@ -1208,51 +1196,8 @@ func _on_scored_in_sudden_death_mode(to_player:int):
 		game_over_func("Player 2 wins")
 		GlobalVars.winner="Player 2"
 		
-	
-	
-"""	
-func _on_scored_in_multiball(to_player:int,scored_ball:CharacterBody2D):
-	stop_reverse_effect()
-	print(" on scored in multiball çağrıldı")
-	
-	ball_list.erase(scored_ball)
-	ball_list_include_all.erase(scored_ball)
-	
-	scored_ball.queue_free()
-	
-	if to_player==1:
-		player1_score+=1*score_multiplier
-		GlobalVars.p1_score+=1*score_multiplier
-		GlobalVars.score[0]+=1*score_multiplier
-		score_sound.play()
-		player_1_score.text="player1: "+str(player1_score)
 		
-		if ball_list_include_all.size()==0:
-			for child in get_tree().get_nodes_in_group("power_ups"): 
-				child.queue_free()	 #sayı alındıktan sonra power upları siler
-				
-			spawn_random_barrier()
-			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
-			ball.position=initial_pos_ball
-			effect_three_row()	
-		
-		
-	elif to_player==2:
-		player2_score+=1*score_multiplier
-		GlobalVars.p2_score+=1*score_multiplier
-		GlobalVars.score[1]+=1*score_multiplier
-		score_sound.play()
-		player_2_score.text="player2: "+str(player2_score)
-		
-		if ball_list_include_all.size()==0: #hiç top kalmadıysa
-			for child in get_tree().get_nodes_in_group("power_ups"): 
-				child.queue_free()	 #sayı alındıktan sonra power upları siler
 			
-			spawn_random_barrier()
-			reset_ball_delay(to_player,1) # 1 saniyelik delay lazım
-			ball.position=initial_pos_ball
-			effect_three_row()
-			"""		
 		
 		
 func two_x_score_text(pos:Vector2):

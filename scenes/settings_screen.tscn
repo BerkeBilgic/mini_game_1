@@ -287,6 +287,7 @@ visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+texture = ExtResource("3_t5s44")
 
 [node name="random_button" type="Button" parent="Panel"]
 layout_mode = 0
